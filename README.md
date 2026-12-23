@@ -1,6 +1,6 @@
 # Rockify
 
-Landing page dedicada al Rock Nacional Argentino: 36 artistas, 336 álbumes y
+Landing page dedicada al Rock Nacional Argentino: 37 artistas, 339 álbumes y
 más de 3.800 canciones, con fichas de banda, discografías navegables y un
 reproductor con estética de vinilo.
 
@@ -35,7 +35,7 @@ Y abrir http://localhost:3000.
 | Ruta                 | Devuelve                        |
 | -------------------- | ------------------------------- |
 | `GET /api/artists`   | Todos los artistas              |
-| `GET /api/artists/:id` | Un artista por id (1 a 36)    |
+| `GET /api/artists/:id` | Un artista por id (1 a 37)    |
 
 ## Agregar audio a una canción
 

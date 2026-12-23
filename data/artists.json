@@ -7590,5 +7590,101 @@
       }
     ],
     "galeria": []
+  },
+  {
+    "id": 37,
+    "name": "La Grecia",
+    "bio": "Rock and roll clásico en manos de una generación nueva. Cinco músicos de Buenos Aires con las guitarras al frente, raíces de blues, boogie y punk, y shows de puro pogo. Nacieron en 2022 y en 2026 agotaron el Teatro Vorterix.",
+    "image": "img/LaGrecia/lagrecia.jpg",
+    "topSongs": [
+      "Descansar",
+      "DAMELO",
+      "No pares (Sí, sí)"
+    ],
+    "discography": [
+      {
+        "title": "La Grecia",
+        "cover": "img/LaGrecia/homonimo.jpg",
+        "year": 2024,
+        "songs": [
+          "Cable a tierra",
+          "Nada que entender",
+          "Ya fue",
+          "Su vida",
+          "Borracho",
+          "Nos apura el viento",
+          "BonusTrack"
+        ]
+      },
+      {
+        "title": "Lady Garrón",
+        "cover": "img/LaGrecia/ladygarron.jpg",
+        "year": 2025,
+        "songs": [
+          "Una lapicera clavada en el corazón",
+          "Descansar",
+          "Tu pollera",
+          "Ángel de la guarda",
+          "No pares (Sí, sí)",
+          "No quiere mi amor",
+          "DAMELO",
+          "UU AA",
+          "Punki Fashon"
+        ]
+      },
+      {
+        "title": "En Vivo Niceto Club",
+        "cover": "img/LaGrecia/niceto.jpg",
+        "year": 2026,
+        "songs": [
+          "Una lapicera clavada en el corazón (En vivo)",
+          "No quiere mi amor (En vivo)",
+          "Johnny B. Goode (En vivo)",
+          "DAMELO (En vivo)"
+        ]
+      }
+    ],
+    "ficha": {
+      "origen": "Buenos Aires",
+      "actividad": "Desde 2022",
+      "integrantes": "Martín «Chino» Benítez, Dylan Sorokin, Benjamín Puelles, Joaquín Wittenstein y Valentino Wengrovski"
+    },
+    "historia": [
+      "La Grecia nació en Buenos Aires en 2022, con Martín «Chino» Benítez en voz, Dylan Sorokin y Benjamín Puelles en guitarras, Joaquín Wittenstein en bajo y Valentino Wengrovski en batería. En plena época de música urbana eligieron el rock and roll clásico, con las guitarras bien al frente.",
+      "El debut, «La Grecia», salió en 2024. Un año después llegó «Lady Garrón», más crudo y directo, con raíces de blues, boogie, folk y punk. Lo presentaron en abril de 2026 con entradas agotadas en Niceto Club, el lugar que también le da nombre a su EP en vivo.",
+      "La gira los llevó por Rosario, Córdoba, Corrientes y Montevideo, y la etapa de «Lady Garrón» se cerró el 21 de noviembre de 2026 con el Teatro Vorterix agotado. «Tan Fácil», editado un mes antes, es el primer adelanto de su tercer disco."
+    ],
+    "curiosidades": [
+      {
+        "titulo": "Una lapicera en la tapa",
+        "texto": "En la tapa de «Lady Garrón» hay un corazón rojo atravesado por una lapicera. Es, dibujada, la canción que abre el disco: «Una lapicera clavada en el corazón»."
+      },
+      {
+        "titulo": "Teloneros de la casa",
+        "texto": "Antes de llenar sus propias salas abrieron shows de Ratones Paranoicos, en el festival Medio y Medio de Uruguay, y de Guasones, en el Auditorio Sur. Las dos bandas también están en Rockify."
+      },
+      {
+        "titulo": "El estudio de papá",
+        "texto": "«Tan Fácil» se grabó en el estudio de Coti Sorokin, que es el padre de Dylan, uno de los guitarristas. La banda también fue apertura de un show de Coti en el Teatro Coliseo."
+      }
+    ],
+    "galeria": [
+      {
+        "src": "img/LaGrecia/lagrecia.jpg",
+        "epigrafe": "La Grecia. Foto: Uriel Grillo"
+      },
+      {
+        "src": "img/LaGrecia/homonimo.jpg",
+        "epigrafe": "La Grecia (2024)"
+      },
+      {
+        "src": "img/LaGrecia/ladygarron.jpg",
+        "epigrafe": "Lady Garrón (2025)"
+      },
+      {
+        "src": "img/LaGrecia/niceto.jpg",
+        "epigrafe": "En Vivo Niceto Club (2026)"
+      }
+    ]
   }
 ]
