@@ -365,6 +365,36 @@ function renderAlbumPage() {
                        </li>`;
     });
     tracklistEl.innerHTML = tracksHTML;
+
+    renderOtrosDiscos(artist, albumIndex);
+}
+
+// Los discos que siguen en la discografía (al llegar al último, vuelve al primero)
+function renderOtrosDiscos(artist, albumIndex) {
+    const total = artist.discography.length;
+    if (total < 2) return;
+
+    const grid = document.getElementById('otros-discos-grid');
+    for (let i = 1; i <= Math.min(4, total - 1); i++) {
+        const index = (albumIndex + i) % total;
+        const album = artist.discography[index];
+
+        const link = document.createElement('a');
+        link.href = `album.html?artistId=${artist.id}&albumIndex=${index}`;
+        link.title = album.year ? `${album.title} (${album.year})` : album.title;
+
+        const img = document.createElement('img');
+        img.src = album.cover;
+        img.alt = album.title;
+
+        link.appendChild(img);
+        grid.appendChild(link);
+    }
+
+    const todos = document.getElementById('otros-discos-todos');
+    todos.href = `detalle.html?id=${artist.id}`;
+    todos.textContent = `Ver los ${total}`;
+    document.getElementById('otros-discos').hidden = false;
 }
 
 function openDetail(id) {
