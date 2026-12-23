@@ -4,43 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ROCKIFY | Álbum</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/malvinas.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=2026-12-23">
+    <link rel="stylesheet" href="sala.css?v=2026-12-23">
 </head>
 <body>
-    
     <nav class="navbar">
-        <div class="logo-container" onclick="window.location.href='index.html'">
-            <img class="malvinas-icon" src="img/malvinas.png"
-                 alt="Islas Malvinas Argentinas" width="60" height="39">
+        <a class="logo-container" href="index.html">
+            <img class="malvinas-icon" src="img/malvinas.png" alt="Islas Malvinas Argentinas" width="60" height="39">
             <span class="logo-text">ROCKIFY <span class="arg-flag">ARG</span></span>
-        </div>
+        </a>
         <ul class="nav-links">
-            <li><a href="index.html">INICIO</a></li>
-            <li><a href="index.html#artistas">ARTISTAS</a></li>
+            <li><a href="index.html#artistas">Bandas</a></li>
+            <li><a href="index.html#lugares">Tu lugar</a></li>
         </ul>
     </nav>
 
     <div class="album-page-container">
-        
         <div id="album-bg" class="album-background"></div>
 
         <div class="container">
-            <a href="javascript:history.back()" class="btn-back">
-                <i class="fas fa-chevron-left"></i> VOLVER
-            </a>
+            <a href="index.html#artistas" id="album-volver" class="btn-back"><i class="fas fa-chevron-left"></i> <span>Volver</span></a>
 
             <div class="album-grid-layout">
-                
                 <div class="album-cover-section">
-                    <div class="vinyl-presentation">
-                        <img id="album-cover-img" src="" alt="Album Cover" class="main-cover">
-                        
-                        <div class="vinyl-disk-decoration">
-                            <img id="vinyl-label-img" src="" alt="Label">
-                        </div>
-                    </div>
+                    <button type="button" id="album-poner" class="vinyl-presentation" aria-label="Poner el disco">
+                        <span class="vinyl-disk-decoration"><img id="vinyl-label-img" alt=""></span>
+                        <img id="album-cover-img" alt="" class="main-cover">
+                    </button>
 
                     <div id="otros-discos" class="otros-discos" hidden>
                         <div class="otros-discos-titulo">
@@ -52,51 +47,20 @@
                 </div>
 
                 <div class="album-info-section">
-                    <h3 id="album-artist-name" class="artist-uptitle">NOMBRE ARTISTA</h3>
-                    <h1 id="album-title" class="album-big-title">TÍTULO DEL ÁLBUM</h1>
-                    
-                    <div class="album-meta">
-                        <span class="badge-year" id="album-year">AÑO</span>
-                        <span class="dot">•</span>
-                        <span id="album-tracks-count">0 Canciones</span>
-                    </div>
-
+                    <h1 id="album-title" class="album-big-title"></h1>
                     <p class="album-description">
-                        Una obra fundamental en la discografía de <span id="review-artist">...</span>. 
-                        Lanzado en <span id="review-year">...</span>.
+                        Un disco de <a id="review-artist" href=""></a><span id="review-year"></span>.
+                        <span id="album-tracks-count"></span>.
                     </p>
-
-                    <button class="btn-play-all" onclick="playFullAlbum()">
-                        <i class="fas fa-play"></i> ESCUCHAR TODO
-                    </button>
-
-                    <hr class="divider">
-
-                    <ul id="full-tracklist" class="album-tracklist">
-                        </ul>
+                    <button type="button" class="boton boton-sol" id="album-escuchar"><i class="fas fa-play"></i> Poner el disco</button>
+                    <ol id="full-tracklist" class="album-tracklist"></ol>
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="vinyl-player" class="vinyl-container hidden" onclick="togglePlayPause()">
-        <div class="vinyl-disk">
-            <img id="vinyl-cover" src="img/default.png" alt="Album Cover" class="vinyl-cover-art">
-            <div class="vinyl-hole"></div>
-        </div>
-        <div class="vinyl-info">
-            <div class="scrolling-text-container">
-                <div class="scrolling-text">
-                    <span id="player-song" class="song-title">Canción</span>
-                    <span class="separator">•</span>
-                    <span id="player-artist" class="artist-name">Artista</span>
-                    <span class="separator">•</span>
-                    <span id="player-album" class="album-name">Álbum</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+    <script src="escenas.js?v=2026-12-23"></script>
+    <script src="sala.js?v=2026-12-23"></script>
+    <script src="script.js?v=2026-12-23"></script>
 </body>
 </html>

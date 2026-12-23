@@ -4,67 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ROCKIFY | Detalle Artista</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/malvinas.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=2026-12-23">
+    <link rel="stylesheet" href="sala.css?v=2026-12-23">
 </head>
 <body>
     <nav class="navbar">
-        <div class="logo-container" onclick="window.location.href='index.html'">
-            <img class="malvinas-icon" src="img/malvinas.png"
-                 alt="Islas Malvinas Argentinas" width="60" height="39">
+        <a class="logo-container" href="index.html">
+            <img class="malvinas-icon" src="img/malvinas.png" alt="Islas Malvinas Argentinas" width="60" height="39">
             <span class="logo-text">ROCKIFY <span class="arg-flag">ARG</span></span>
-        </div>
-
+        </a>
         <ul class="nav-links">
-            <li><a href="index.html">INICIO</a></li>
-            <li><a href="index.html#artistas">ARTISTAS</a></li>
-            <li><a href="index.html#contacto">COMUNIDAD</a></li>
+            <li><a href="index.html#artistas">Bandas</a></li>
+            <li><a href="index.html#lugares">Tu lugar</a></li>
         </ul>
     </nav>
 
     <header class="artist-header">
-        <div class="artist-overlay"></div>
+        <div id="detail-fondo" class="artist-fondo" aria-hidden="true"></div>
         <div class="artist-info-container">
-            <img id="detail-img" src="" alt="Artista" class="artist-profile-pic">
             <div class="artist-text">
-                <h1 id="detail-name" class="titulo-patrio">NOMBRE ARTISTA</h1>
-                <p id="detail-bio" class="artist-bio">...</p>
+                <h1 id="detail-name" class="titulo-patrio"></h1>
+                <p id="detail-bio" class="artist-bio"></p>
+                <div class="hero-botones">
+                    <button type="button" class="boton boton-sol" id="poner-disco"><i class="fas fa-play"></i> Poner un disco</button>
+                    <a class="boton" href="#discografia" id="ver-discos">Ver los discos</a>
+                </div>
             </div>
+            <img id="detail-img" alt="" class="artist-profile-pic">
         </div>
     </header>
 
     <section id="historia-seccion" class="container historia-seccion"></section>
 
-    <main class="container">
-        <h2>DISCOGRAFÍA</h2>
-        <div id="discography-list" class="discography-grid"></div>
+    <main id="discografia" class="container">
+        <h2>Discografía</h2>
+        <div id="discography-list" class="batea"></div>
     </main>
-
-    <div id="vinyl-player" class="vinyl-container hidden" onclick="togglePlayPause()">
-        <div class="vinyl-disk">
-            <img id="vinyl-cover" src="img/default.png" alt="Album Cover" class="vinyl-cover-art">
-            <div class="vinyl-hole"></div>
-        </div>
-        <div class="vinyl-info">
-            <div class="scrolling-text-container">
-                <div class="scrolling-text">
-                    <span id="player-song" class="song-title">Canción</span>
-                    <span class="separator">•</span>
-                    <span id="player-artist" class="artist-name">Artista</span>
-                    <span class="separator">•</span>
-                    <span id="player-album" class="album-name">Álbum</span>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div id="lightbox" class="lightbox oculto">
         <i class="fas fa-times lightbox-cerrar"></i>
-        <img id="lightbox-img" src="" alt="">
+        <img id="lightbox-img" alt="">
         <p id="lightbox-epigrafe"></p>
     </div>
 
-    <script src="script.js"></script>
+    <script src="escenas.js?v=2026-12-23"></script>
+    <script src="sala.js?v=2026-12-23"></script>
+    <script src="script.js?v=2026-12-23"></script>
 </body>
 </html>

@@ -1,21 +1,9 @@
 // ======================================================
 //  VARIABLES GLOBALES
 // ======================================================
-let artistsData = []; 
-
-// Referencias del Reproductor
-let vinylPlayer = null;
-let vinylCover = null;
-let playerSong = null;
-let playerArtist = null;
-let isPlaying = false;
-
-// EL AUDIO REAL (HTML5 Audio)
-const audioPlayer = new Audio(); // <--- ¡AQUÍ ESTÁ LA MAGIA!
-
-// Variables de la Playlist
-let currentPlaylist = [];
-let currentSongIndex = 0;
+// El reproductor y la sala de escucha están en sala.js; acá se leen los datos y
+// se arman las páginas.
+let artistsData = [];
 
 const currentPage = window.location.pathname;
 
@@ -25,23 +13,21 @@ const currentPage = window.location.pathname;
 document.addEventListener('DOMContentLoaded', async () => {
     await fetchArtistsData();
 
-    vinylPlayer = document.getElementById('vinyl-player');
-    vinylCover = document.getElementById('vinyl-cover');
-    playerSong = document.getElementById('player-song');
-    playerArtist = document.getElementById('player-artist');
-
-    // Configuración del audio: Qué hacer cuando termina un tema
-    audioPlayer.onended = () => playNext(); 
+    Sala.configurar({
+        vecinos: disco => {
+            const artist = artistsData.find(a => a.id === disco.artistId);
+            return (artist ? artist.discography : []).map((d, indice) => ({ indice, titulo: d.title, anio: d.year, tapa: d.cover }));
+        },
+        alElegirVecino: (artistId, indice) => ponerDisco(artistId, indice)
+    });
 
     if (currentPage.includes('detalle.html')) {
-        renderDetailPage(); 
+        renderDetailPage();
     } else if (currentPage.includes('album.html')) {
-        renderAlbumPage(); 
+        renderAlbumPage();
     } else {
-        renderHomePage();   
+        renderHomePage();
     }
-
-    if(typeof checkUserSession === 'function') checkUserSession();
 });
 
 // ======================================================
@@ -58,7 +44,6 @@ async function fetchArtistsData() {
             const response = await fetch(url);
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             artistsData = await response.json();
-            console.log(`✅ Datos recibidos desde ${url}:`, artistsData);
             return;
         } catch (error) {
             console.warn(`⚠️ No pude leer ${url}:`, error.message);
@@ -112,7 +97,7 @@ function renderHistoria(artist) {
     const hayCuriosidades = artist.curiosidades && artist.curiosidades.length;
     if (!hayRelato && !hayCuriosidades) { cont.remove(); return; }
 
-    let html = '<h2>LA HISTORIA</h2>';
+    let html = '<h2>La historia</h2>';
 
     const ficha = artist.ficha;
     if (ficha) {
@@ -130,7 +115,7 @@ function renderHistoria(artist) {
     }
 
     if (hayCuriosidades) {
-        html += '<h3 class="sub-titulo"><i class="fas fa-bolt"></i> CURIOSIDADES</h3>';
+        html += '<h3 class="sub-titulo">Curiosidades</h3>';
         html += `<div class="curiosidades-grid">${
             artist.curiosidades.map(c => `
                 <article class="curiosidad">
@@ -142,7 +127,7 @@ function renderHistoria(artist) {
 
     const galeria = armarGaleria(artist);
     if (galeria.items.length) {
-        html += '<h3 class="sub-titulo"><i class="fas fa-camera"></i> GALERÍA</h3>';
+        html += '<h3 class="sub-titulo">Galería</h3>';
         html += `<div class="galeria-grid" data-automatica="${galeria.automatica}">${
             galeria.items.map(g => `
                 <figure class="galeria-item">
@@ -201,170 +186,259 @@ document.addEventListener('keydown', e => {
 });
 
 // ======================================================
-//  LÓGICA DE RENDERIZADO (Inteligente: Lee Objetos y Textos)
+//  PONER UN DISCO
 // ======================================================
 
-// Función auxiliar para obtener el título limpio
+// Las canciones pueden ser un texto o un objeto { title, file }
 function getSongTitle(song) {
     return (typeof song === 'object' && song.title) ? song.title : song;
 }
 
-// Función auxiliar para obtener el archivo (si existe)
 function getSongFile(song) {
     return (typeof song === 'object' && song.file) ? song.file : null;
 }
 
+const armarTemas = canciones => canciones.map(s => ({ titulo: getSongTitle(s), archivo: getSongFile(s) }));
+
+// origen es la imagen desde la que sale volando la tapa
+function ponerDisco(artistId, albumIndex, tema = 0, origen = null) {
+    const artist = artistsData.find(a => a.id === artistId);
+    const album = artist && artist.discography[albumIndex];
+    if (!album) return;
+    Sala.poner({
+        clave: `${artistId}-${albumIndex}`, artistId, albumIndex,
+        artista: artist.name, titulo: album.title, anio: album.year, tapa: album.cover,
+        temas: armarTemas(album.songs)
+    }, tema, origen);
+}
+
+const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Busca en qué disco está una canción destacada
+function buscarTema(artist, titulo) {
+    const buscado = normalizar(titulo);
+    for (let d = 0; d < artist.discography.length; d++) {
+        const t = artist.discography[d].songs.findIndex(s => normalizar(getSongTitle(s)) === buscado);
+        if (t >= 0) return { disco: d, tema: t };
+    }
+    return null;
+}
+
+// Pone una canción destacada en su disco. Si no figura en ninguno, arma uno con
+// las más pedidas de la banda.
+function ponerDestacada(artist, i, origen) {
+    const lugar = buscarTema(artist, getSongTitle(artist.topSongs[i]));
+    if (lugar) { ponerDisco(artist.id, lugar.disco, lugar.tema, origen); return; }
+    Sala.poner({
+        clave: `${artist.id}-destacadas`, artistId: artist.id, albumIndex: null,
+        artista: artist.name, titulo: 'Las más pedidas', anio: '', tapa: artist.image,
+        temas: armarTemas(artist.topSongs)
+    }, i, origen);
+}
+
+// ======================================================
+//  PORTADA
+// ======================================================
+
+// La fuente del Mundial 86 no trae letras con tilde. Se escribe la letra sin
+// tilde y la rayita la dibuja el CSS; los lectores de pantalla leen el nombre real.
+function conTildes(texto) {
+    const dibujado = escapar(texto).split(' ').map(palabra => {
+        const letras = palabra.replace(/[áéíóúÁÉÍÓÚ]/g, l => `<span class="tilde">${l.normalize('NFD')[0]}</span>`);
+        return letras === palabra ? palabra : `<span class="palabra">${letras}</span>`;
+    }).join(' ');
+    return `<span class="solo-lector">${escapar(texto)}</span><span aria-hidden="true">${dibujado}</span>`;
+}
+
+const contar = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+
+// Si falta una imagen, va la tapa genérica
+function usarGenerica() {
+    this.onerror = null;
+    this.src = 'img/default.png';
+}
+
 function renderHomePage() {
+    renderLugares();
     renderArtistsGrid();
-    renderHeroBackground();
+
+    document.getElementById('disco-al-azar').addEventListener('click', () => {
+        if (!artistsData.length) return;
+        const artist = artistsData[Math.floor(Math.random() * artistsData.length)];
+        ponerDisco(artist.id, Math.floor(Math.random() * artist.discography.length));
+    });
+
+    // El navegador busca el ancla antes de que existan las tarjetas
+    const ancla = window.location.hash && document.querySelector(window.location.hash);
+    if (ancla) ancla.scrollIntoView();
+}
+
+function renderLugares() {
+    const grid = document.getElementById('lugares-grid');
+    if (!grid) return;
+
+    grid.innerHTML = Object.entries(ESCENAS).map(([id, e]) => `
+        <button type="button" class="lugar" role="radio" data-lugar="${id}">
+            <span class="lugar-foto"><img src="img/sala/lugar-${id}.webp" alt="" width="960" height="540"></span>
+            <strong>${e.nombre}</strong>
+            <span class="lugar-detalle">${e.detalle}</span>
+        </button>`).join('');
+
+    const marcar = () => grid.querySelectorAll('.lugar').forEach(b => {
+        const si = b.dataset.lugar === Sala.lugar();
+        b.setAttribute('aria-checked', String(si));
+        b.tabIndex = si ? 0 : -1;
+    });
+    grid.addEventListener('click', e => {
+        const b = e.target.closest('.lugar');
+        if (b) Sala.elegirLugar(b.dataset.lugar);
+    });
+    grid.addEventListener('keydown', e => {
+        const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!paso) return;
+        e.preventDefault();
+        const botones = [...grid.querySelectorAll('.lugar')];
+        const i = (botones.findIndex(b => b.dataset.lugar === Sala.lugar()) + paso + botones.length) % botones.length;
+        Sala.elegirLugar(botones[i].dataset.lugar);
+        botones[i].focus();
+    });
+    document.addEventListener('lugar-elegido', marcar);
+    marcar();
 }
 
 function renderArtistsGrid() {
     const grid = document.getElementById('artist-grid');
-    if(!grid) return;
-    grid.innerHTML = ''; 
-
-    if(artistsData.length === 0) {
-        grid.innerHTML = '<h3 style="color:white; text-align:center;">Cargando...</h3>';
+    if (!grid) return;
+    if (!artistsData.length) {
+        grid.innerHTML = '<p class="sin-datos">No pudimos cargar las bandas. Probá recargando la página.</p>';
         return;
     }
 
-    artistsData.forEach(artist => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.onclick = () => openDetail(artist.id);
-
-        let songsHTML = '';
-        const top3 = artist.topSongs ? artist.topSongs.slice(0, 3) : [];
-        
-        top3.forEach(song => {
-            const title = getSongTitle(song);
-            // Pasamos 'null' como archivo porque los TopSongs aun no tienen file en tu DB
-            songsHTML += `<li class="song-item" onclick="event.stopPropagation(); playSingleSong('${title}', '${artist.name}', 'Grandes Éxitos', '${artist.image}', null)">
-                            <i class="fas fa-play"></i> ${title}
-                          </li>`;
-        });
-
-        card.innerHTML = `
-            <img src="${artist.image}" alt="${artist.name}" onerror="this.src='img/default.png'">
+    grid.innerHTML = artistsData.map(artist => `
+        <article class="card" data-id="${artist.id}">
+            <img src="${escapar(artist.image)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
             <div class="card-content">
-                <h3 class="card-title">${artist.name}</h3>
-                <p class="card-desc">${artist.bio}</p>
-                <div class="albums-section"><strong>${artist.discography ? artist.discography.length : 0} Álbumes Disponibles</strong></div>
-                <ul class="song-list">${songsHTML}</ul>
+                <h3 class="card-title"><a href="detalle.html?id=${artist.id}">${conTildes(artist.name)}</a></h3>
+                <p class="card-discos">${contar(artist.discography.length, 'disco', 'discos')}</p>
+                <div class="card-mas"><ul class="song-list">${
+                    (artist.topSongs || []).slice(0, 3).map((s, i) => `
+                    <li><button type="button" data-destacada="${i}"><i class="fas fa-play"></i> ${escapar(getSongTitle(s))}</button></li>`).join('')
+                }</ul></div>
             </div>
-        `;
-        grid.appendChild(card);
+        </article>`).join('');
+
+    grid.addEventListener('click', e => {
+        const boton = e.target.closest('[data-destacada]');
+        if (!boton) return;
+        const card = boton.closest('.card');
+        const artist = artistsData.find(a => a.id === Number(card.dataset.id));
+        ponerDestacada(artist, Number(boton.dataset.destacada), card.querySelector('img'));
     });
 }
 
-function renderHeroBackground() {
-    const bgContainer = document.getElementById('hero-background');
-    if(!bgContainer || artistsData.length === 0) return;
-    bgContainer.innerHTML = '';
-    for (let i = 0; i < 50; i++) { // Reduje a 50 para mejor rendimiento
-        const artist = artistsData[i % artistsData.length];
-        const img = document.createElement('img');
-        img.src = artist.image;
-        img.className = 'hero-bg-img'; 
-        bgContainer.appendChild(img);
-    }
+// ======================================================
+//  FICHA DE LA BANDA
+// ======================================================
+
+// El enlace no corresponde a nada, o no cargaron los datos
+function mostrarNoEncontrado(titulo) {
+    document.querySelectorAll('body > header, body > section, body > main, .album-page-container').forEach(x => x.remove());
+    document.querySelector('.navbar').insertAdjacentHTML('afterend', `
+        <main class="container">
+            <h2>${titulo}</h2>
+            <p class="bajada">Puede que el enlace esté mal escrito o que no hayan cargado los datos.</p>
+            <a class="boton boton-sol" href="index.html#artistas">Ver todas las bandas</a>
+        </main>`);
 }
 
 function renderDetailPage() {
-    const params = new URLSearchParams(window.location.search);
-    const artistId = parseInt(params.get('id'));
+    const artistId = parseInt(new URLSearchParams(window.location.search).get('id'));
     const artist = artistsData.find(a => a.id === artistId);
-    if (!artist) return;
+    if (!artist) { mostrarNoEncontrado('No encontramos esa banda'); return; }
 
     document.title = `ROCKIFY | ${artist.name}`;
-    document.getElementById('detail-name').textContent = artist.name;
+    document.getElementById('detail-name').innerHTML = conTildes(artist.name);
     document.getElementById('detail-bio').textContent = artist.bio;
-    document.getElementById('detail-img').src = artist.image;
+    const foto = document.getElementById('detail-img');
+    foto.onerror = usarGenerica;
+    foto.src = artist.image;
+    foto.alt = artist.name;
+    document.getElementById('detail-fondo').style.backgroundImage = `url("${artist.image}")`;
+    document.getElementById('ver-discos').textContent = `Ver ${artist.discography.length === 1 ? 'el disco' : `los ${artist.discography.length} discos`}`;
 
     renderHistoria(artist);
+    renderBatea(artist);
 
-    const discographyContainer = document.getElementById('discography-list');
-    discographyContainer.innerHTML = ''; 
-    
-    if(artist.discography) {
-        artist.discography.forEach((album, index) => {
-            const albumLink = `album.html?artistId=${artist.id}&albumIndex=${index}`;
-            const imgId = `album-img-${index}`;
-
-            // Preparamos lista de canciones visual
-            let songsListHTML = '';
-            album.songs.slice(0, 3).forEach(song => {
-                const title = getSongTitle(song);
-                const file = getSongFile(song); 
-                // Truco: Usamos encodeURIComponent para pasar datos seguros
-                songsListHTML += `<li onclick="playSingleSong('${title}', '${artist.name}', '${album.title}', '${album.cover}', '${file}')"><i class="fas fa-play-circle"></i> ${title}</li>`;
-            });
-
-            const albumHTML = `
-                <div class="album-card">
-                    <div class="album-cover-container">
-                        <img id="${imgId}" src="${album.cover}" alt="${album.title}" class="album-cover-img-list">
-                        <button class="btn-play-album-list" onclick="playAlbumWithAnimation(${artist.id}, ${index}, '${imgId}')">
-                            <i class="fas fa-play"></i> REPRODUCIR ÁLBUM
-                        </button>
-                    </div>
-                    <div class="album-info">
-                        <h3>${album.title} <span style="font-size:0.8em; color:#888">(${album.year || ''})</span></h3>
-                        <ul class="album-songs">
-                            ${songsListHTML}
-                        </ul>
-                    </div>
-                    <div class="album-actions">
-                        <a href="${albumLink}" class="btn-more"><i class="fas fa-compact-disc"></i> CONOCER MÁS</a>
-                    </div>
-                </div>`;
-            discographyContainer.innerHTML += albumHTML;
-        });
-    }
+    // Arranca por el disco donde está la canción más conocida
+    document.getElementById('poner-disco').addEventListener('click', () => {
+        const conocida = artist.topSongs && artist.topSongs.length && buscarTema(artist, getSongTitle(artist.topSongs[0]));
+        ponerDisco(artist.id, conocida ? conocida.disco : 0);
+    });
 }
+
+function renderBatea(artist) {
+    const batea = document.getElementById('discography-list');
+    batea.innerHTML = artist.discography.map((album, i) => `
+        <article class="edicion">
+            <button type="button" class="edicion-tapa" data-disco="${i}" aria-label="Poner ${escapar(album.title)}">
+                <span class="edicion-vinilo"><img src="${escapar(album.cover)}" alt="" loading="lazy"></span>
+                <img class="edicion-foto" src="${escapar(album.cover)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
+                <span class="edicion-play"><i class="fas fa-play"></i></span>
+            </button>
+            <h3><a href="album.html?artistId=${artist.id}&albumIndex=${i}">${escapar(album.title)}</a></h3>
+            <p>${album.year ? `${album.year} · ` : ''}<a href="album.html?artistId=${artist.id}&albumIndex=${i}">Ver ${album.songs.length === 1 ? 'el tema' : `los ${album.songs.length} temas`}</a></p>
+        </article>`).join('');
+
+    batea.addEventListener('click', e => {
+        const boton = e.target.closest('[data-disco]');
+        if (boton) ponerDisco(artist.id, Number(boton.dataset.disco), 0, boton.querySelector('.edicion-foto'));
+    });
+}
+
+// ======================================================
+//  PÁGINA DEL DISCO
+// ======================================================
 
 function renderAlbumPage() {
     const params = new URLSearchParams(window.location.search);
     const artistId = parseInt(params.get('artistId'));
     const albumIndex = parseInt(params.get('albumIndex'));
     const artist = artistsData.find(a => a.id === artistId);
-    if (!artist || !artist.discography[albumIndex]) return;
+    if (!artist || !artist.discography[albumIndex]) { mostrarNoEncontrado('No encontramos ese disco'); return; }
 
     const album = artist.discography[albumIndex];
+    const ficha = `detalle.html?id=${artist.id}`;
+    const tapa = document.getElementById('album-cover-img');
 
-    document.getElementById('album-artist-name').textContent = artist.name;
+    document.title = `ROCKIFY | ${album.title}, de ${artist.name}`;
     document.getElementById('album-title').textContent = album.title;
-    document.getElementById('album-year').textContent = album.year || "";
-    document.getElementById('album-tracks-count').textContent = `${album.songs.length} Canciones`;
-    document.getElementById('album-cover-img').src = album.cover;
-    const vinylLabel = document.getElementById('vinyl-label-img');
-    if(vinylLabel) vinylLabel.src = album.cover;
-    document.getElementById('album-bg').style.backgroundImage = `url('${album.cover}')`;
+    document.getElementById('review-artist').textContent = artist.name;
+    document.getElementById('review-artist').href = ficha;
+    document.getElementById('review-year').textContent = album.year ? `, editado en ${album.year}` : '';
+    document.getElementById('album-tracks-count').textContent = contar(album.songs.length, 'tema', 'temas');
+    tapa.onerror = usarGenerica;
+    tapa.src = album.cover;
+    tapa.alt = `Tapa de ${album.title}`;
+    document.getElementById('vinyl-label-img').src = album.cover;
+    document.getElementById('album-bg').style.backgroundImage = `url("${album.cover}")`;
 
-    const tracklistEl = document.getElementById('full-tracklist');
-    let tracksHTML = '';
-    
-    // CREAR PLAYLIST COMPLETA (Detectando archivos)
-    currentPlaylist = album.songs.map(song => ({
-        title: getSongTitle(song),
-        file: getSongFile(song), // Aquí capturamos el mp3 si existe
-        artist: artist.name,
-        album: album.title,
-        cover: album.cover
-    }));
+    const volver = document.getElementById('album-volver');
+    volver.href = ficha;
+    volver.querySelector('span').textContent = artist.name;
 
-    currentPlaylist.forEach((songData, i) => {
-        // Icono: Si tiene archivo, mostramos Play lleno, sino Play vacío
-        const iconClass = songData.file ? "fas fa-play-circle" : "far fa-play-circle";
-        const styleColor = songData.file ? "color: var(--sol);" : "color: #666;";
+    // La nota musical marca los temas que ya tienen mp3
+    document.getElementById('full-tracklist').innerHTML = album.songs.map((song, i) => `
+        <li><button type="button" data-tema="${i}">
+            <span>${escapar(getSongTitle(song))}</span>
+            ${getSongFile(song) ? '<i class="fas fa-music" title="Con audio"></i>' : ''}<i class="fas fa-play"></i>
+        </button></li>`).join('');
 
-        tracksHTML += `<li onclick="playFromPlaylist(${i})">
-                        <span>${i + 1}. ${songData.title}</span>
-                        <i class="${iconClass}" style="font-size:1rem; ${styleColor}"></i>
-                       </li>`;
+    document.getElementById('full-tracklist').addEventListener('click', e => {
+        const fila = e.target.closest('[data-tema]');
+        if (fila) ponerDisco(artist.id, albumIndex, Number(fila.dataset.tema), tapa);
     });
-    tracklistEl.innerHTML = tracksHTML;
+    ['album-escuchar', 'album-poner'].forEach(id =>
+        document.getElementById(id).addEventListener('click', () => ponerDisco(artist.id, albumIndex, 0, tapa)));
 
     renderOtrosDiscos(artist, albumIndex);
 }
@@ -395,169 +469,4 @@ function renderOtrosDiscos(artist, albumIndex) {
     todos.href = `detalle.html?id=${artist.id}`;
     todos.textContent = `Ver los ${total}`;
     document.getElementById('otros-discos').hidden = false;
-}
-
-function openDetail(id) {
-    window.location.href = `detalle.html?id=${id}`;
-}
-
-// ======================================================
-//  REPRODUCTOR Y ANIMACIONES
-// ======================================================
-
-function playSingleSong(title, artist, album, cover, file) {
-    // Convertimos 'null' string a null real
-    if(file === 'null' || file === 'undefined') file = null;
-
-    currentPlaylist = [{ title, artist, album, cover, file }];
-    currentSongIndex = 0;
-    loadAndPlayCurrent();
-}
-
-function playFromPlaylist(index) {
-    currentSongIndex = index;
-    loadAndPlayCurrent();
-}
-
-function playAlbumWithAnimation(artistId, albumIndex, imgElementId) {
-    const artist = artistsData.find(a => a.id === artistId);
-    const album = artist.discography[albumIndex];
-
-    // Mapeamos las canciones detectando si tienen archivo
-    currentPlaylist = album.songs.map(song => ({
-        title: getSongTitle(song),
-        file: getSongFile(song),
-        artist: artist.name,
-        album: album.title,
-        cover: album.cover
-    }));
-    currentSongIndex = 0;
-
-    // Animación
-    const sourceImg = document.getElementById(imgElementId);
-    const targetVinyl = document.querySelector('.vinyl-disk');
-
-    if (sourceImg && targetVinyl) {
-        const sourceRect = sourceImg.getBoundingClientRect();
-        const targetRect = targetVinyl.getBoundingClientRect();
-
-        const flyingVinylWrapper = document.createElement('div');
-        flyingVinylWrapper.classList.add('flying-vinyl-wrapper');
-        
-        const flyingLabel = document.createElement('img');
-        flyingLabel.src = album.cover;
-        flyingLabel.classList.add('flying-vinyl-label');
-        
-        flyingVinylWrapper.appendChild(flyingLabel);
-        document.body.appendChild(flyingVinylWrapper);
-        
-        flyingVinylWrapper.style.width = `${sourceRect.width}px`;
-        flyingVinylWrapper.style.height = `${sourceRect.height}px`;
-        flyingVinylWrapper.style.top = `${sourceRect.top}px`;
-        flyingVinylWrapper.style.left = `${sourceRect.left}px`;
-        
-        flyingVinylWrapper.getBoundingClientRect();
-
-        flyingVinylWrapper.style.top = `${targetRect.top}px`;
-        flyingVinylWrapper.style.left = `${targetRect.left}px`;
-        flyingVinylWrapper.style.width = `${targetRect.width}px`;
-        flyingVinylWrapper.style.height = `${targetRect.height}px`;
-        flyingVinylWrapper.style.transform = 'rotate(360deg)'; 
-        flyingVinylWrapper.style.opacity = '0';
-
-        setTimeout(() => {
-            flyingVinylWrapper.remove();
-            loadAndPlayCurrent();
-        }, 800);
-    } else {
-        loadAndPlayCurrent();
-    }
-}
-
-function loadAndPlayCurrent() {
-    if (currentPlaylist.length === 0) return;
-    const songData = currentPlaylist[currentSongIndex];
-
-    // 1. Mostrar reproductor visual
-    if (vinylPlayer) {
-        vinylPlayer.classList.remove('hidden');
-        vinylPlayer.classList.add('is-playing');
-        vinylPlayer.classList.remove('is-paused');
-    }
-
-    // 2. Actualizar textos
-    if (vinylCover) vinylCover.src = songData.cover;
-    if (playerSong) playerSong.textContent = songData.title;
-    if (playerArtist) playerArtist.textContent = `${songData.artist} - ${songData.album}`;
-
-    // 3. ACTUALIZAR AUDIO REAL
-    if (songData.file) {
-        // Si hay archivo, lo cargamos
-        audioPlayer.src = `audio/${songData.file}`; 
-        audioPlayer.volume = 1.0; // <--- AGREGA ESTA LÍNEA AQUÍ (Volumen al 100%)
-        audioPlayer.play()
-            .then(() => {
-                console.log("Reproduciendo: " + songData.title);
-                isPlaying = true;
-                updatePlayIcon(true);
-            })
-            .catch(err => console.error("Error al reproducir:", err));
-    } else {
-        // Si no hay archivo, avisamos (pero el vinilo gira igual por facha)
-        console.log("Canción sin archivo mp3 asociado.");
-        alert(`La canción "${songData.title}" no tiene archivo de audio cargado aún.`);
-        audioPlayer.pause();
-        isPlaying = false; // Lo dejamos girar visualmente o lo pausamos, tú decides.
-        // updatePlayIcon(false); // Descomenta si quieres que se ponga en pausa solo
-    }
-}
-
-function togglePlayPause() {
-    if (!vinylPlayer) return;
-
-    if (isPlaying) {
-        // Pausar
-        vinylPlayer.classList.add('is-paused');
-        audioPlayer.pause();
-        isPlaying = false;
-        updatePlayIcon(false);
-    } else {
-        // Reproducir
-        vinylPlayer.classList.remove('is-paused');
-        // Solo damos play si hay un archivo cargado
-        if(audioPlayer.src) audioPlayer.play();
-        isPlaying = true;
-        updatePlayIcon(true);
-    }
-}
-
-function updatePlayIcon(isPlaying) {
-    const icon = document.getElementById('play-pause-icon');
-    if(!icon) return;
-    if(isPlaying) {
-        icon.classList.remove('fa-play');
-        icon.classList.add('fa-pause');
-    } else {
-        icon.classList.remove('fa-pause');
-        icon.classList.add('fa-play');
-    }
-}
-
-function playNext() {
-    if (currentPlaylist.length === 0) return;
-    currentSongIndex++;
-    if (currentSongIndex >= currentPlaylist.length) currentSongIndex = 0;
-    loadAndPlayCurrent();
-}
-
-function playPrev() {
-    if (currentPlaylist.length === 0) return;
-    currentSongIndex--;
-    if (currentSongIndex < 0) currentSongIndex = currentPlaylist.length - 1;
-    loadAndPlayCurrent();
-}
-
-function playFullAlbum() {
-    const trackList = document.getElementById('full-tracklist');
-    if(trackList && trackList.firstElementChild) trackList.firstElementChild.click();
 }
