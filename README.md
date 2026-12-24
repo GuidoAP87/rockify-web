@@ -1,5 +1,7 @@
 # Rockify
 
+<img src="img/logo-grande.svg" alt="Las Islas Malvinas en el centro de un vinilo" width="150">
+
 Landing page dedicada al Rock Nacional Argentino: 38 artistas, 526 álbumes y
 7.300 canciones, con buscador, fichas de banda, discografías navegables y un
 reproductor con estética de vinilo. La música suena con los videos oficiales de
@@ -25,7 +27,8 @@ YouTube.
 - `data/artists.json` — la base de datos completa: discografías, historia, curiosidades y galería
 - `data/audio/` — el video de cada canción, en un archivo por banda (`<id>.json`)
 - `index.js` — servidor Express que sirve el sitio y expone la API
-- `tools/malvinas.py` — genera `img/malvinas.png`, el icono del logo (necesita Pillow)
+- `tools/logo.py` — dibuja el logo (`img/logo.svg` y `img/logo-grande.svg`) y los íconos de la pestaña y del celular (`img/icono*`) a partir del mapa del Instituto Geográfico Nacional (necesita Pillow y numpy)
+- `tools/malvinas.py` — genera `img/malvinas.png`, el logo anterior; ya no se usa
 - `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 - `tools/minis.py` — genera `img/mini/` (necesita Pillow)

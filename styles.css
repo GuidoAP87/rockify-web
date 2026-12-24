@@ -40,13 +40,13 @@ button { font: inherit; color: inherit; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(var(--celeste) 33%, var(--papel) 33% 66%, var(--celeste) 66%); border: 2px solid var(--noche); border-radius: 6px; }
 
 /* --- Barra de arriba --- */
-.navbar { position: sticky; top: 0; z-index: 800; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px var(--margen); background: var(--noche); }
+.navbar { position: sticky; top: 0; z-index: 800; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 8px var(--margen) 11px; background: var(--noche); }
 .navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--celeste) 33.3%, var(--papel) 33.3% 66.6%, var(--celeste) 66.6%); }
 .logo-container { display: flex; align-items: center; gap: 13px; text-decoration: none; }
-.logo-text { font: 400 1.95rem/1 var(--fuente-86); letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
-.arg-flag { font: 800 .74rem/1 var(--fuente-base); background: var(--sol); color: #17120a; padding: 4px 6px; border-radius: 3px; transform: rotate(-5deg); letter-spacing: 0; }
-.malvinas-icon { width: 54px; height: auto; display: block; border-radius: 4px; transition: transform .35s ease; }
-.logo-container:hover .malvinas-icon { transform: rotate(4deg) scale(1.05); }
+.logo-text { font: 400 1.95rem/1 var(--fuente-86); letter-spacing: 1px; }
+.logo-disco { width: 52px; height: 52px; display: block; }
+.logo-container:hover .logo-disco { animation: rascar .55s ease; }
+@keyframes rascar { 30% { transform: rotate(-16deg); } 65% { transform: rotate(9deg); } }
 .nav-links { list-style: none; display: flex; align-items: center; gap: clamp(16px, 2.6vw, 34px); white-space: nowrap; }
 .nav-links a { text-decoration: none; font-weight: 600; color: var(--humo); transition: color .2s; }
 .nav-links a:hover { color: var(--sol); }
@@ -362,11 +362,10 @@ button { font: inherit; color: inherit; }
     .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); }
     .grupo { margin-bottom: 40px; }
     .banda img { width: 84px; height: 84px; }
-    .navbar { padding-block: 10px; gap: 12px; }
+    .navbar { padding-block: 6px 9px; gap: 12px; }
     .logo-container { gap: 9px; }
-    .malvinas-icon { width: 40px; }
-    .logo-text { font-size: 1.4rem; gap: 7px; }
-    .arg-flag { font-size: .6rem; }
+    .logo-disco { width: 40px; height: 40px; }
+    .logo-text { font-size: 1.4rem; }
     .nav-links { gap: 14px; }
     .nav-links a { font-size: .92rem; }
     .container { padding-top: 54px; }
@@ -382,8 +381,6 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 420px) {
-    .arg-flag { display: none; }
-    .malvinas-icon { width: 34px; }
     .logo-text { font-size: 1.28rem; }
     .nav-links { gap: 12px; }
 }
@@ -394,5 +391,5 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
     html.suave { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
-    .muro div { animation: none !important; }
+    .muro div, .logo-disco { animation: none !important; }
 }
