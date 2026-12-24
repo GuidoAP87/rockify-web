@@ -36,6 +36,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.removeEventListener('click', anotar);
     if (pendiente) pendiente.click();
+
+    // El desplazamiento suave empieza con la página ya en su lugar. Si no, al abrir index.html#artistas
+    // el navegador todavía está bajando cuando llegan los datos, y los dos movimientos se suman.
+    const suave = () => document.documentElement.classList.add('suave');
+    if (document.readyState === 'complete') suave();
+    else window.addEventListener('load', suave, { once: true });
 });
 
 // ======================================================

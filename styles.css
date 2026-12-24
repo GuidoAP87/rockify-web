@@ -26,7 +26,8 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-padding-top: 88px; }
+html.suave { scroll-behavior: smooth; } /* la clase la pone script.js, con la página ya en su lugar */
 body { background: var(--noche); color: var(--papel); font: 400 1rem/1.6 var(--fuente-base); padding-bottom: 80px; }
 img { max-width: 100%; }
 img:not([src]) { visibility: hidden; } /* todavía no se sabe cuál va */
@@ -386,7 +387,7 @@ button { font: inherit; color: inherit; }
     .nav-links li:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html.suave { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
     .muro div { animation: none !important; }
 }
