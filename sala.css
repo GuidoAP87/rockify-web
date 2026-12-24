@@ -5,28 +5,36 @@
 .en-la-sala, .en-la-sala body { overflow: hidden; }
 .en-la-sala .muro div { animation-play-state: paused; } /* detrás de la sala no se ve */
 
+/* Tiene dos formas: la sala, que ocupa la ventana, y el reproductor solo, en la esquina (.mini).
+   En la sala nada es un panel: el video está en una tele y los temas en una hoja. Dónde va cada
+   cosa lo calcula sala.js según la ventana, y llega acá en variables (--tele-x, --abajo...). */
 .sala {
     /* La luz de cada lugar sobre lo que se mueve; cambia más abajo */
     --tinte: linear-gradient(transparent, transparent);
     --cae: -7px 8px; /* para dónde cae la sombra del brazo */
+    --raya: rgba(246, 241, 231, .11);
+    /* La hoja con los temas: el papel y las tintas */
+    --letra: Caveat, 'Caveat Brush', 'Segoe Print', cursive;
+    --papel: #fbf8ef; --tinta: #20398c; --roja: #b3262f; --pauta: rgba(70, 120, 190, .32);
 
-    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
-    margin: 0; padding: 0; border: 0; overflow: clip; background: #08070a; color: #f6f1e7;
+    position: fixed; z-index: 1000; inset: 0; overflow: hidden; background: #08070a; color: #f6f1e7;
 }
-.sala::backdrop { background: #08070a; }
-.sala[open] { animation: sala-entra .45s ease both; }
+.sala[hidden] { display: none; }
+.sala.entra { animation: sala-entra .45s ease both; }
 @keyframes sala-entra { from { opacity: 0; } }
 
-.sala-fondo, .sala-escenario, .sala-luz { position: absolute; inset: 0; overflow: clip; transition: opacity .3s ease; }
+.sala-vista { position: absolute; inset: 0; overflow: hidden; }
+.sala-fondo, .sala-escenario, .sala-luz { position: absolute; inset: 0; overflow: hidden; }
+.sala-fondo, .sala-escenario { transition: opacity .3s ease; }
 .sala-escenario { pointer-events: none; }
-.sala.cambiando .sala-fondo, .sala.cambiando .sala-escenario { opacity: 0; }
+.sala.cambiando :is(.sala-fondo, .sala-escenario) { opacity: 0; }
 
 /* La luz: arranca a oscuras y prende con un par de parpadeos */
-.sala-luz { pointer-events: none; background: radial-gradient(130% 100% at 50% 48%, transparent 55%, rgba(4, 2, 8, .5) 100%); }
+.sala-luz { pointer-events: none; background: linear-gradient(rgba(8, 5, 12, .66), transparent 96px), linear-gradient(0deg, rgba(8, 5, 12, .93), rgba(8, 5, 12, .8) calc(var(--abajo) * .72), transparent calc(var(--abajo) + 56px)), radial-gradient(130% 100% at 50% 48%, transparent 55%, rgba(4, 2, 8, .42) 100%); }
 .sala-luz::after { content: ''; position: absolute; inset: 0; background: #050408; opacity: 0; }
 /* Mientras se prepara: primero solo la oscuridad y la tapa, después la sala a oscuras */
 .sala:not(.prendida) .sala-luz::after { opacity: .94; }
-.sala:not(.dibujada) .sala-fondo, .sala:not(.dibujada) .sala-escenario { visibility: hidden; }
+.sala:not(.dibujada) :is(.sala-fondo, .sala-escenario) { visibility: hidden; }
 .sala.prendida .sala-luz::after { animation: prender 1.15s linear both; }
 @keyframes prender { 0%, 18% { opacity: .94; } 22% { opacity: .35; } 27% { opacity: .86; } 44% { opacity: .8; } 50% { opacity: .2; } 56% { opacity: .5; } 100% { opacity: 0; } }
 
@@ -63,16 +71,24 @@
 .late { border-radius: 50%; }
 .sonando .late { animation: late .92s ease-in-out infinite; }
 @keyframes late { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.05); } 40% { transform: scale(.995); } }
-.tele { border-radius: 14px; background: #d6ecff; opacity: .06; animation: tele 3.7s steps(1) infinite; }
-@keyframes tele { 0% { opacity: .06; } 22% { opacity: .15; } 27% { opacity: .03; } 58% { opacity: .1; } 76% { opacity: .01; } 80% { opacity: .13; } }
 .reloj i { bottom: 0; border-radius: 2px; background: #221812; transform-origin: 50% 100%; animation: aguja linear infinite; }
 .reloj .hora { left: -1.8px; width: 3.6px; height: 17px; animation-duration: 43200s; }
 .reloj .minuto { left: -1.2px; width: 2.4px; height: 26px; animation-duration: 3600s; }
 .reloj .segundo { left: -.6px; width: 1.2px; height: 28px; background: #c02f1c; animation-duration: 60s; }
 @keyframes aguja { to { transform: rotate(360deg); } }
 
-/* --- La mesa --- */
-.mesa-foto, .atril-frente { position: absolute; max-width: none; }
+/* --- Los temas, escritos en la hoja de la pared ---
+   Lo escrito es parte de la foto (escribirHoja, en escenas.js), y también el resaltador sobre el
+   que suena. Acá van los botones, que no se ven, y la raya de los que no se pueden escuchar. */
+.hoja button { padding: 0; border: 0; border-radius: 3px; background: transparent; color: transparent; font-size: 1px; overflow: hidden; }
+.hoja button:hover { background: linear-gradient(var(--roja), var(--roja)) 4px calc(100% - 2px) / calc(100% - 8px) 1.6px no-repeat; }
+.hoja button[data-audio="sin audio"] { background: linear-gradient(var(--tinta), var(--tinta)) 3px 55% / calc(100% - 6px) 1.4px no-repeat; }
+.hoja button:focus-visible { outline-color: var(--roja); outline-width: 2px; }
+
+/* --- La mesa y la tele --- */
+.mesa-foto, .atril-frente, .tele-foto, .tele-luz { position: absolute; max-width: none; }
+.tele-luz { background: radial-gradient(closest-side, rgba(158, 192, 255, .34), rgba(120, 160, 255, .12) 55%, transparent); opacity: 0; transition: opacity .7s; }
+.tele-prendida .tele-luz { opacity: 1; }
 .atril-frente { background-image: var(--mesa); background-repeat: no-repeat; clip-path: polygon(1% 39.8%, 98.3% 5.8%, 98.9% 61.2%, 1.8% 95.8%); }
 
 /* --- Lo que se mueve, en 3D ---
@@ -81,7 +97,7 @@
 .mundo, .mundo .funda, .mundo .equipo, .mundo .equipo-tapa, .mundo .disco, .mundo .plato, .mundo .brazo { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
 .mundo * { box-sizing: border-box; }
 
-.despertador { display: none; position: absolute; width: 96px; height: 34px; left: -48px; top: -17px; transform: translate3d(-512px, 0, -168px) rotateY(14deg) translate3d(-26px, -33px, 48.8px); }
+.despertador { display: none; position: absolute; width: 96px; height: 34px; left: -48px; top: -17px; transform: translate3d(438px, 0, 104px) rotateY(-9deg) translate3d(-26px, -33px, 48.8px); }
 .sala[data-lugar="pieza"] .despertador { display: block; }
 .despertador svg { width: 100%; height: 100%; padding: 4px 0; filter: drop-shadow(0 0 2.5px rgba(255, 70, 40, .8)); }
 .puntitos { animation: destello 2s steps(1) infinite; }
@@ -133,115 +149,249 @@
 .sala[data-lugar="living"] { --tinte: linear-gradient(250deg, rgba(255, 190, 100, .2), transparent 52%), linear-gradient(rgba(34, 12, 4, .1), rgba(34, 12, 4, .1)); }
 .sala[data-lugar="living"] .sala-fondo { background: #2a1208; }
 
-/* --- Vista angosta: la funda va parada atrás, sin atril ni despertador --- */
-.sala.alta .atril-frente, .sala.alta .despertador { display: none; }
+/* --- Donde no entra todo de lado a lado ---
+   La funda se guarda: en el celular parado, atrás de la tele */
+.sala:not([data-forma="ancha"]) :is(.atril-frente, .despertador) { display: none; }
+.sala.apretada :is(.tele-foto, .tele-luz) { z-index: 1; }
+.sala.apretada.vuela .tele-foto + .mundo { z-index: 2; }
+.sala.vuela:not(.mini, [data-forma="ancha"]) .pantalla { visibility: hidden; } /* pasa por delante de la tele, que en ese momento no tiene video */
 
 /* --- Solo la tapa --- */
 .sala[data-lugar="tapa"] .mesa-foto, .sala[data-lugar="tapa"] .atril-frente, .sala[data-lugar="tapa"] .equipo { display: none; }
 .sala[data-lugar="tapa"] .funda-frente { box-shadow: 0 40px 90px rgba(0, 0, 0, .55); }
+.sala[data-lugar="tapa"] .sala-escenario::before { content: ''; position: absolute; inset: var(--piso) 0 0; background: linear-gradient(rgba(12, 9, 16, .8), rgba(12, 9, 16, .5)); box-shadow: 0 -1px var(--raya); } /* dónde está apoyado todo */
 .fondo-tapa { position: absolute; inset: -12%; background-size: cover; background-position: center; filter: blur(46px) brightness(.5) saturate(1.25); }
 
-/* --- Controles --- */
-.sala button { font: inherit; color: inherit; cursor: pointer; }
-.sala-boton { display: inline-grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: #f6f1e7; font-size: 1.05rem; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
-.sala-boton:hover { background: rgba(255, 255, 255, .14); }
+/* --- Botones --- */
+.sala :where(button) { font: inherit; color: inherit; cursor: pointer; }
+.sala-boton { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1rem; transition: background .2s, color .2s, transform .15s; }
+.sala-boton:hover { background: rgba(246, 241, 231, .12); }
 .sala-boton:active { transform: scale(.94); }
-.sala :focus-visible, .mini :focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+.sala-boton.con-texto { display: flex; align-items: center; justify-content: center; gap: 9px; width: auto; height: 40px; padding: 0 14px; border-radius: 8px; font-size: .92rem; font-weight: 600; }
+.sala :focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
 
-.sala-arriba { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; padding: 18px 76px; background: linear-gradient(rgba(5, 4, 8, .7), transparent); }
-.sala-cerrar { position: absolute; right: 18px; top: 16px; background: rgba(10, 9, 13, .62); }
-.lugares { position: relative; display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: rgba(10, 9, 13, .72); overflow-x: auto; scrollbar-width: none; }
-.lugares::-webkit-scrollbar { display: none; }
-.lugares button { flex: none; border: 0; border-radius: 7px; background: transparent; padding: 9px 16px; font-size: .92rem; font-weight: 600; color: #cfc8bb; white-space: nowrap; transition: background .2s, color .2s; }
-.lugares button:hover { color: #fff; }
-.lugares button[aria-checked="true"] { background: var(--sol); color: #17120a; }
-
-.sala-abajo { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px 26px; padding: 56px 32px 24px; background: linear-gradient(transparent, rgba(5, 4, 8, .88) 46%); }
-.sala-datos { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.sala-tema { font-size: 1.5rem; line-height: 1.15; font-weight: 750; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.sala-de { color: #d5cdbf; font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sala-aviso { color: #b9b0a1; font-size: .86rem; }
-.sala-aviso:empty { display: none; }
-.sala-controles { display: flex; align-items: center; gap: 10px; }
-.sala-play { width: 64px; height: 64px; background: var(--sol); color: #17120a; font-size: 1.35rem; }
-.sala-play:hover { background: #ffd75e; }
-.sala-extras { display: flex; gap: 8px; justify-content: flex-end; }
-.sala-texto { width: auto; display: inline-flex; align-items: center; gap: 9px; padding: 0 16px; border-radius: 8px; background: rgba(255, 255, 255, .1); font-size: .95rem; font-weight: 600; }
-.sala-texto[aria-expanded="true"] { background: #f6f1e7; color: #17120a; }
+/* --- Arriba: volver, dónde se escucha y el ruido de la púa --- */
+.sala-arriba { position: absolute; z-index: 3; inset: 0 auto auto 0; width: 100%; height: var(--arriba); container-type: inline-size; display: flex; align-items: center; gap: 8px; padding: 0 12px; text-shadow: 0 1px 5px rgba(0, 0, 0, .7); }
 .sala-pua i { width: 1.1em; }
-.sala-pua[aria-pressed="false"] { color: #b9b0a1; }
-.sala-avance { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
-.sala-avance[hidden] { display: none; }
-.sala-avance time { font-variant-numeric: tabular-nums; font-size: .86rem; color: #d5cdbf; }
-.sala-avance input { flex: 1; appearance: none; height: 5px; border-radius: 3px; cursor: pointer; background: linear-gradient(90deg, var(--sol) var(--parte, 0%), rgba(255, 255, 255, .24) var(--parte, 0%)); }
-.sala-avance input::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #fff; }
-.sala-avance input::-moz-range-thumb { width: 15px; height: 15px; border: 0; border-radius: 50%; background: #fff; }
-
-/* --- Panel de temas y discos --- */
-.sala-panel { position: absolute; top: 84px; right: 24px; bottom: 138px; width: 336px; display: flex; flex-direction: column; background: rgba(13, 12, 16, .97); border-radius: 12px; overflow: hidden; animation: panel .3s cubic-bezier(.2, .8, .3, 1) both; }
-.sala-panel[hidden] { display: none; }
-@keyframes panel { from { transform: translateX(30px); opacity: 0; } }
-.sala-solapas { display: flex; border-bottom: 1px solid rgba(255, 255, 255, .13); }
-.sala-solapas button { flex: 1; border: 0; background: transparent; padding: 15px; font-weight: 650; color: #b9b0a1; }
-/* En el celular el panel tapa los botones que lo abren: se cierra desde acá */
-.sala-solapas .panel-cerrar { flex: none; width: 52px; padding: 0; }
-.sala-solapas button[aria-selected="true"] { color: #fff; box-shadow: inset 0 -3px var(--sol); }
-.sala-temas, .sala-discos { overflow-y: auto; flex: 1; padding: 8px; margin: 0; scrollbar-width: thin; scrollbar-color: #5b5662 transparent; }
-.sala-panel[data-ver="temas"] .sala-discos, .sala-panel[data-ver="discos"] .sala-temas { display: none; }
-.sala-temas { position: relative; list-style: none; counter-reset: tema; }
-.sala-temas .lado { padding: 12px 12px 5px; color: #b9b0a1; font-size: .86rem; font-weight: 650; }
-.sala-temas li:not(:first-child).lado { margin-top: 6px; border-top: 1px solid rgba(255, 255, 255, .1); }
-.sala-temas button { counter-increment: tema; width: 100%; display: flex; gap: 14px; align-items: baseline; text-align: left; border: 0; border-radius: 7px; background: transparent; padding: 11px 12px; line-height: 1.3; }
-.sala-temas button::before { content: counter(tema); min-width: 20px; text-align: right; color: #9c94a3; font-variant-numeric: tabular-nums; font-size: .88rem; }
-.sala-temas button.con-audio::after { content: '\f028'; font: 900 .72rem 'Font Awesome 6 Free'; color: var(--celeste); margin-left: auto; }
-.sala-temas button:hover, .sala-discos button:hover { background: rgba(255, 255, 255, .09); }
-.sala-temas button[aria-current] { color: var(--sol); font-weight: 700; }
-.sala-discos button { width: 100%; display: grid; grid-template-columns: 58px 1fr auto; gap: 13px; align-items: center; text-align: left; border: 0; border-radius: 7px; background: transparent; padding: 7px; line-height: 1.25; }
-.sala-discos img { width: 58px; height: 58px; object-fit: cover; border-radius: 3px; }
-.sala-discos small { color: #9c94a3; padding-right: 6px; }
-.sala-discos button[aria-current] { color: var(--sol); font-weight: 700; }
-
-/* --- La barra al salir de la sala --- */
-.mini { position: fixed; z-index: 900; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(580px, calc(100% - 24px)); display: flex; align-items: center; gap: 2px; padding: 8px 10px 8px 8px; border-radius: 14px; background: #1b1920; color: #f6f1e7; box-shadow: 0 14px 44px rgba(0, 0, 0, .66), inset 0 0 0 1px rgba(255, 255, 255, .1); animation: mini .4s cubic-bezier(.2, .8, .3, 1) both; }
-.mini[hidden] { display: none; }
-@keyframes mini { from { transform: translate(-50%, 130%); } }
-.mini-abrir { flex: 1; min-width: 0; display: flex; align-items: center; gap: 13px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; font: inherit; border-radius: 9px; }
-.mini-disco { flex: none; width: 54px; height: 54px; border-radius: 50%; background: url('img/sala/vinilo.webp') center / 100% 100%; display: grid; place-items: center; animation: gira 1.8s linear infinite; animation-play-state: paused; }
-.mini.sonando .mini-disco { animation-play-state: running; }
-@keyframes gira { to { transform: rotate(360deg); } }
-.mini-disco img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
-.mini-datos { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.mini-datos > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mini-datos span { color: #b9b0a1; font-size: .86rem; }
-.con-mini { padding-bottom: 100px; }
-
-/* --- Celular --- */
-@media (max-width: 760px) {
-    .sala-arriba { padding: 12px 66px 24px 12px; justify-content: flex-start; }
-    .sala-cerrar { right: 10px; top: 11px; }
-    .lugares button { padding: 9px 13px; font-size: .88rem; }
-    .sala-abajo { grid-template-columns: 1fr; padding: 60px 18px 18px; gap: 12px; justify-items: center; text-align: center; }
-    .sala-datos { width: 100%; align-items: center; }
-    .sala-tema { font-size: 1.28rem; }
-    .sala-de { max-width: 100%; }
-    .sala-extras { justify-content: center; }
-    .sala-avance { width: 100%; }
-    .sala-panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; height: min(62vh, 480px); z-index: 4; background: #131116; animation-name: panel-sube; }
-    .sala-solapas { padding-right: 0; }
-    .mini [data-hacer="anterior"], .mini .mini-sala { display: none; }
-    .polvo { display: none !important; }
+.sala-pua[aria-pressed="false"] { opacity: .68; }
+.lugares { position: relative; min-width: 0; margin: 0 auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.lugares::-webkit-scrollbar { display: none; }
+.lugares button { flex: none; border: 0; background: transparent; padding: 8px 13px; font-size: .92rem; line-height: 1.4; font-weight: 600; color: #d8d0c2; white-space: nowrap; transition: color .2s; }
+.lugares button:hover { color: #fff; }
+.lugares button[aria-checked="true"] { color: #fff; background: linear-gradient(var(--sol), var(--sol)) 50% calc(100% - 4px) / calc(100% - 26px) 2px no-repeat; }
+@container (max-width: 745px) { /* no entra todo: la flecha se entiende sola */
+    .sala-arriba .sala-cerrar { width: 44px; padding: 0; }
+    .sala-arriba .sala-cerrar span { display: none; }
+    .sala-arriba .sala-pua { gap: 6px; padding: 0 8px; }
 }
-@keyframes panel-sube { from { transform: translateY(40px); opacity: 0; } }
+@container (max-width: 480px) {
+    .sala-arriba .sala-pua span { display: none; }
+    .sala-arriba .sala-pua { width: 44px; }
+    .lugares button { padding-inline: 10px; }
+}
 
-/* Ventanas muy bajas: los datos comparten renglón con los controles */
-@media (max-height: 480px) and (min-width: 761px) {
-    .sala-abajo { padding: 26px 24px 12px; }
-    .sala-tema { font-size: 1.1rem; -webkit-line-clamp: 1; }
-    .sala-play { width: 50px; height: 50px; }
+/* --- La pantalla ---
+   El video oficial de cada tema, en el vidrio de la tele, que es parte de la foto. YouTube pide
+   que mientras suena se vea entero, sin nada encima y de 200 px de lado como mínimo. */
+.pantalla-video, .pantalla-cartel { position: absolute; inset: 0; }
+.pantalla-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.sala:not(.con-video) .pantalla-video, .con-video .pantalla-cartel { visibility: hidden; }
+.sin-pantalla .pantalla { display: none; }
+.sala:not(.mini) .pantalla { position: absolute; z-index: 2; left: var(--tele-x); top: var(--tele-y); width: var(--tele-w); height: var(--tele-h); overflow: hidden; border-radius: 9px; }
+.sala:not(.mini):not(.tele-prendida) .pantalla-video { visibility: hidden; }
+.sala:not(.mini).tele-prendida .pantalla { background: #050507; animation: tele-prende .4s ease-out; }
+@keyframes tele-prende { from { opacity: .2; } }
+
+/* Lo que se ve si no hay video */
+.pantalla-cartel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 7%; text-align: center; font-size: clamp(.84rem, calc(var(--tele-h) * .066), 1.1rem); line-height: 1.32; }
+.pantalla-cartel strong { font-size: 1.12em; line-height: 1.22; text-wrap: balance; }
+.pantalla-cartel p { margin: 0; color: #d5cdbf; text-wrap: balance; }
+.pantalla-cartel :is(a, button) { margin-top: 7px; padding: 8px 15px; border: 0; border-radius: 7px; background: #f6f1e7; color: #17120a; font-weight: 700; line-height: 1.3; text-decoration: none; transition: background .2s; }
+.pantalla-cartel :is(a, button):hover { background: #fff; }
+
+/* --- Abajo: qué suena y los controles --- */
+.sala-datos, .sala-datos > * { min-width: 0; }
+.sala-datos { display: grid; gap: 1px; }
+.sala-datos > * { overflow: hidden; white-space: nowrap; }
+.sala-tema { font-size: 1.12rem; line-height: 1.3; font-weight: 750; }
+.sala-tema span { display: inline-block; }
+/* El que no entra se corre hasta mostrar el final, y vuelve */
+.sala-tema.largo { margin-left: -12px; padding-left: 12px; mask-image: linear-gradient(90deg, transparent, #000 12px calc(100% - 26px), transparent); }
+.sala-tema.largo span { animation: pasa calc(6s + var(--sobra) * 40ms) ease-in-out 1s infinite alternate; }
+@keyframes pasa { 0%, 24% { transform: none; } 76%, 100% { transform: translateX(calc(var(--sobra) * -1px - 26px)); } }
+.sala-de { display: flex; align-items: center; gap: 9px; color: #cfc7b9; font-size: .92rem; line-height: 1.45; }
+.sala-de span { overflow: hidden; text-overflow: ellipsis; }
+.sala-de small { flex: none; padding: 1px 7px; border-radius: 4px; background: rgba(246, 241, 231, .16); color: #f6f1e7; font-size: .78rem; font-weight: 600; }
+.sala-de small[hidden] { display: none; }
+.sala-aviso { color: #ffd766; font-size: .92rem; line-height: 1.45; text-overflow: ellipsis; }
+.sala-aviso:empty, .sala-aviso:not(:empty) + .sala-de { display: none; }
+
+.sala-avance input { appearance: none; width: 100%; height: 16px; margin: 0; border-radius: 3px; cursor: pointer; background: linear-gradient(90deg, var(--sol) var(--parte, 0%), rgba(246, 241, 231, .26) var(--parte, 0%)) center / 100% 4px no-repeat; }
+.sala-avance input:disabled { cursor: default; }
+.sala-avance input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.sala-avance input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.sala-avance input:disabled::-webkit-slider-thumb { visibility: hidden; }
+.sala-avance input:disabled::-moz-range-thumb { visibility: hidden; }
+.sala-avance time { font-variant-numeric: tabular-nums; font-size: .8rem; line-height: 1.4; color: #cfc7b9; }
+
+.sala-controles { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.sala-boton.sala-play { width: 48px; height: 48px; background: var(--sol); color: #17120a; font-size: 1.08rem; }
+.sala-boton.sala-play:hover { background: #ffd75e; }
+.sala-play .fa-play { translate: 8%; } /* a ojo queda más al medio */
+
+.sala:not(.mini) .sala-abajo {
+    position: absolute; z-index: 3; inset: auto auto 0 0; width: 100%; height: var(--abajo); padding: 0 26px;
+    display: grid; align-content: center; align-items: center; column-gap: 28px;
+    grid-template: "datos controles nota" 48px "datos avance nota" 24px / minmax(0, 1fr) minmax(280px, 38%) minmax(0, 1fr);
+}
+.sala:not(.mini) .sala-datos { grid-area: datos; }
+.sala:not(.mini) .sala-controles { grid-area: controles; }
+.sala:not(.mini) .sala-avance { grid-area: avance; min-width: 0; display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; gap: 10px; }
+.sala-avance time:last-child { order: 1; text-align: right; }
+.sala-avance time { order: -1; }
+
+/* La nota: donde no se llega a leer la hoja de la pared */
+.sala-nota { grid-area: nota; justify-self: end; position: relative; width: 78px; height: 62px; padding: 5px 9px; border: 0; overflow: hidden; background: linear-gradient(transparent 21px, var(--pauta) 21px 22px, transparent 22px), var(--papel); color: var(--tinta); font-family: var(--letra); font-weight: 600; text-align: left; transform: rotate(2.4deg); box-shadow: 0 5px 14px rgba(0, 0, 0, .5); transition: transform .2s; }
+.sala-nota:hover { transform: rotate(0) translateY(-3px); }
+.sala-nota b { display: block; font-size: 1.28rem; line-height: 17px; color: var(--roja); }
+.sala-nota i { display: block; font-size: 9px; line-height: 8.4px; font-style: normal; white-space: nowrap; opacity: .82; }
+.con-hoja .sala-nota { display: none; }
+
+/* --- La hoja grande ---
+   Se despega de la pared (o sale de la nota) y viene adelante. Nunca tapa la tele. */
+.sala-panel { display: none; position: absolute; z-index: 4; left: 12px; right: calc(100% - var(--tele-izq) + 10px); top: calc(var(--arriba) + 2px); bottom: var(--panel-abajo); max-width: 640px; margin-inline: auto; flex-direction: column; background: linear-gradient(90deg, transparent 46px, rgba(214, 70, 80, .42) 46px 47px, transparent 47px), var(--papel); color: var(--tinta); font: 600 1.42rem/1.2 var(--letra); box-shadow: 0 24px 70px rgba(0, 0, 0, .62), 0 2px 6px rgba(0, 0, 0, .5); transform: rotate(-.5deg); }
+.compacta .sala-panel .sala-solapas { height: 48px; }
+.con-lista .sala-panel { display: flex; animation: hoja-viene .5s cubic-bezier(.2, .75, .25, 1); }
+@keyframes hoja-viene { from { transform: translate(var(--de-x), var(--de-y)) rotate(1deg) scale(var(--de-k)); } }
+.con-lista .sala-luz { background-color: rgba(8, 5, 12, .42); }
+.sala-luz { transition: background-color .3s; }
+/* Las perforaciones de donde se arrancó */
+.sala-panel::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 34px; background: radial-gradient(circle at 17px 20px, rgba(20, 12, 24, .82) 5px, transparent 5.8px) 0 0 / 34px 40px; pointer-events: none; }
+.sala-solapas { flex: none; display: flex; align-items: end; gap: 26px; height: 58px; padding: 0 8px 0 60px; border-bottom: 1px solid var(--pauta); }
+.sala-solapas button { border: 0; background: transparent; padding: 0 2px 8px; font-size: 1.7rem; line-height: 1.2; color: inherit; white-space: nowrap; opacity: .66; }
+.sala-solapas button:hover { opacity: 1; }
+.sala-solapas button[aria-selected="true"] { opacity: 1; color: var(--roja); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.4Q26 .6 52 3.2T99 2.4' fill='none' stroke='%23b3262f' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 calc(100% - 4px) / 100% 6px no-repeat; }
+.sala-solapas small { font-size: .74em; }
+.sala-solapas .panel-cerrar { align-self: center; margin-left: auto; width: 44px; height: 44px; padding: 0; font: 1.05rem/1 var(--fuente-base); }
+@media (max-width: 345px) { /* el celular más angosto */
+    .sala-panel .sala-solapas { gap: 14px; padding: 0 0 0 48px; }
+    .sala-panel .sala-solapas button:not(.panel-cerrar) { font-size: 1.32rem; }
+}
+.sala-temas, .sala-discos { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0 10px 0 52px; scrollbar-width: thin; scrollbar-color: rgba(90, 80, 70, .5) transparent; }
+.sala-panel[data-ver="temas"] .sala-discos, .sala-panel[data-ver="discos"] .sala-temas { display: none; }
+.sala-temas { list-style: none; counter-reset: tema; background: repeating-linear-gradient(transparent 0 39px, var(--pauta) 39px 40px) local; }
+.sala-temas li { height: 40px; }
+.sala-temas .lado { padding: 11px 8px 0; color: var(--roja); font-size: 1.3rem; }
+.sala-temas button, .sala-discos button { width: 100%; border: 0; background: transparent; text-align: left; }
+.sala-temas button { counter-increment: tema; display: flex; align-items: baseline; gap: 10px; height: 40px; padding: 9px 8px 0; white-space: nowrap; }
+/* Cada renglón, apenas torcido */
+.sala-temas li:nth-child(3n+1) button { transform: rotate(-.35deg) translateX(2px); }
+.sala-temas li:nth-child(4n+2) button { transform: rotate(.3deg) translateX(-1px); }
+.sala-temas li:nth-child(5n) button { transform: rotate(-.2deg) translateX(4px); }
+.sala-temas button::before { content: counter(tema) '.'; flex: none; min-width: 22px; text-align: right; color: var(--roja); }
+.sala-temas button span { overflow: hidden; text-overflow: ellipsis; margin-left: -7px; padding: 0 9px 0 7px; } /* con aire: la última letra se sale de su lugar */
+.sala-temas button[data-audio]:not([data-audio=""])::after { content: attr(data-audio); flex: none; margin-left: auto; padding-left: 8px; color: var(--roja); font-size: .84em; }
+.sala-temas button[data-audio="sin audio"] span { text-decoration: line-through 1.5px; opacity: .78; }
+.sala-temas button:hover span, .sala-discos button:hover span { text-decoration: underline 1.5px var(--roja); text-underline-offset: 3px; }
+.sala-temas button[aria-current] span { background: rgba(255, 214, 10, .55); border-radius: 12px 5px 14px 6px / 6px 14px 7px 12px; }
+.sala-discos { padding-block: 10px 14px; }
+.sala-discos button { display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: center; padding: 6px 8px; line-height: 1.1; }
+.sala-discos img { width: 54px; height: 54px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); transform: rotate(-1.6deg); }
+.sala-discos button:nth-child(even) img { transform: rotate(1.4deg); }
+.sala-discos small { color: var(--roja); font-size: .9em; }
+.sala-discos button[aria-current] span { justify-self: start; padding: 1px 9px; margin-left: -9px; background: rgba(255, 214, 10, .55); border-radius: 12px 5px 14px 6px / 6px 14px 7px 12px; }
+.sala-panel :focus-visible, .sala-nota:focus-visible { outline-color: var(--roja); }
+/* El papel y la tinta de cada lugar, como en la pared */
+.sala[data-lugar="ensayo"] { --papel: #f5f1e9; --tinta: #17151b; --pauta: transparent; }
+.sala[data-lugar="terraza"] { --tinta: #263a6b; }
+.sala[data-lugar="living"] { --papel: #f6ecd3; --tinta: #4a2a18; --roja: #a03020; --pauta: rgba(120, 84, 40, .22); }
+.sala[data-lugar="tapa"] { --tinta: #22242e; }
+
+/* --- El celular parado: la tele arriba, y la hoja sube desde abajo ---*/
+.sala[data-forma="alta"]:not(.mini) .sala-abajo { padding: 0 18px; column-gap: 14px; grid-template: "datos nota" 56px "avance avance" 24px "controles controles" 58px / minmax(0, 1fr) auto; }
+.sala[data-forma="alta"]:not(.mini) .sala-controles { gap: 20px; }
+.sala[data-forma="alta"]:not(.mini):not(.compacta) .sala-play { width: 56px; height: 56px; font-size: 1.2rem; }
+.sala[data-forma="alta"] .sala-nota { width: 72px; height: 54px; }
+.sala[data-forma="alta"] .sala-panel { left: 8px; right: 8px; top: calc(var(--tele-pie) + 6px); }
+.sala[data-forma="alta"]:not(.mini) :is(.pantalla, .tele-foto, .tele-luz) { transition: translate .4s cubic-bezier(.3, .1, .2, 1); }
+.sala[data-forma="alta"].con-lista:not(.mini) :is(.pantalla, .tele-foto, .tele-luz) { translate: 0 calc(var(--corre) * -1); }
+
+/* --- El celular acostado: la tele de arriba abajo, y lo demás a su izquierda --- */
+.sala[data-forma="baja"]:not(.mini) :is(.sala-arriba, .sala-abajo) { width: calc(var(--tele-izq) - 4px); container-type: inline-size; }
+@container (max-width: 270px) { .sala-controles [data-hacer="anterior"] { display: none; } }
+.sala[data-forma="baja"] .sala-panel { left: 8px; top: 6px; }
+
+/* --- Con poco lugar abajo, todo en un renglón y el avance arriba --- */
+.sala.compacta:not(.mini) .sala-abajo { padding: 0 12px; column-gap: 6px; grid-template: "avance avance avance" 16px "datos controles nota" minmax(48px, 1fr) / minmax(0, 1fr) auto auto; align-content: stretch; }
+.sala.compacta:not(.mini) .sala-avance { display: block; }
+.sala.compacta:not(.mini) .sala-avance input { display: block; }
+.sala.compacta:not(.mini) .sala-avance time { display: none; }
+.sala.compacta:not(.mini) .sala-controles { gap: 0; }
+.sala.compacta:not(.mini) .sala-controles .sala-boton:not(.sala-play) { width: 38px; }
+.sala.compacta:not(.mini) .sala-play { width: 44px; height: 44px; font-size: 1rem; }
+.sala.compacta:not(.mini) .sala-tema { font-size: 1rem; }
+.sala.compacta:not(.mini) :is(.sala-de, .sala-aviso) { font-size: .84rem; }
+.sala.compacta .sala-nota { width: 52px; height: 42px; padding: 4px 6px; }
+.sala.compacta .sala-nota b { font-size: 1.02rem; line-height: 14px; }
+.sala.compacta .sala-nota { background: linear-gradient(transparent 17px, var(--pauta) 17px 18px, transparent 18px), var(--papel); }
+
+/* --- El reproductor solo, al salir de la sala: una ventanita, con sus botones arriba --- */
+.sala:not(.mini) > :is(.sala-girando, .sala-volver, .sala-sacar), .sala.mini :is(.sala-arriba, .sala-vista, .sala-nota, .sala-panel) { display: none; }
+.mini .sala-abajo { display: contents; }
+.sala.mini {
+    z-index: 900; inset: auto 18px 18px auto; width: 400px; display: grid; padding: 0 8px 8px; border-radius: 14px; background: #1d1b22;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .62), inset 0 0 0 1px rgba(246, 241, 231, .12);
+    grid-template:
+        "girando datos controles volver sacar" 58px
+        "avance avance avance avance avance" auto
+        "video video video video video" auto / auto minmax(0, 1fr) auto auto auto;
+    align-items: center; animation: mini .35s cubic-bezier(.2, .8, .3, 1) both;
+}
+.sala.mini[hidden] { display: none; }
+@keyframes mini { from { transform: translateY(24px); } }
+.sala.mini:is(.guardada, :not(.con-video)) { /* sin video queda un renglón */
+    padding: 8px 8px 0;
+    grid-template:
+        "avance avance avance avance avance" auto
+        "girando datos controles volver sacar" 62px / auto minmax(0, 1fr) auto auto auto;
+}
+.mini:is(.guardada, :not(.con-video)) .pantalla, .mini.con-video:not(.guardada) .sala-girando { display: none; }
+.mini .pantalla { grid-area: video; position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; overflow: hidden; background: #08080b; }
+.mini .pantalla::before { content: ''; position: absolute; inset: -30px; background: var(--tapa) center / cover; filter: blur(22px) brightness(.38) saturate(1.2); }
+.sala-girando { grid-area: girando; width: 46px; height: 46px; margin-left: 4px; border-radius: 50%; background: url('img/sala/vinilo.webp') center / 100% 100%; display: grid; place-items: center; cursor: pointer; animation: gira 1.8s linear infinite; animation-play-state: paused; }
+.sonando .sala-girando { animation-play-state: running; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.sala-girando img { width: 21px; height: 21px; border-radius: 50%; object-fit: cover; }
+.mini .sala-datos { grid-area: datos; align-self: center; gap: 0; padding: 0 6px 0 10px; cursor: pointer; }
+.mini .sala-tema { font-size: 1rem; }
+.mini :is(.sala-de, .sala-aviso) { font-size: .86rem; }
+.mini .sala-de small { display: none; }
+.mini .sala-avance { grid-area: avance; display: block; }
+.mini .sala-avance input { display: block; height: 10px; background-size: 100% 3px; border-radius: 0; }
+.mini .sala-avance input::-webkit-slider-thumb { width: 10px; height: 10px; }
+.mini .sala-avance time, .mini [data-hacer="anterior"] { display: none; }
+.mini .sala-controles { grid-area: controles; gap: 0; }
+.mini .sala-boton { width: 40px; height: 40px; }
+.mini .sala-boton.sala-play { width: 42px; height: 42px; font-size: .95rem; }
+.sala-volver { grid-area: volver; }
+.sala-sacar { grid-area: sacar; }
+/* Para que el final de la página no quede tapado */
+.con-mini { padding-bottom: 110px; }
+.con-pantalla { padding-bottom: 340px; }
+@media (max-width: 1000px), (max-height: 600px) {
+    .sala.mini { width: 372px; }
+}
+@media (max-height: 356px) {
+    .sala.mini { inset: auto 4px 4px auto; width: 364px; padding: 0 4px 4px; grid-template-rows: 50px auto auto; }
+}
+@media (max-width: 559px) {
+    .sala.mini { inset: auto 0 0; width: auto; padding: 0; border-radius: 16px 16px 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sala[open], .sala.prendida .sala-luz::after, .cuarto *, .puntitos, .sala-panel, .mini, .mini-disco { animation: none !important; }
+    .sala, .con-lista .sala-panel, .sala.prendida .sala-luz::after, .cuarto *, .puntitos, .sala-girando, .sala-tema span, .sala .pantalla { animation: none !important; }
+    .sala-tema.largo { mask-image: none; text-overflow: ellipsis; }
+    .sala-tema span { display: inline; }
     .polvo, .cielo, .pajaros { display: none !important; } /* quietos no tienen gracia */
-    .sala-fondo, .sala-escenario { transition: none; }
+    .sala-fondo, .sala-escenario, .sala .pantalla, .tele-foto, .tele-luz { transition: none !important; }
 }

@@ -86,7 +86,7 @@ const Buscador = (() => {
                 discos.push(disco);
                 album.songs.forEach((song, t) => {
                     const titulo = getSongTitle(song), f = fichar(titulo);
-                    canciones.push({ disco, t, titulo, ficha: f, archivo: getSongFile(song), conocida: conocidas.has(f.b) });
+                    canciones.push({ disco, t, titulo, ficha: f, conocida: conocidas.has(f.b) });
                 });
             });
         });
@@ -268,14 +268,14 @@ const Buscador = (() => {
     const mini = tapa => `img/mini/${tapa.replace(/^img\//, '').replace(/\.\w+$/, '.webp')}`;
 
     function filaCancion({ cancion }, tokens) {
-        const { disco, t, titulo, archivo } = cancion, { artist, i, album } = disco;
+        const { disco, t, titulo } = cancion, { artist, i, album } = disco;
         const pagina = `album.html?artistId=${artist.id}&albumIndex=${i}`;
         return `
         <li class="tema">
             <span class="tema-tapa"><img src="${escapar(mini(album.cover))}" data-tapa="${escapar(album.cover)}" alt="" width="52" height="52" loading="lazy" onerror="this.onerror = usarGenerica; this.src = this.dataset.tapa"></span>
             <button type="button" class="tema-titulo" data-tema="${artist.id}-${i}-${t}">${resaltar(titulo, tokens)}</button>
             <span class="tema-datos"><a href="detalle.html?id=${artist.id}">${resaltar(artist.name, tokens)}</a><span class="tema-punto"> · </span><a href="${pagina}">${resaltar(album.title, tokens)}</a><span class="tema-anio"><span class="tema-punto"> · </span>${album.year || ''}</span></span>
-            ${archivo ? '<i class="fas fa-music" title="Con audio"></i>' : '<i class="fas fa-play"></i>'}
+            <i class="fas fa-play"></i>
             <a class="tema-ir" href="${pagina}" aria-label="Ver el disco ${escapar(album.title)}"><i class="fas fa-chevron-right"></i></a>
         </li>`;
     }
@@ -564,7 +564,7 @@ const Buscador = (() => {
             if (tema) {
                 const [banda, album, t] = tema.split('-').map(Number);
                 ponerDisco(banda, album, t, b.closest('.tema').querySelector('img'));
-            } else if (disco) ponerDisco(Number(b.dataset.banda), Number(disco), 0, b.querySelector('.edicion-foto'));
+            } else if (disco) ponerDisco(Number(b.dataset.banda), Number(disco), null, b.querySelector('.edicion-foto'));
             else if (destacada) {
                 const card = b.closest('.card');
                 ponerDestacada(datos.find(a => a.id === Number(card.dataset.id)), Number(destacada), card.querySelector('img'));

@@ -4,9 +4,16 @@
 // El reproductor del sitio. Al poner un disco se abre un lugar en 3D: el vinilo
 // sale de la funda, vuela al tocadiscos y baja la púa. El lugar lo elige quien
 // escucha y queda guardado en el navegador. Los lugares están en escenas.js; los
-// surcos, la etiqueta y el ruido de la púa, en vinilo.js.
+// surcos, la etiqueta y el ruido de la púa, en vinilo.js; la música y la pantalla donde
+// se ven los videos, en sonido.js.
 //
-// El cuarto y la mesa son fotos. Lo que se mueve (la funda, el disco, el plato y el
+// Tiene dos formas. Abierta ocupa toda la ventana: el video se ve en una tele chica apoyada en
+// la mesa, y los temas están escritos a mano en una hoja pegada en la pared, que se puede traer
+// adelante. Al salir queda solo el reproductor, como una ventanita en la esquina.
+// La pantalla de la tele es siempre el mismo nodo, y lo que cambia es dónde la pone el CSS: si
+// se moviera de lugar en el documento, se cortaría la música.
+//
+// El cuarto, la mesa y la tele son fotos. Lo que se mueve (la funda, el disco, el plato y el
 // brazo) está en 3D, visto con la misma cámara con que se sacaron esas fotos.
 //
 // Un "disco" es { clave, artistId, albumIndex, artista, titulo, anio, tapa, temas }.
@@ -26,18 +33,24 @@ const Sala = (() => {
 
     // Las cámaras de las fotos de la mesa: son las VISTAS de tools/estudio/fotos.js, y si
     // cambia una hay que cambiar la otra. ojo es la altura desde donde se mira; foto, lo
-    // que abarca la imagen; borde, dónde termina la mesa atrás.
+    // que abarca la imagen; borde, dónde termina la mesa atrás. Donde la funda no entra al
+    // lado del tocadiscos, presenta es dónde se la ve mientras sale el disco.
     const VISTAS = {
-        ancha: { base: [980, 640], piso: .645, inclinacion: 32, ojo: 221, foto: { x: -960, y: -340, w: 1920, h: 710 }, borde: -133,
-            funda: { x: -262, y: -162, z: -70, ry: 6 }, equipo: { x: 150, z: 4 }, salida: { x: 222, y: -34 } },
-        alta: { base: [530, 830], piso: .6, inclinacion: 34, ojo: 300, foto: { x: -400, y: -300, w: 800, h: 750 }, borde: -148,
-            funda: { x: 0, y: -160, z: -212, ry: 0 }, equipo: { x: 0, z: 8 }, salida: { x: 0, y: -206 } }
+        ancha: { inclinacion: 32, ojo: 221, foto: { x: -960, y: -340, w: 1920, h: 710 }, borde: -133,
+            funda: { x: -400, y: -162, z: -70, ry: 6 }, equipo: { x: 0, z: 4 }, salida: { x: 222, y: -34 } },
+        alta: { inclinacion: 34, ojo: 300, foto: { x: -400, y: -400, w: 800, h: 850 }, borde: -275,
+            presenta: { x: 0, y: -160, z: -150, ry: 0 }, equipo: { x: 0, z: 8 }, salida: { x: 0, y: -206 } }
     };
-    // El frente del atril, que tapa el pie de la funda (solo en la vista ancha)
-    const ATRIL = { x: -362, y: -66, w: 216, h: 40 };
+    const ACOSTADO = { presenta: { x: 6, y: -165, z: -50, ry: 4 }, salida: { x: 130, y: -120 } };
+    // El frente del atril, que tapa el pie de la funda
+    const ATRIL = { x: -496, y: -66, w: 216, h: 40 };
+    // La foto de la tele (tools/estudio/teles.js): el video mide 272 x 204, y alrededor están
+    // la tele y su sombra. YouTube pide 200 px de alto como mínimo: por eso no baja de .985
+    const TELE = { w: 272, h: 204, izq: 84, sup: 106, ancho: 440, alto: 414, minimo: .985 };
+    const HOJA = ESCENAS.HOJA; // la de la pared: dónde está y cuánto entra
 
-    const audio = new Audio();
-    let caja = null;           // el <dialog>
+    let caja = null;           // todo el reproductor
+    let abierta = false;       // está en la sala; si no, queda en la esquina
     const n = {};              // nodos internos
     let disco = null;          // el disco cargado
     let vestido = null;        // el disco y el lado que muestran la funda y el vinilo
@@ -51,12 +64,18 @@ const Sala = (() => {
     let sonando = false;       // el plato gira y la púa está apoyada
     let puesto = false;        // el vinilo está en el plato
     let enPausa = false;       // lo frenó quien escucha
+    let terminado = false;     // sonó hasta el final y el brazo volvió solo
+    let guardada = false;      // afuera de la sala, con la música en pausa, la pantalla se va
+    let mostrada = false;      // la funda está adelante, donde se la ve bien
+    let prendida = false;      // la tele: desde que baja la púa hasta que se cambia o termina el tema
+    let listado = null;        // el disco que muestran las listas
+    let cartelPuesto = '';     // lo que dice la pantalla cuando no hay video
+    let arrastra = false;      // están moviendo la barra de avance
     let giros = [];
     let velocidad = 0;
     let rampa = 0;
     let vecinos = () => [];    // los otros discos de la banda; lo define script.js
     let alElegirVecino = () => {};
-    let mini = null;
 
     // --------------------------------------------------
     //  Lugar elegido
@@ -78,13 +97,17 @@ const Sala = (() => {
     //  Armado
     // --------------------------------------------------
     function crear() {
-        caja = document.createElement('dialog');
+        caja = document.createElement('section');
         caja.className = 'sala';
-        caja.setAttribute('aria-label', 'Sala de escucha');
+        caja.hidden = true;
         caja.innerHTML = `
+            <div class="sala-vista">
             <div class="sala-fondo"></div>
             <div class="sala-escenario" aria-hidden="true">
                 <img class="mesa-foto" alt="" decoding="sync">
+                <div class="mundo"></div>
+                <i class="tele-luz"></i>
+                <img class="tele-foto" alt="" decoding="sync">
                 <div class="mundo">
                     <div class="despertador"></div>
                     <div class="funda">
@@ -113,51 +136,54 @@ const Sala = (() => {
                 <div class="atril-frente"></div>
             </div>
             <div class="sala-luz"></div>
-
-            <div class="sala-arriba">
-                <div class="lugares" role="radiogroup" aria-label="Dónde lo escuchás"></div>
-                <button type="button" class="sala-boton sala-cerrar" aria-label="Salir de la sala"><i class="fas fa-times"></i></button>
             </div>
 
-            <aside class="sala-panel" hidden>
+            <div class="sala-arriba">
+                <button type="button" class="sala-boton con-texto sala-cerrar" aria-label="Volver a la página" title="Volver a la página. La música sigue"><i class="fas fa-chevron-left"></i><span>Volver</span></button>
+                <div class="lugares" role="radiogroup" aria-label="Dónde lo escuchás"></div>
+                <button type="button" class="sala-boton con-texto sala-pua" data-hacer="pua" aria-pressed="true" title="El ruido de la púa sobre el vinilo"><i class="fas fa-volume-down"></i><span>Púa</span></button>
+            </div>
+
+            <span class="sala-girando" aria-hidden="true"><img alt=""></span>
+            <div class="sala-abajo">
+            <div class="sala-datos">
+                <strong class="sala-tema"><span></span></strong>
+                <span class="sala-aviso" role="status"></span>
+                <span class="sala-de"><span></span><small hidden title="La del disco no está en YouTube">Otra versión</small></span>
+            </div>
+            <div class="sala-avance"><input type="range" min="0" max="1000" value="0" aria-label="Avance del tema"><time>0:00</time><time>0:00</time></div>
+            <div class="sala-controles">
+                <button type="button" class="sala-boton" data-hacer="anterior" aria-label="Tema anterior"><i class="fas fa-step-backward"></i></button>
+                <button type="button" class="sala-boton sala-play" data-hacer="alternar" aria-label="Pausar"><i class="fas fa-pause"></i></button>
+                <button type="button" class="sala-boton" data-hacer="siguiente" aria-label="Tema siguiente"><i class="fas fa-step-forward"></i></button>
+            </div>
+            <button type="button" class="sala-nota" data-hacer="lista" aria-label="Ver los temas y los otros discos" aria-expanded="false" aria-controls="sala-panel"><b>Temas</b><span></span></button>
+            </div>
+
+            <div class="sala-panel" id="sala-panel" data-ver="temas">
                 <div class="sala-solapas" role="tablist">
-                    <button type="button" role="tab" data-solapa="temas">Temas</button>
-                    <button type="button" role="tab" data-solapa="discos">Otros discos</button>
-                    <button type="button" class="panel-cerrar" data-hacer="cerrarPanel" aria-label="Cerrar la lista"><i class="fas fa-chevron-down"></i></button>
+                    <button type="button" role="tab" data-solapa="temas">Temas <small></small></button>
+                    <button type="button" role="tab" data-solapa="discos">Otros discos <small></small></button>
+                    <button type="button" class="panel-cerrar" data-hacer="lista" aria-label="Dejar la hoja en su lugar"><i class="fas fa-times"></i></button>
                 </div>
                 <ol class="sala-temas"></ol>
                 <div class="sala-discos"></div>
-            </aside>
+            </div>
 
-            <div class="sala-abajo">
-                <div class="sala-avance" hidden><input type="range" min="0" max="1000" value="0" aria-label="Avance del tema"><time>0:00</time></div>
-                <div class="sala-datos">
-                    <strong class="sala-tema"></strong>
-                    <span class="sala-de"></span>
-                    <span class="sala-aviso" role="status"></span>
-                </div>
-                <div class="sala-controles">
-                    <button type="button" class="sala-boton" data-hacer="anterior" aria-label="Tema anterior"><i class="fas fa-step-backward"></i></button>
-                    <button type="button" class="sala-boton sala-play" data-hacer="alternar" aria-label="Pausar"><i class="fas fa-pause"></i></button>
-                    <button type="button" class="sala-boton" data-hacer="siguiente" aria-label="Tema siguiente"><i class="fas fa-step-forward"></i></button>
-                </div>
-                <div class="sala-extras">
-                    <button type="button" class="sala-boton sala-texto" data-abrir="temas" aria-expanded="false"><i class="fas fa-list-ol"></i> Temas</button>
-                    <button type="button" class="sala-boton sala-texto" data-abrir="discos" aria-expanded="false"><i class="fas fa-compact-disc"></i> Discos</button>
-                    <button type="button" class="sala-boton sala-texto sala-pua" data-hacer="pua" aria-pressed="true" title="El ruido de la púa sobre el vinilo"><i class="fas fa-volume-down"></i> Púa</button>
-                </div>
-            </div>`;
-        document.body.appendChild(caja);
+            <button type="button" class="sala-boton sala-volver" data-hacer="volver" aria-label="Volver a la sala" title="Volver a la sala"><i class="fas fa-expand-alt"></i></button>
+            <button type="button" class="sala-boton sala-sacar" data-hacer="sacar" aria-label="Sacar el disco" title="Sacar el disco"><i class="fas fa-times"></i></button>`;
+        caja.append(Sonido.pantalla);
+        document.body.append(caja);
 
         const q = s => caja.querySelector(s);
         Object.assign(n, {
-            fondo: q('.sala-fondo'), escenario: q('.sala-escenario'), mesa: q('.mesa-foto'), mundo: q('.mundo'), atril: q('.atril-frente'),
+            vista: q('.sala-vista'), fondo: q('.sala-fondo'), escenario: q('.sala-escenario'), mesa: q('.mesa-foto'), tele: q('.tele-foto'), luzDeTele: q('.tele-luz'), trastienda: q('.mundo'), mundo: q('.tele-foto + .mundo'), atril: q('.atril-frente'),
             despertador: q('.despertador'), funda: q('.funda'), tapa: q('.funda-frente img'), interior: q('.funda-interior'), equipo: q('.equipo'),
             brazo: q('.brazo'), brazoSombra: q('.brazo-sombra'), disco: q('.disco'), giro: q('.disco-giro'), lienzo: q('.disco-giro canvas'),
             reverso: q('.disco-reverso'), sombra: q('.disco-sombra'), plato: q('.plato-cara'), pua: q('.sala-pua'),
-            lugares: q('.lugares'), panel: q('.sala-panel'), temas: q('.sala-temas'), discos: q('.sala-discos'),
-            tema: q('.sala-tema'), de: q('.sala-de'), aviso: q('.sala-aviso'), play: q('.sala-play'),
-            avance: q('.sala-avance'), barra: q('.sala-avance input'), reloj: q('.sala-avance time')
+            lugares: q('.lugares'), nota: q('.sala-nota'), renglones: q('.sala-nota span'), panel: q('.sala-panel'), temas: q('.sala-temas'), discos: q('.sala-discos'), girando: q('.sala-girando img'),
+            tema: q('.sala-tema'), titulo: q('.sala-tema span'), de: q('.sala-de span'), otra: q('.sala-de small'), aviso: q('.sala-aviso'), play: q('.sala-play'),
+            barra: q('.sala-avance input'), va: q('.sala-avance time'), largo: q('.sala-avance time + time'), volver: q('.sala-volver')
         });
 
         n.lugares.innerHTML = Object.entries(ESCENAS).map(([id, e]) =>
@@ -172,7 +198,6 @@ const Sala = (() => {
         });
 
         conectar();
-        crearMini();
         marcarPua();
     }
 
@@ -180,17 +205,19 @@ const Sala = (() => {
         caja.addEventListener('click', e => {
             const lug = e.target.closest('button[data-lugar]'); // la sala también tiene data-lugar
             const hacer = e.target.closest('[data-hacer]');
-            const abrir = e.target.closest('[data-abrir]');
             const solapa = e.target.closest('[data-solapa]');
             const fila = e.target.closest('[data-tema]');
             const otro = e.target.closest('[data-vecino]');
             if (lug) elegirLugar(lug.dataset.lugar);
             else if (hacer) acciones[hacer.dataset.hacer]();
-            else if (abrir) alternarPanel(abrir.dataset.abrir);
-            else if (solapa) mostrarPanel(solapa.dataset.solapa);
+            else if (solapa) mostrarSolapa(solapa.dataset.solapa);
             else if (fila) irA(Number(fila.dataset.tema));
-            else if (otro) alElegirVecino(disco.artistId, Number(otro.dataset.vecino));
-            else if (e.target.closest('.sala-cerrar')) salir();
+            else if (otro) {
+                cerrarLista(); // el cambio de disco se tiene que ver
+                alElegirVecino(disco.artistId, Number(otro.dataset.vecino));
+            } else if (e.target.closest('.sala-cerrar')) salir();
+            else if (caja.classList.contains('con-lista') && !e.target.closest('.sala-panel, .sala-abajo, .sala-arriba')) cerrarLista(); // tocó el cuarto
+            else if (!abierta && e.target.closest('.sala-datos, .sala-girando')) acciones.volver();
         });
 
         // Flechas dentro del selector de lugares, como en cualquier grupo de opciones
@@ -204,34 +231,48 @@ const Sala = (() => {
             n.lugares.querySelector('[aria-checked="true"]').focus();
         });
 
-        caja.addEventListener('keydown', e => {
+        document.addEventListener('keydown', e => {
+            if (!abierta) return;
+            if (e.key === 'Escape') { e.preventDefault(); if (!cerrarLista()) salir(); return; }
             if (e.target.matches('input')) return;
-            if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); alternar(); }
+            if (e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); alternar(); }
             else if (e.key === 'ArrowRight') siguiente();
             else if (e.key === 'ArrowLeft') anterior();
         });
 
-        caja.addEventListener('cancel', e => { e.preventDefault(); salir(); });
-        window.addEventListener('popstate', () => { if (caja.open) ocultar(); });
+        window.addEventListener('popstate', () => { if (abierta) ocultar(); });
         let espera;
-        window.addEventListener('resize', () => {
-            if (!caja.open) return;
+        new ResizeObserver(() => {
+            if (!abierta || !n.vista.clientHeight) return;
             acomodar();
             clearTimeout(espera);
-            espera = setTimeout(() => { if (caja.open) ambientar(); }, 200); // puede hacer falta otra foto
+            espera = setTimeout(() => { if (abierta) ambientar(); }, 200); // puede hacer falta otra foto
+        }).observe(n.vista);
+        window.addEventListener('resize', () => { if (disco && !abierta) medirTitulo(); });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) { Pua.levantar(); terminarTodas(); } else if (abierta && sonando) Pua.apoyar(tieneAudio());
         });
-        document.addEventListener('visibilitychange', () => { if (document.hidden) Pua.levantar(); else if (caja.open && sonando) Pua.apoyar(tieneAudio()); });
         if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) caja.addEventListener('pointermove', mirar);
-        setInterval(() => { if (caja.open) ponerHora(); }, 5000);
+        setInterval(() => { if (abierta) ponerHora(); }, 5000);
 
-        audio.addEventListener('ended', siguiente);
-        audio.addEventListener('timeupdate', pintarAvance);
-        audio.addEventListener('loadedmetadata', pintarAvance);
-        audio.addEventListener('error', () => { if (audio.getAttribute('src')) avisar('No se pudo cargar el audio de este tema.'); });
-        n.barra.addEventListener('input', () => {
-            if (audio.duration) audio.currentTime = audio.duration * n.barra.value / 1000;
-        });
+        Sonido.escuchar(suceso => { if (disco) sucesos[suceso](); });
+        Sonido.cartel.addEventListener('click', e => { if (e.target.closest('button')) irA(tema); });
+        const correr = soltando => { arrastra = !soltando; Sonido.irA(Sonido.duracion() * n.barra.value / 1000, soltando); };
+        n.barra.addEventListener('input', () => correr(false));
+        n.barra.addEventListener('change', () => correr(true));
     }
+
+    // Lo que va pasando con la música, también cuando la manejan desde el propio video
+    const sucesos = {
+        listo: () => { pintarSonido(); pintarEstado(); pintarAvance(); },
+        avanza: () => pintarAvance(),
+        suena: () => { avisarAudio(); pintarAvance(); },
+        tarda: () => avisar('Tocá play en el video'), // corto, para que entre en el celular
+        falla: () => { pintarEstado(); pintarAvance(); },
+        pausa: () => { if (sonando) alternar(); },
+        sigue: () => { if (enPausa) alternar(); },
+        termina: () => seguirSolo()
+    };
 
     // Ángulo del brazo para que la púa caiga a cierta distancia del centro
     function anguloPara(radio) {
@@ -243,38 +284,100 @@ const Sala = (() => {
     }
 
     function anguloActual() {
-        const total = disco ? disco.temas.length : 1;
-        const avance = audio.duration && tieneAudio() ? Math.min(.999, audio.currentTime / audio.duration) : 0.06;
+        const total = disco ? disco.temas.length : 1, largo = Sonido.duracion();
+        const avance = largo ? Math.min(.999, Sonido.tiempo() / largo) : 0.06;
         return anguloPara(Vinilo.radioDelTema(total, tema + avance));
     }
 
     // --------------------------------------------------
     //  Posiciones en el espacio
     // --------------------------------------------------
-    const conPanel = () => !n.panel.hidden && caja.clientWidth > 1000;
-    const ancho = () => caja.clientWidth - (conPanel() ? 360 : 0);
-    const esAlta = () => ancho() / caja.clientHeight < 0.95;
+    // La ventana puede ser ancha, alta (el celular parado) o baja (el celular acostado)
+    const formaDe = (w, h) => w / h < 1.05 ? 'alta' : h < 440 || w < 860 ? 'baja' : 'ancha';
+    const entre = (minimo, x, maximo) => Math.max(minimo, Math.min(maximo, x));
 
+    // Dónde va cada cosa. Todo sale del tamaño de la ventana, así que se calcula una sola vez
+    let medido = { clave: '' };
     function medidas() {
-        const w = ancho(), h = caja.clientHeight, angosto = esAlta();
-        if (lugar === 'tapa') {
-            const s = angosto ? Math.min(w / 430, h / 700) : Math.min(w / 760, h / 560);
-            return {
-                s, centro: w / 2, piso: angosto ? 0.41 : 0.45, inclinacion: 0, ojo: 0,
-                funda: angosto ? { x: 0, y: 40, z: 0, ry: 0 } : { x: -78, y: 0, z: 0, ry: 0 },
-                salida: angosto ? { x: 0, y: -118 } : { x: 158, y: 0 }
-            };
+        const w = n.vista.clientWidth, h = n.vista.clientHeight, clave = [w, h, lugar].join();
+        if (medido.clave !== clave) medido = { clave, w, h, ...calcular(w, h, formaDe(w, h)) };
+        return medido;
+    }
+
+    // s es la escala de la mesa y t la de la tele, que no puede ser más chica que lo que pide
+    // YouTube. centro y cy, el punto de la mesa donde está parado el tocadiscos. De la tele, x e
+    // y son el centro de la pantalla, y desde ahí hasta donde se apoya hay 156 t.
+    function calcular(w, h, forma) {
+        const arriba = forma === 'baja' ? 48 : 56;
+        const abajo = forma === 'ancha' ? 84 : forma === 'baja' ? 64 : h > 700 ? 150 : h > 600 ? 92 : 72;
+        const comun = { forma, arriba, abajo }, aire = Math.min(28, w * .02), alto = h - arriba - abajo;
+
+        if (lugar === 'tapa') { // la tapa con el vinilo asomado, y la tele al lado (o arriba, en el celular)
+            const plano = { ...comun, inclinacion: 0, ojo: 0, funda: { x: -78, y: 0, z: 0, ry: 0 }, salida: { x: 158, y: 0 } };
+            if (forma === 'alta') {
+                const t = Math.max(TELE.minimo, Math.min((w - 10) / 320, (alto - 250) / 311, 1.5)), pie = arriba - 6 + 311 * t, libre = h - abajo - pie - 18;
+                const s = Math.min((w - 28) / 456, libre / 300);
+                return { ...plano, s, centro: w / 2, cy: pie + 14 + libre / 2, tele: { x: w / 2, y: pie - 156 * t, t }, piso: pie - 40 * t };
+            }
+            const t = forma === 'baja' ? Math.max(TELE.minimo, Math.min(1.3, (h - 14) / 330)) : Math.max(1, Math.min(1.7, alto / 400, w / 1100));
+            const s = Math.min((w - 2 * aire - 320 * t - 34) / 456, (alto - 16) / 300, 1.12 * t), ancho = 456 * s + 34 + 320 * t, izq = (w - ancho) / 2;
+            const pie = forma === 'baja' ? h - 12 : arriba + alto / 2 + 150 * s;
+            const cy = forma === 'baja' ? arriba + alto / 2 : pie - 150 * s;
+            return { ...plano, s, centro: izq + 228 * s, cy, tele: { x: izq + 456 * s + 34 + 160 * t, y: Math.max(pie - 156 * t, 102 * t + 3), t }, piso: (forma === 'baja' ? cy + 150 * s : pie) - 40 * t };
         }
-        // La mesa llega siempre a los bordes, hasta en las ventanas más apaisadas
-        const v = VISTAS[angosto ? 'alta' : 'ancha'], alBorde = (caja.clientWidth - w / 2) / (v.foto.w / 2);
-        return { ...v, s: Math.max(alBorde, Math.min(w / v.base[0], h / v.base[1])), centro: w / 2 };
+
+        if (forma === 'alta') { // la tele atrás del tocadiscos y, atrás de la tele, la funda
+            const v = VISTAS.alta, libre = alto + 8, s0 = Math.min((w - 8) / 490, 1.6);
+            const t = Math.max(TELE.minimo, Math.min((w - 10) / 320, (libre - 222 * s0) / 311, w > 600 ? s0 : 1.4 * s0));
+            const s = Math.max(.42, Math.min(s0, (libre - 311 * t) / 222)), cy = h - abajo - 72 * s, centro = w / 2;
+            const pie = Math.max(cy - 150 * s, arriba - 8 + 311 * t), x = Math.min(w - 8 - 160 * t, centro + 44 * s);
+            const apretada = pie > cy - 130 * s; // no entran los dos: la tele queda por delante del tocadiscos
+            // La funda asoma por la izquierda de la tele
+            const f = .87 * s, funda = { x: (Math.max(8, x - 158 * t - 130 * s) - centro) / f + 150, y: -162, z: -372, ry: 0 };
+            // De la pared se ve lo que está arriba de la tele
+            const g = Math.max(w / 1600, h / 900) * 1.02, borde = cy + v.borde * s;
+            return { ...comun, ...v, s, cy, centro, funda, apretada, afuera: -(centro / s) - 190, tele: { x, y: pie - 156 * t, t }, pared: { g, x: centro - 800 * g, y: entre(borde + 4 - 520 * g, pie - 311 * t - 225 * g, 0) } };
+        }
+
+        const v = VISTAS.ancha, tope = w - aire;
+        if (forma === 'baja') { // la tele, de arriba abajo; el tocadiscos, en lo que queda
+            const t = Math.max(TELE.minimo, Math.min(1.3, (h - 14) / 330, w * .45 / 320));
+            const tele = { x: w - 10 - 160 * t, y: Math.max(h - 12 - 156 * t, 102 * t + 3), t }, zona = tele.x - 164 * t;
+            const s = Math.min((zona - 8) / 500, alto / 211, 1.5), cy = h - abajo - 69 * s;
+            // De la pared se ve lo que está a la izquierda de la hoja, que queda atrás de la tele
+            const g = Math.max(zona / (HOJA.x - 20), (cy + v.borde * s + 8) / 520, (w + 10) / 1600);
+            return { ...comun, ...v, ...ACOSTADO, s, cy, centro: Math.min(zona / 2, 8 + 256 * s), tele, pared: { g, x: -5, y: -3 } };
+        }
+
+        // La funda, el tocadiscos y la tele, de lado a lado
+        let s, t = 1;
+        for (let i = 0; i < 4; i++) {
+            s = Math.min((w - 2 * aire - 320 * t) / 825, (alto + 10) / 377, (alto + 4 - 257 * t) / 74);
+            t = entre(1, .8 * s, 1.9);
+        }
+        const cy = Math.min(h - abajo - 69 * s, .56 * h + 100 * s);
+        const centro = entre(aire + 591 * s, w / 2, tope - 234 * s - 320 * t);
+        const tele = { x: Math.max(centro + 234 * s + 162 * t, Math.min(centro + 400 * s, tope - 160 * t)), y: cy - 5 * s - 155 * t, t };
+
+        // La hoja va en el hueco que dejan la funda, la tele y el tocadiscos. La pared se agranda y
+        // se corre lo necesario para eso, sin dejar de cubrir la ventana
+        const izquierda = centro - 243 * s, derecha = tele.x - 158 * t, techo = arriba + 3, suelo = cy - 145 * s, fondo = cy + v.borde * s + 6;
+        const mx = HOJA.x + HOJA.w / 2, my = HOJA.y + HOJA.h / 2, hx = (izquierda + derecha) / 2;
+        const cubre = Math.max(Math.max(hx / mx, (w - hx) / (1600 - mx)) * 1.012 + .006, (fondo + 6) / 520, (techo + 6) / (my - HOJA.h / 2));
+        const g = Math.max(cubre, Math.min(1.15, (derecha - izquierda - 10) / HOJA.w, (suelo - techo) / HOJA.h)), media = HOJA.h / 2 * g;
+        const hy = entre(Math.max(fondo - (520 - my) * g, techo + media), (techo + suelo) / 2, Math.min(my * g - 6, suelo - media));
+        return {
+            ...comun, ...v, s, cy, centro, tele, pared: { g, x: hx - mx * g, y: hy - my * g },
+            // Si se lee bien, los temas se eligen ahí mismo; si no, hay una nota al lado de los controles
+            legible: HOJA.renglon * g >= 15 && derecha - izquierda > (HOJA.w - 40) * g
+        };
     }
 
     const forma = (x, y, z, ry, kx, ky, rx) =>
         `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg) translate(${kx}px, ${ky}px) rotateX(${rx}deg)`;
 
     function poses() {
-        const m = medidas(), f = m.funda, p = {};
+        const m = medidas(), f = m.presenta || m.funda, p = {};
         p.guardado = forma(f.x, f.y, f.z, f.ry, 0, 0, 0);
         p.afuera = forma(f.x, f.y, f.z, f.ry, m.salida.x, m.salida.y, 0);
         if (lugar === 'tapa') { p.final = p.afuera; return p; }
@@ -287,51 +390,72 @@ const Sala = (() => {
         return p;
     }
 
+    // La hoja del cuarto que está a la vista. Se puede tocar si se lee, y si es la de este disco:
+    // mientras el anterior vuelve a su funda, en la pared siguen escritos sus temas
+    const hojaColgada = () => n.fondo.lastElementChild && n.fondo.lastElementChild.querySelector('.hoja');
+    const soltarHojas = () => n.fondo.querySelectorAll('.hoja').forEach(h => {
+        h.inert = !(medidas().legible && disco && h.dataset.disco === disco.clave) || caja.classList.contains('con-lista'); // o la tienen en la mano
+    });
+
+    const parada = f => `translate3d(${f.x.toFixed(1)}px, ${f.y}px, ${f.z}px) rotateY(${f.ry}deg)`;
+
     function acomodar() {
-        caja.classList.toggle('alta', esAlta());
-        const m = medidas(), s = m.s, cy = m.piso * caja.clientHeight;
+        const m = medidas(), { s, cy } = m, px = k => `${k.toFixed(2)}px`;
+        apaisada = m.forma !== 'alta';
+        caja.dataset.forma = m.forma;
+        caja.classList.toggle('con-hoja', Boolean(m.legible));
+        caja.classList.toggle('compacta', m.forma !== 'ancha' && m.abajo < 100);
+        caja.classList.toggle('apretada', Boolean(m.apretada));
+        soltarHojas();
         n.escenario.style.perspective = `${1500 * s}px`;
         n.escenario.style.perspectiveOrigin = `${m.centro}px ${cy - m.ojo * s}px`;
-        n.mundo.style.left = `${m.centro}px`;
-        n.mundo.style.top = `${cy}px`;
-        n.mundo.style.transform = `scale3d(${s}, ${s}, ${s}) rotateX(${-m.inclinacion}deg)`;
-        n.funda.style.transform = `translate3d(${m.funda.x}px, ${m.funda.y}px, ${m.funda.z}px) rotateY(${m.funda.ry}deg)`;
+        [n.trastienda, n.mundo].forEach(x => Object.assign(x.style, { left: `${m.centro}px`, top: `${cy}px`, transform: `scale3d(${s}, ${s}, ${s}) rotateX(${-m.inclinacion}deg)` }));
+        if (!paseando) asentarFunda();
         if (m.equipo) n.equipo.style.transform = `translate3d(${m.equipo.x}px, 0, ${m.equipo.z}px)`;
         if (m.foto) {
-            const f = m.foto, a = ATRIL, px = k => `${(k * s).toFixed(2)}px`;
-            const poner = (nodo, c) => Object.assign(nodo.style, { left: `${m.centro + c.x * s}px`, top: `${cy + c.y * s}px`, width: px(c.w), height: px(c.h) });
+            const f = m.foto, a = ATRIL;
+            const poner = (nodo, c) => Object.assign(nodo.style, { left: `${m.centro + c.x * s}px`, top: `${cy + c.y * s}px`, width: px(c.w * s), height: px(c.h * s) });
             poner(n.mesa, f);
             poner(n.atril, a);
-            n.atril.style.backgroundSize = `${px(f.w)} ${px(f.h)}`;
-            n.atril.style.backgroundPosition = `${px(f.x - a.x)} ${px(f.y - a.y)}`;
+            n.atril.style.backgroundSize = `${px(f.w * s)} ${px(f.h * s)}`;
+            n.atril.style.backgroundPosition = `${px((f.x - a.x) * s)} ${px((f.y - a.y) * s)}`;
         }
+        ubicarTele(m);
         if (puesto) n.disco.style.transform = poses().final;
         ubicarCuarto(m);
+        if (disco) medirTitulo();
+    }
+
+    // La foto de la tele y, justo en su vidrio, el video. En la esquina la ubica el CSS
+    function ubicarTele(m) {
+        const { x, y, t } = m.tele, w = Math.round(TELE.w * t), h = Math.round(TELE.h * t), izq = Math.round(x - w / 2), sup = Math.round(y - h / 2);
+        Object.assign(n.tele.style, { left: `${izq - TELE.izq * t}px`, top: `${sup - TELE.sup * t}px`, width: `${TELE.ancho * t}px`, height: `${TELE.alto * t}px` });
+        Object.assign(n.luzDeTele.style, { left: `${x - 330 * t}px`, top: `${y - 260 * t}px`, width: `${660 * t}px`, height: `${520 * t}px` });
+        const pieDeLaHoja = m.forma === 'ancha' ? m.abajo + 6 : 8, corre = m.forma === 'alta' ? Math.max(0, sup - 62 * t - m.arriba + 10) : 0; // con la hoja abierta la tele sube
+        Object.entries({
+            'tele-x': izq, 'tele-y': sup, 'tele-w': w, 'tele-h': h, arriba: m.arriba, abajo: m.abajo, piso: m.piso || 0, corre,
+            'tele-izq': x - 162 * t, 'tele-pie': y + 160 * t - corre, 'panel-abajo': pieDeLaHoja
+        }).forEach(([k, v]) => caja.style.setProperty(`--${k}`, `${Math.round(v)}px`));
     }
 
     // El cuarto cubre la pantalla de punta a punta, y se corre apenas cuando se mueve el mouse
     const mira = { x: 0, y: 0, ax: 0, ay: 0, cuadro: 0 };
-    const escalaDelCuarto = () => Math.max(caja.clientWidth / 1600, caja.clientHeight / 900);
-
-    function ubicarCuarto(m = medidas()) {
+    function ubicarCuarto({ pared } = medidas()) {
         const cuarto = n.fondo.lastElementChild;
-        if (!cuarto || !cuarto.matches('.cuarto')) return;
-        const k = escalaDelCuarto(), g = k * 1.02;
-        // En ventanas bajas la mesa taparía demasiado: el cuarto sube la mitad de lo que falta
-        const borde = m.borde ? m.piso * caja.clientHeight + m.borde * m.s : 0, sube = Math.min(0, (borde - 415 * k) / 2);
-        cuarto.style.transform = `translate3d(${(caja.clientWidth / 2 - 800 * g + mira.x).toFixed(2)}px, ${(sube - 4 + mira.y).toFixed(2)}px, 0) scale(${g})`;
+        if (!pared || !cuarto || !cuarto.matches('.cuarto')) return;
+        cuarto.style.transform = `translate3d(${(pared.x + mira.x).toFixed(2)}px, ${(pared.y + mira.y).toFixed(2)}px, 0) scale(${pared.g})`;
     }
 
     function mirar(e) {
-        if (movimientoReducido.matches) return;
-        mira.ax = (.5 - e.clientX / caja.clientWidth) * 16;
-        mira.ay = (.5 - e.clientY / caja.clientHeight) * 7;
+        if (!abierta || movimientoReducido.matches) return;
+        mira.ax = (.5 - e.clientX / n.vista.clientWidth) * 9;
+        mira.ay = (.5 - e.clientY / n.vista.clientHeight) * 5;
         if (mira.cuadro) return;
         const paso = () => {
             mira.x += (mira.ax - mira.x) * .07;
             mira.y += (mira.ay - mira.y) * .07;
             ubicarCuarto();
-            mira.cuadro = caja.open && Math.abs(mira.ax - mira.x) + Math.abs(mira.ay - mira.y) > .06 ? requestAnimationFrame(paso) : 0;
+            mira.cuadro = abierta && Math.abs(mira.ax - mira.x) + Math.abs(mira.ay - mira.y) > .06 ? requestAnimationFrame(paso) : 0;
         };
         mira.cuadro = requestAnimationFrame(paso);
     }
@@ -341,13 +465,20 @@ const Sala = (() => {
     // --------------------------------------------------
     const esperar = ms => new Promise(r => setTimeout(r, movimientoReducido.matches ? 0 : ms));
 
+    // El navegador congela las animaciones de una pestaña que no se ve, y el tema siguiente nunca
+    // arrancaría: ahí se las da por terminadas
+    const terminar = a => { if (document.hidden) a.finish(); return a.finished; };
+    const terminarTodas = () => caja.getAnimations({ subtree: true }).forEach(a => {
+        if (a.effect && a.effect.getComputedTiming().endTime !== Infinity) a.finish();
+    });
+
     // Anima y deja fija la última pose
     async function mover(nodo, cuadros, duracion, opciones = {}) {
         const ultimo = cuadros[cuadros.length - 1];
         nodo.getAnimations().forEach(a => a.cancel());
         if (movimientoReducido.matches) { nodo.style.transform = ultimo.transform; return; }
         const a = nodo.animate(cuadros, { duration: duracion, fill: 'both', easing: 'linear', ...opciones });
-        try { await a.finished; } catch (e) { return; }
+        try { await terminar(a); } catch (e) { return; }
         nodo.style.transform = ultimo.transform;
         a.cancel();
     }
@@ -371,6 +502,11 @@ const Sala = (() => {
     function girar(objetivo, ms) {
         cancelAnimationFrame(rampa);
         if (movimientoReducido.matches) { velocidad = 0; giros.forEach(g => g.pause()); return; }
+        if (document.hidden) {
+            velocidad = objetivo;
+            giros.forEach(g => { g.playbackRate = Math.max(0.0001, objetivo); if (objetivo) g.play(); else g.pause(); });
+            return;
+        }
         const inicio = performance.now(), desde = velocidad;
         giros.forEach(g => { if (g.playState !== 'running') g.play(); });
         const paso = ahora => {
@@ -435,12 +571,56 @@ const Sala = (() => {
                 { transform: `translate(${dx * .4}px, ${dy * .4 - 40}px) scale(1.12) rotate(-3deg)`, offset: .55 },
                 { transform: 'none' }
             ], { duration: 850, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'both' });
-            await a.finished.catch(() => {});
+            await terminar(a).catch(() => {});
             n.funda.style.opacity = 1;
-            await viajera.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'both' }).finished.catch(() => {});
+            await terminar(viajera.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'both' })).catch(() => {});
             viajera.remove();
         }
         n.funda.style.opacity = 1;
+    }
+
+    // Donde la funda no entra al lado del tocadiscos, se la ve adelante mientras el disco sale o
+    // vuelve, y después se guarda. En el celular parado va atrás de la tele: sale por el costado
+    // y, cuando no se la ve, cambia de capa
+    let paseo = 0, paseando = false;
+    const llevarFunda = capa => { if (n.funda.parentNode !== capa) capa.prepend(n.funda); };
+    function asentarFunda() {
+        const m = medidas(), adelante = Boolean(mostrada && m.presenta);
+        llevarFunda(m.afuera === undefined || adelante ? n.mundo : n.trastienda);
+        n.funda.style.transform = parada(adelante ? m.presenta : m.funda);
+        caja.classList.toggle('vuela', adelante); // va por delante de la tele, que se apaga
+    }
+
+    async function moverFunda(adelante) {
+        if (mostrada === adelante) return;
+        const m = medidas(), mio = ++paseo;
+        mostrada = adelante;
+        if (!m.presenta) return;
+        paseando = true;
+        const [desde, hasta] = [adelante ? m.funda : m.presenta, adelante ? m.presenta : m.funda].map(parada);
+        if (m.afuera === undefined) {
+            caja.classList.toggle('vuela', adelante);
+            await mover(n.funda, [{ transform: desde }, { transform: hasta }], 520, { easing: 'cubic-bezier(.4,0,.2,1)' });
+        } else {
+            const [atras, delante] = [m.funda, m.presenta].map(({ y, z }) => parada({ x: m.afuera, y, z, ry: 0 }));
+            await mover(n.funda, [{ transform: desde }, { transform: adelante ? atras : delante }], adelante ? 240 : 380, { easing: 'cubic-bezier(.5,0,.9,.6)' });
+            if (mio !== paseo) return;
+            llevarFunda(adelante ? n.mundo : n.trastienda);
+            caja.classList.toggle('vuela', adelante);
+            await mover(n.funda, [{ transform: adelante ? delante : atras }, { transform: hasta }], adelante ? 420 : 360, { easing: 'cubic-bezier(.1,.5,.3,1)' });
+        }
+        if (mio !== paseo) return;
+        paseando = false;
+        asentarFunda(); // por si cambió la ventana
+    }
+
+    // La deja quieta en su lugar, sin animar
+    function plantarFunda(adelante) {
+        ++paseo;
+        paseando = false;
+        mostrada = adelante;
+        n.funda.getAnimations().forEach(a => a.cancel());
+        asentarFunda();
     }
 
     async function sacarDisco(mio) {
@@ -488,6 +668,7 @@ const Sala = (() => {
             if (lugar === 'tapa') await mover(n.disco, [{ transform: p.final }, { transform: p.guardado }], 520, { easing: 'cubic-bezier(.5,0,.7,.4)' });
             else {
                 girar(0, 500);
+                caja.classList.add('vuela'); // en el celular, la tele está justo atrás
                 dibujarLado(n.reverso, disco, lado, await Fotos.cargar(disco.tapa));
                 await moverBrazo(0, ALZADO, 480);
                 const aire = grados => forma(p.x, p.y - 172, p.z, 0, 0, 0, grados);
@@ -499,6 +680,7 @@ const Sala = (() => {
                     { transform: aire(238), offset: .64, easing: 'cubic-bezier(.5,0,.6,1)' },
                     { transform: forma(p.x, p.y, p.z, 0, 0, 0, 270) }
                 ], 1500);
+                caja.classList.remove('vuela');
             }
         }
         await vestir();
@@ -518,8 +700,9 @@ const Sala = (() => {
     }
 
     async function guardarDisco(mio) {
-        const p = poses();
+        const p = poses(), asoma = moverFunda(true);
         await moverBrazo(pose.angulo, ALZADO, 220);
+        await asoma;
         if (mio !== turno) return;
         const vuelve = moverBrazo(0, 0, 650);
         girar(0, 500);
@@ -554,29 +737,44 @@ const Sala = (() => {
     // --------------------------------------------------
     //  Sonido
     // --------------------------------------------------
-    const tieneAudio = () => !!(disco && disco.temas[tema] && disco.temas[tema].archivo);
+    const tieneAudio = () => { const f = Sonido.fuente(); return Boolean(f && !f.falla); };
+    const conSonido = desde => disco.temas.findIndex((t, i) => i >= desde && Sonido.buscar(disco, i));
 
-    // Se llama dentro del clic: así el navegador deja que suene unos segundos después
-    function prepararAudio() {
-        enPausa = false;
+    // Se llama dentro del clic: así el navegador deja que suene unos segundos después.
+    // Si pusieron el disco entero, arranca por el primer tema que se pueda escuchar.
+    function prepararAudio(entero) {
+        enPausa = terminado = guardada = arrastra = prendida = false;
         Pua.preparar();
-        audio.pause();
-        if (!tieneAudio()) { audio.removeAttribute('src'); audio.load(); return; }
-        audio.src = `audio/${disco.temas[tema].archivo}`;
-        audio.muted = true;
-        audio.play().then(() => { if (!sonando) { audio.pause(); audio.currentTime = 0; } audio.muted = false; })
-            .catch(() => { audio.muted = false; });
+        Sonido.preparar(disco, tema);
+        const puesta = disco;
+        if (entero) Sonido.deLaBanda(disco.artistId).then(() => {
+            const primero = disco === puesta && tema === 0 ? conSonido(0) : 0;
+            if (primero > 0) { tema = primero; Sonido.preparar(disco, tema); pintarTodo(); }
+        });
     }
 
     function sonar() {
-        sonando = true;
+        sonando = prendida = true;
         enPausa = false;
-        if (caja.open) Pua.apoyar(tieneAudio());
-        if (tieneAudio()) {
-            audio.muted = false;
-            audio.play().catch(() => avisar('El navegador frenó el audio. Tocá play para escucharlo.'));
-        }
+        if (abierta && !document.hidden) Pua.apoyar(tieneAudio());
+        pintarEstado(); // la pantalla tiene que estar a la vista antes de que arranque
+        Sonido.tocar();
+    }
+
+    // Cuando termina un tema sigue el próximo que se pueda escuchar. Después del último,
+    // el brazo vuelve solo y el plato se frena.
+    async function seguirSolo() {
+        const proximo = conSonido(tema + 1);
+        if (proximo > 0) { irA(proximo); return; }
+        const mio = ++turno;
+        callar();
+        enPausa = terminado = guardada = true;
+        prendida = false;
         pintarEstado();
+        girar(0, 1800);
+        if (lugar === 'tapa') return;
+        await moverBrazo(pose.angulo, ALZADO, 260);
+        if (mio === turno) await moverBrazo(0, 0, 900);
     }
 
     // La púa se levanta: para la música y para la fritura
@@ -586,57 +784,59 @@ const Sala = (() => {
     }
 
     function avisar(texto) { n.aviso.textContent = texto; }
-    const avisarAudio = () => avisar(tieneAudio() ? '' : 'Este tema todavía no tiene audio cargado.');
+    const avisarAudio = () => { avisar(''); n.otra.hidden = !(tieneAudio() && Sonido.fuente().otra); };
 
     // --------------------------------------------------
     //  Lo que puede hacer quien escucha
     // --------------------------------------------------
-    async function poner(nuevo, indice = 0, origen = null) {
+    // Sin indice se pone el disco entero
+    async function poner(nuevo, indice = null, origen = null) {
         if (!caja) crear();
-        const mio = ++turno;
-        const abierta = caja.open;
+        const mio = ++turno, entero = indice === null;
+        const yaEstaba = abierta;
         const mismo = disco && puesto && disco.clave === nuevo.clave;
 
         if (mismo) {
-            tema = indice;
+            tema = indice || 0;
             callar();
-            prepararAudio();
+            prepararAudio(entero);
             pintarTodo();
-            if (abierta) acomodar(); else volver(); // el lugar pudo cambiar con la sala cerrada
+            if (yaEstaba) acomodar(); else volver(); // el lugar pudo cambiar con la sala cerrada
             if (velocidad < 1) girar(1, 700);
             await bajarPua(mio);
             return;
         }
 
-        const cambia = abierta && puesto;
+        const cambia = yaEstaba && puesto;
         if (vuelta) await vuelta;
         if (mio !== turno) return;
         callar();
         disco = nuevo;
-        tema = indice;
+        tema = indice || 0;
         puesto = false;
-        prepararAudio();
+        prepararAudio(entero);
         pintarTodo();
-        const lista = abierta ? prepararLugar() : null; // las tapas nuevas se cargan mientras el otro vuelve
+        const lista = yaEstaba ? prepararLugar() : null; // las tapas nuevas se cargan mientras el otro vuelve
         if (cambia) {
             await guardarDisco(mio); // el anterior vuelve a su funda
             if (mio !== turno) return;
         }
 
         const vestida = vestir();
-        if (abierta) { colgarLugar(await lista); await vestida; if (mio !== turno) return; }
+        if (yaEstaba) { colgarLugar(await lista); await vestida; if (mio !== turno) return; }
         else { caja.dataset.lugar = lugar; mostrar(); }
         reiniciarEquipo();
+        plantarFunda(true);
         acomodar();
 
         const copia = presentarTapa(origen);
-        if (!abierta) {
+        if (!yaEstaba) {
             // Con una conexión muy lenta no se espera para siempre: el cuarto aparece cuando llega
             const listo = Promise.race([Promise.all([ambientar(), vestida]), new Promise(r => setTimeout(r, 12000))]);
             if (movimientoReducido.matches) await listo;
             else {
                 await prepararSala(listo);
-                if (!caja.open) return; // se arrepintió antes de entrar
+                if (!abierta) return; // se arrepintió antes de entrar
                 prender();
             }
             if (mio !== turno) { // ya pidieron otra cosa
@@ -652,6 +852,7 @@ const Sala = (() => {
         if (mio !== turno) return;
         await sacarDisco(mio);
         if (mio !== turno) return;
+        moverFunda(false);
         await bajarPua(mio);
     }
 
@@ -689,7 +890,7 @@ const Sala = (() => {
         const mio = ++turno;
         tema = (indice + total) % total;
         callar();
-        prepararAudio();
+        prepararAudio(false);
         pintarTodo();
         if (!puesto) { dejarPuesto(); }
         if (velocidad < 1) girar(1, 700);
@@ -701,25 +902,43 @@ const Sala = (() => {
 
     async function alternar() {
         if (!disco) return;
+        if (terminado) { irA(0); return; }
         const mio = ++turno;
         if (sonando) {
             callar();
             enPausa = true;
-            audio.pause();
+            Sonido.frenar();
             pintarEstado();
             if (lugar !== 'tapa') await moverBrazo(pose.angulo, ALZADO, 260);
             if (mio === turno) girar(0, 1100);
         } else {
+            enPausa = guardada = false;
             Pua.preparar();
             if (!puesto) dejarPuesto();
+            pintarPantalla();
             girar(1, 700);
             await bajarPua(mio);
         }
     }
 
-    const cerrarPanel = () => { n.panel.hidden = true; marcarPanel(); acomodar(); n.play.focus({ preventScroll: true }); };
+    // Afuera de la sala: saca el disco y apaga todo
+    function sacar() {
+        ++turno;
+        callar();
+        Sonido.frenar();
+        girar(0, 1);
+        disco = null;
+        puesto = prendida = false;
+        pintarEstado();
+    }
+
     const pua = () => { if (Pua.alternar() && sonando) { Pua.preparar(); Pua.apoyar(tieneAudio()); } marcarPua(); };
-    const acciones = { alternar, siguiente, anterior, cerrarPanel, pua };
+    // Pausar desde la esquina, en el celular, también guarda la pantalla: ahí ocupa mucho
+    const alternarDesdeAfuera = () => {
+        guardada = !abierta && sonando && (caja.clientWidth > window.innerWidth - 20 || caja.clientHeight > window.innerHeight * .6);
+        alternar();
+    };
+    const acciones = { alternar: alternarDesdeAfuera, siguiente, anterior, pua, sacar, lista: alternarLista, temas: () => verLista('temas'), discos: () => verLista('discos'), volver: () => { Pua.preparar(); volver(); } };
 
     function marcarPua() {
         n.pua.setAttribute('aria-pressed', String(Pua.prendida()));
@@ -730,6 +949,7 @@ const Sala = (() => {
     function dejarPuesto() {
         vestir();
         n.disco.getAnimations().forEach(a => a.cancel());
+        plantarFunda(false);
         n.disco.style.visibility = 'visible';
         n.disco.style.transform = poses().final;
         n.funda.style.opacity = 1;
@@ -739,7 +959,7 @@ const Sala = (() => {
 
     async function elegirLugar(id) {
         if (!ESCENAS[id] || id === lugar) return;
-        if (!caja || !caja.open) { lugar = id; guardarLugar(); return; }
+        if (!abierta) { lugar = id; guardarLugar(); return; }
         const mio = ++turno;
         const volando = !sonando && !enPausa; // todavía no había bajado la púa
         caja.classList.add('cambiando');
@@ -759,9 +979,9 @@ const Sala = (() => {
     function reacomodar() {
         dejarPuesto();
         acomodar();
-        const angulo = lugar === 'tapa' ? 0 : anguloActual();
+        const angulo = lugar === 'tapa' || terminado ? 0 : anguloActual();
         [n.brazo, n.brazoSombra].forEach(x => x.getAnimations().forEach(a => a.cancel()));
-        pose = { angulo, alzado: sonando ? APOYADO : ALZADO };
+        pose = { angulo, alzado: terminado ? 0 : sonando ? APOYADO : ALZADO };
         n.brazo.style.transform = brazo(angulo, pose.alzado);
         n.brazoSombra.style.transform = `rotateZ(${angulo.toFixed(2)}deg)`;
     }
@@ -775,17 +995,27 @@ const Sala = (() => {
         mostrar();
         reacomodar();
         if (sonando) Pua.apoyar(tieneAudio());
-        ambientar().then(() => { if (caja.open) reacomodar(); });
+        ambientar().then(() => { if (abierta) reacomodar(); });
+    }
+
+    // La sala tapa la página: lo de atrás no se puede tocar ni recorrer con el teclado
+    function aislar(si) {
+        [...document.body.children].forEach(x => { if (x !== caja && x.tagName !== 'SCRIPT') x.inert = si; });
     }
 
     function mostrar() {
-        caja.showModal();
+        // Si ya estaba en la esquina no hay fundido: el video no se tiene que apagar
+        caja.classList.toggle('entra', caja.hidden);
+        abierta = true;
+        pintarForma();
+        aislar(true);
         document.documentElement.classList.add('en-la-sala');
         history.pushState({ sala: true }, '');
         prender();
         n.play.focus({ preventScroll: true });
         ponerHora();
-        pintarMini();
+        medirTitulo();
+        marcarSolapa();
     }
 
     function prender() {
@@ -801,10 +1031,15 @@ const Sala = (() => {
     }
 
     function ocultar() {
-        caja.close();
+        const conFoco = caja.contains(document.activeElement);
+        abierta = false;
+        cerrarLista();
+        aislar(false);
         Pua.levantar(); // afuera de la sala queda solo la música
         document.documentElement.classList.remove('en-la-sala');
-        pintarMini();
+        pintarForma();
+        medirTitulo();
+        if (disco && conFoco) n.volver.focus({ preventScroll: true });
         if (!disco || puesto) return;
         // Se fue en pleno vuelo: el disco queda puesto y suena desde la barra
         const mio = ++turno;
@@ -814,25 +1049,49 @@ const Sala = (() => {
         bajarPua(mio);
     }
 
-    function alternarPanel(cual) {
-        const abierto = !n.panel.hidden && n.panel.dataset.ver === cual;
-        if (abierto) { n.panel.hidden = true; marcarPanel(); acomodar(); }
-        else mostrarPanel(cual);
+    // La hoja se despega de la pared (o la nota, de la mesa) y viene adelante, para leerla entera
+    // y ver los otros discos. Nunca tapa la tele.
+    function alternarLista() {
+        if (cerrarLista()) return;
+        const de = (medidas().legible && hojaColgada() || n.nota).getBoundingClientRect();
+        caja.classList.add('con-lista');
+        soltarHojas();
+        n.nota.setAttribute('aria-expanded', 'true');
+        const a = n.panel.getBoundingClientRect(), x = de.left + de.width / 2 - a.left - a.width / 2, y = de.top + de.height / 2 - a.top - a.height / 2;
+        Object.entries({ 'de-x': `${x}px`, 'de-y': `${y}px`, 'de-k': Math.max(.12, de.width / a.width) }).forEach(([k, v]) => n.panel.style.setProperty(`--${k}`, v));
+        marcarSolapa();
+        n.panel.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
     }
 
-    function mostrarPanel(cual) {
-        n.panel.hidden = false;
+    // Devuelve si estaba abierta
+    function cerrarLista() {
+        if (!caja.classList.contains('con-lista')) return false;
+        const conFoco = n.panel.contains(document.activeElement);
+        caja.classList.remove('con-lista');
+        soltarHojas();
+        n.nota.setAttribute('aria-expanded', 'false');
+        if (conFoco && abierta) (medidas().legible && hojaColgada() ? hojaColgada().querySelector('button') : n.nota).focus({ preventScroll: true });
+        return true;
+    }
+
+    function verLista(cual) { n.panel.dataset.ver = cual; alternarLista(); }
+
+    function mostrarSolapa(cual) {
         n.panel.dataset.ver = cual;
-        marcarPanel();
-        acomodar();
+        marcarSolapa();
     }
 
-    function marcarPanel() {
-        const ver = n.panel.hidden ? null : n.panel.dataset.ver;
-        caja.querySelectorAll('[data-abrir]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.abrir === ver)));
+    // La solapa elegida, con lo que está sonando a la vista. De a poco solo se mueve si no se ve
+    function marcarSolapa(dePoco = false) {
+        const { ver } = n.panel.dataset, lista = ver === 'temas' ? n.temas : n.discos;
         caja.querySelectorAll('[data-solapa]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.solapa === ver)));
-        const actual = n.temas.querySelector('[aria-current]');
-        if (ver === 'temas' && actual) n.temas.scrollTop = actual.offsetTop - n.temas.clientHeight / 2;
+        const actual = lista.querySelector('[aria-current]');
+        if (!actual) return;
+        const desde = actual.offsetTop - lista.scrollTop;
+        if (dePoco && desde >= 0 && desde + actual.offsetHeight <= lista.clientHeight) return;
+        // Si entra sin mover la lista, se queda desde el principio
+        const top = actual.offsetTop + actual.offsetHeight * 1.5 < lista.clientHeight ? 0 : actual.offsetTop - (lista.clientHeight - actual.offsetHeight) / 2;
+        lista.scrollTo({ top, behavior: dePoco && !movimientoReducido.matches ? 'smooth' : 'instant' });
     }
 
     // --------------------------------------------------
@@ -840,23 +1099,23 @@ const Sala = (() => {
     // --------------------------------------------------
     // Qué parte del cuarto se ve, y con cuánta definición conviene pintarla
     function encuadre() {
-        const alta = caja.clientWidth / caja.clientHeight < 0.95, k = escalaDelCuarto();
-        const mitad = Math.min(alta ? 440 : 800, Math.ceil(caja.clientWidth / 2 / k / 20 + 1) * 20);
-        const res = Math.ceil(k * Math.min(3, window.devicePixelRatio || 1) * 5) / 5;
+        const m = medidas(), alta = m.forma === 'alta', { g, x } = m.pared || { g: 1, x: 0 };
+        const mitad = Math.min(alta ? 440 : 800, Math.ceil(Math.max(800 + x / g, (m.w - x) / g - 800) / 20 + 1) * 20);
+        const res = Math.ceil(g * Math.min(3, window.devicePixelRatio || 1) * 5) / 5;
         return { alta, desde: 800 - mitad, hasta: 800 + mitad, res: Math.min(alta ? 2.8 : 2, Math.max(1.2, res)) };
     }
 
     // Busca las fotos del lugar y lo arma con las cosas de la banda, sin mostrarlo todavía
     async function prepararLugar() {
-        const mio = ++pedido, id = lugar, mesaAlta = esAlta(), marco = encuadre();
-        const clave = [id, mesaAlta, disco.clave, marco.alta, marco.desde, marco.res].join('|');
-        const listo = { mio, id, clave, fotos: Fotos.de(id, { mesaAlta, fondoAlto: marco.alta }) };
+        const mio = ++pedido, id = lugar, marco = encuadre();
+        const clave = [id, disco.clave, marco.alta, marco.desde, marco.res].join('|');
+        const listo = { mio, id, clave, fotos: Fotos.de(id, marco.alta) };
         if (clave === ambiente) return listo;
         const otras = vecinos(disco).map(v => v.tapa).filter(t => t !== disco.tapa);
         // Siempre hay al menos cuatro imágenes para colgar, aunque se repitan
         const tapas = [disco.tapa, ...otras], base = tapas.length;
         while (tapas.length < 4) tapas.push(tapas[tapas.length % base]);
-        const banda = { nombre: disco.artista, temas: disco.temas.map(t => t.titulo), tapas };
+        const banda = { clave: disco.clave, nombre: disco.artista, disco: disco.titulo, temas: disco.temas.map(t => t.titulo), tapas, otros: vecinos(disco).length > 1 };
         const [nodo] = await Promise.all([ESCENAS.armar(id, banda, marco), ...Object.values(listo.fotos).map(Fotos.cargar)]);
         return { ...listo, nodo };
     }
@@ -866,15 +1125,18 @@ const Sala = (() => {
         ambiente = clave;
         caja.dataset.lugar = id;
         // Si la luz está prendida (cambió el disco o la ventana), se pasa de uno a otro con un fundido
-        const aLaVista = caja.open && caja.classList.contains('prendida') && !caja.classList.contains('cambiando') && !movimientoReducido.matches;
+        const aLaVista = abierta && caja.classList.contains('prendida') && !caja.classList.contains('cambiando') && !movimientoReducido.matches;
         if (aLaVista && n.fondo.lastElementChild) {
             const viejos = [...n.fondo.children], quitar = () => viejos.forEach(v => v.remove());
             n.fondo.appendChild(nodo);
-            nodo.animate([{ opacity: 0 }, { opacity: 1 }], 600).finished.then(quitar, quitar);
+            terminar(nodo.animate([{ opacity: 0 }, { opacity: 1 }], 600)).then(quitar, quitar);
         } else n.fondo.replaceChildren(nodo);
         if (fotos.mesa) n.mesa.src = fotos.mesa;
+        n.tele.src = fotos.tele;
         ['mesa', 'plato', 'brazo', 'brillo'].forEach(f => { if (fotos[f]) caja.style.setProperty(`--${f}`, `url("${fotos[f]}")`); });
         marcarLugar();
+        marcarTema();
+        pintarSonido();
         ponerHora();
         acomodar();
     }
@@ -895,12 +1157,21 @@ const Sala = (() => {
         n.despertador.innerHTML = `<svg viewBox="0 0 82 32" aria-hidden="true">${cifras}<g class="puntitos" fill="#ff4a30"><rect x="39.5" y="9" width="3" height="3.4"/><rect x="39.5" y="19.6" width="3" height="3.4"/></g></svg>`;
     }
 
-    // Con la página ya cargada, trae las fotos del lugar elegido: así la primera vez no hay que esperar
+    // Con la página ya cargada, arma la sala sin mostrarla y trae las fotos del lugar elegido:
+    // así la primera vez no hay que esperar
+    let apaisada = true; // la forma que tuvo el cuarto la última vez
     function precargar() {
+        if (!caja) crear();
+        if (caja.hidden) {
+            caja.style.visibility = 'hidden';
+            caja.hidden = false;
+            apaisada = medidas().forma !== 'alta';
+            caja.hidden = true;
+            caja.style.visibility = '';
+        }
         const red = navigator.connection;
         if (red && (red.saveData || /2g/.test(red.effectiveType || ''))) return;
-        const alta = window.innerWidth / window.innerHeight < 0.95;
-        Object.values(Fotos.de(lugar, { mesaAlta: alta, fondoAlto: alta })).forEach(Fotos.cargar);
+        Object.values(Fotos.de(lugar, !apaisada)).forEach(Fotos.cargar);
     }
     const conTiempo = window.requestIdleCallback || (f => setTimeout(f, 1200));
     window.addEventListener('load', () => conTiempo(precargar));
@@ -916,9 +1187,33 @@ const Sala = (() => {
     }
 
     function pintarTodo() {
-        const actual = disco.temas[tema];
-        n.tema.textContent = actual.titulo;
-        n.de.textContent = [disco.artista, disco.titulo + (disco.anio ? ` (${disco.anio})` : '')].join(' · ');
+        if (listado !== disco.clave) pintarListas();
+        n.titulo.textContent = n.tema.title = disco.temas[tema].titulo;
+        marcarTema();
+        if (n.panel.dataset.ver === 'temas') marcarSolapa(true);
+        pintarSonido();
+        pintarEstado();
+        pintarAvance();
+        medirTitulo();
+    }
+
+    // El que suena, en las dos hojas. En la de la pared puede estar entre los que no entraron
+    function marcarTema() {
+        const lado = Vinilo.ladoDe(disco.temas.length, tema);
+        soltarHojas();
+        caja.querySelectorAll('[data-tema], [data-resto]').forEach(b => {
+            const hoja = b.closest('.hoja'), { resto } = b.dataset;
+            const suena = hoja && hoja.dataset.disco !== disco.clave ? false
+                : resto ? resto === lado && !hoja.querySelector(`[data-tema="${tema}"]`) : Number(b.dataset.tema) === tema;
+            if (suena) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+        n.fondo.querySelectorAll('.hoja').forEach(h => { if (h.dataset.disco === disco.clave) h.resaltar(h.querySelector('[aria-current]')); });
+    }
+
+    function pintarListas() {
+        listado = disco.clave;
+        n.girando.src = disco.tapa;
+        caja.style.setProperty('--tapa', `url("${disco.tapa}")`);
 
         n.temas.innerHTML = '';
         const corte = Vinilo.corte(disco.temas.length);
@@ -933,15 +1228,15 @@ const Sala = (() => {
             const b = document.createElement('button');
             b.type = 'button';
             b.dataset.tema = i;
-            b.textContent = t.titulo;
-            if (t.archivo) b.classList.add('con-audio');
-            if (i === tema) b.setAttribute('aria-current', 'true');
+            b.append(Object.assign(document.createElement('span'), { textContent: t.titulo }));
             li.appendChild(b);
             n.temas.appendChild(li);
         });
 
+        const otros = vecinos(disco);
+        n.renglones.replaceChildren(...disco.temas.slice(0, 7).map(t => Object.assign(document.createElement('i'), { textContent: t.titulo })));
         n.discos.innerHTML = '';
-        vecinos(disco).forEach(v => {
+        otros.forEach(v => {
             const b = document.createElement('button');
             b.type = 'button';
             b.dataset.vecino = v.indice;
@@ -955,74 +1250,95 @@ const Sala = (() => {
             b.append(img, nombre, anio);
             n.discos.appendChild(b);
         });
-        marcarPanel();
-        pintarEstado();
-        pintarAvance();
+        [disco.temas.length, otros.length].forEach((cuantos, i) => { n.panel.querySelectorAll('[data-solapa] small')[i].textContent = cuantos; });
+        marcarSolapa();
+    }
+
+    // En las hojas, los temas que no se pueden escuchar y los que suenan en otra versión
+    function pintarSonido() {
+        caja.querySelectorAll('[data-tema]').forEach(b => {
+            const hoja = b.closest('.hoja');
+            if (hoja && hoja.dataset.disco !== disco.clave) return;
+            const fuente = Sonido.buscar(disco, Number(b.dataset.tema));
+            b.dataset.audio = fuente === null ? 'sin audio' : fuente && fuente.otra ? 'otra versión' : '';
+            if (b.title) b.title = b.textContent + (b.dataset.audio && ` (${b.dataset.audio})`);
+        });
+    }
+
+    // Un título que no entra en su renglón se va corriendo, para que se lea entero
+    function medirTitulo() {
+        n.tema.classList.remove('largo'); // le cambia el ancho
+        const sobra = Math.ceil(n.titulo.offsetWidth - n.tema.clientWidth);
+        n.tema.classList.toggle('largo', sobra > 0);
+        n.tema.style.setProperty('--sobra', Math.max(0, sobra));
+    }
+
+    // La forma del reproductor: toda la sala, o solo él en la esquina
+    function pintarForma() {
+        caja.hidden = !disco;
+        caja.classList.toggle('mini', !abierta);
+        caja.setAttribute('role', abierta ? 'dialog' : 'region');
+        caja.ariaModal = abierta ? 'true' : null;
+        caja.setAttribute('aria-label', abierta ? 'Sala de escucha' : 'Reproductor');
+        document.body.classList.toggle('con-mini', Boolean(disco) && !abierta);
+        pintarPantalla();
+        if (!disco) return;
+        n.de.textContent = abierta || Sonido.fuente() === undefined || tieneAudio()
+            ? [disco.artista, disco.titulo + (disco.anio ? ` (${disco.anio})` : '')].join(' · ') : 'Sin audio';
+    }
+
+    // La tele muestra el video y, si no hay, un cartel que explica por qué. Se prende cuando baja
+    // la púa, y mientras suena está siempre a la vista: YouTube no permite que se escuche un video
+    // escondido. Los temas con un mp3 propio no la necesitan.
+    function pintarPantalla() {
+        const hay = Boolean(disco) && Sonido.conVideo(), fuente = Sonido.fuente();
+        caja.classList.toggle('con-video', hay);
+        caja.classList.toggle('tele-prendida', hay && prendida);
+        caja.classList.toggle('sin-pantalla', Boolean(fuente && fuente.mp3 && !fuente.falla));
+        caja.classList.toggle('guardada', guardada);
+        document.body.classList.toggle('con-pantalla', hay && !abierta && !guardada);
+        const html = hay || !disco || tieneAudio() ? '' : cartelDeLaPantalla(fuente);
+        if (cartelPuesto === html) return;
+        cartelPuesto = html;
+        Sonido.cartel.innerHTML = html;
+    }
+
+    function cartelDeLaPantalla(fuente) {
+        if (fuente === undefined) return '<p>Buscando el tema…</p>';
+        const enYoutube = (texto, ruta) => `<a href="https://www.youtube.com/${ruta}" target="_blank" rel="noopener">${texto}</a>`;
+        const buscar = `results?search_query=${encodeURIComponent(`${disco.artista} ${disco.temas[tema].titulo}`)}`;
+        const [titulo, texto, enlace] = !fuente ? ['Este tema no se puede escuchar acá', 'No encontramos su video oficial.', enYoutube('Buscarlo en YouTube', buscar)]
+            : fuente.falla === 'bloqueado' ? ['Este video no se puede ver acá', 'YouTube solo lo muestra en su sitio.', enYoutube('Verlo en YouTube', `watch?v=${fuente.video}`)]
+            : ['No se pudo cargar el tema', 'Puede ser la conexión, o algo que esté bloqueando a YouTube.', '<button type="button">Probar de nuevo</button>'];
+        return `<strong>${titulo}</strong><p>${texto}</p>${enlace}`;
     }
 
     function pintarEstado() {
         caja.classList.toggle('sonando', sonando);
-        const icono = sonando ? 'fa-pause' : 'fa-play', nombre = sonando ? 'Pausar' : 'Reproducir';
-        [n.play, mini && mini.querySelector('[data-hacer="alternar"]')].forEach(b => {
-            if (!b) return;
-            b.setAttribute('aria-label', nombre);
-            b.firstElementChild.className = `fas ${icono}`;
-        });
+        n.play.setAttribute('aria-label', sonando ? 'Pausar' : 'Reproducir');
+        n.play.firstElementChild.className = `fas ${sonando ? 'fa-pause' : 'fa-play'}`;
         avisarAudio();
-        pintarMini();
+        pintarForma();
     }
 
     const minutos = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
     function pintarAvance() {
-        const hay = tieneAudio() && audio.duration;
-        n.avance.hidden = !hay;
-        if (!hay) return;
-        const parte = audio.currentTime / audio.duration;
-        n.barra.value = Math.round(parte * 1000);
+        const largo = Sonido.duracion(), va = arrastra ? largo * n.barra.value / 1000 : Math.min(largo, Sonido.tiempo());
+        const parte = largo ? va / largo : 0;
+        n.barra.disabled = !largo;
+        if (!arrastra) n.barra.value = Math.round(parte * 1000);
         n.barra.style.setProperty('--parte', `${parte * 100}%`);
-        n.barra.setAttribute('aria-valuetext', `${minutos(audio.currentTime)} de ${minutos(audio.duration)}`);
-        n.reloj.textContent = `${minutos(audio.currentTime)} / ${minutos(audio.duration)}`;
+        n.va.textContent = minutos(va);
+        n.largo.textContent = largo ? minutos(largo) : '-:--';
+        if (!largo) return;
+        n.barra.setAttribute('aria-valuetext', `${minutos(va)} de ${minutos(largo)}`);
         // La púa acompaña el tema surco a surco
         if (sonando && lugar !== 'tapa' && pose.alzado === APOYADO && !n.brazo.getAnimations().length) {
             pose.angulo = anguloActual();
             n.brazo.style.transform = brazo(pose.angulo, APOYADO);
             n.brazoSombra.style.transform = `rotateZ(${pose.angulo.toFixed(2)}deg)`;
         }
-    }
-
-    // La barra que queda al salir de la sala con un disco puesto
-    function crearMini() {
-        mini = document.createElement('div');
-        mini.className = 'mini';
-        mini.hidden = true;
-        mini.innerHTML = `
-            <button type="button" class="mini-abrir" aria-label="Volver a la sala">
-                <span class="mini-disco"><img alt=""></span>
-                <span class="mini-datos"><strong></strong><span></span></span>
-            </button>
-            <button type="button" class="sala-boton" data-hacer="anterior" aria-label="Tema anterior"><i class="fas fa-step-backward"></i></button>
-            <button type="button" class="sala-boton" data-hacer="alternar" aria-label="Reproducir"><i class="fas fa-play"></i></button>
-            <button type="button" class="sala-boton" data-hacer="siguiente" aria-label="Tema siguiente"><i class="fas fa-step-forward"></i></button>
-            <button type="button" class="sala-boton mini-sala" aria-label="Volver a la sala"><i class="fas fa-expand-alt"></i></button>`;
-        mini.addEventListener('click', e => {
-            const hacer = e.target.closest('[data-hacer]');
-            if (hacer) acciones[hacer.dataset.hacer]();
-            else if (e.target.closest('.mini-abrir, .mini-sala')) { Pua.preparar(); volver(); }
-        });
-        document.body.appendChild(mini);
-    }
-
-    function pintarMini() {
-        if (!mini) return;
-        mini.hidden = !disco || caja.open;
-        document.body.classList.toggle('con-mini', !mini.hidden);
-        if (!disco) return;
-        mini.classList.toggle('sonando', sonando);
-        const img = mini.querySelector('img');
-        if (img.getAttribute('src') !== disco.tapa) img.src = disco.tapa;
-        mini.querySelector('strong').textContent = disco.temas[tema].titulo;
-        mini.querySelector('.mini-datos span').textContent = `${disco.artista} · ${disco.titulo}`;
     }
 
     return {

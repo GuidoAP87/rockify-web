@@ -6,13 +6,14 @@ import { iluminar, reflejos, revelar, compactar, lienzo, dado } from './nucleo.j
 import { armarMesa, LUCES } from './mesa.js';
 import { platoDeArriba, brazoDeArriba } from './tocadiscos.js';
 import { CUARTOS } from './cuartos.js';
+import { tele } from './teles.js';
 
 // Las dos cámaras de la mesa. Son las mismas de VISTAS en sala.js: si se cambia
 // una, hay que cambiar la otra y volver a sacar las fotos.
 //   D  distancia del ojo; ojo  altura sobre el centro; pique  grados hacia abajo
 export const VISTAS = {
     ancha: { D: 1500, ojo: 221, pique: 32, marco: { l: -960, r: 960, t: 340, b: -370 }, px: 1.8 },
-    alta: { D: 1500, ojo: 300, pique: 34, marco: { l: -400, r: 400, t: 300, b: -450 }, px: 2 }
+    alta: { D: 1500, ojo: 300, pique: 34, marco: { l: -400, r: 400, t: 400, b: -450 }, px: 2 }
 };
 
 const rad = g => g * Math.PI / 180;
@@ -45,7 +46,7 @@ const claro = c => '#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), .68
 const ES_LA_TAPA = { ojo: [0, 0, 1500], centro: [158, 0, 0], u: [1, 0, 0], w: [0, -1, 0], n: [0, 0, 1], luces: [{ en: [-420, 900, 620], color: '#ffffff', k: .8 }, { en: [900, 260, 500], color: '#cfd8ff', k: .4 }] };
 function brilloDelVinilo(lugar) {
     const v = VISTAS.ancha, a = rad(v.pique), L = LUCES[lugar];
-    const { ojo, centro, u, w, n, luces } = L ? { ojo: [0, v.ojo * Math.cos(a) + v.D * Math.sin(a), v.D * Math.cos(a) - v.ojo * Math.sin(a)], centro: [92, 64, 4], u: [1, 0, 0], w: [0, 0, 1], n: [0, 1, 0], luces: L.destellos } : ES_LA_TAPA;
+    const { ojo, centro, u, w, n, luces } = L ? { ojo: [0, v.ojo * Math.cos(a) + v.D * Math.sin(a), v.D * Math.cos(a) - v.ojo * Math.sin(a)], centro: [-58, 64, 4], u: [1, 0, 0], w: [0, 0, 1], n: [0, 1, 0], luces: L.destellos } : ES_LA_TAPA;
     const lado = 512, R = 148, azar = dado(33), banda = Array.from({ length: 72 }, () => azar(.66, 1.1)), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2], uni = p => { const l = Math.hypot(...p); return p.map(x => x / l); };
     const col = luces.map(l => { const c = new THREE.Color(l.color).convertLinearToSRGB(); return [c.r, c.g, c.b].map(x => x * l.k); });
     const t = lienzo(lado, lado, c => {
@@ -78,7 +79,10 @@ for (const lugar of Object.keys(LUCES)) {
         };
     }
 }
+TOMAS['tele-tapa'] = (e, r) => tele(e, r, 'tapa', 'ancha', VISTAS.ancha);
 for (const [lugar, cuarto] of Object.entries(CUARTOS)) {
+    TOMAS[`tele-${lugar}`] = (e, r) => tele(e, r, lugar, 'ancha', VISTAS.ancha);
+    TOMAS[`tele-${lugar}-alta`] = (e, r) => tele(e, r, lugar, 'alta', VISTAS.alta);
     TOMAS[`fondo-${lugar}`] = (e, r) => cuarto(e, r, false);
     TOMAS[`fondo-${lugar}-alta`] = (e, r) => cuarto(e, r, true);
 }

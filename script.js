@@ -224,8 +224,8 @@ function armarDisco(artist, albumIndex) {
     };
 }
 
-// origen es la imagen desde la que sale volando la tapa
-function ponerDisco(artistId, albumIndex, tema = 0, origen = null) {
+// Sin tema se pone el disco entero. origen es la imagen desde la que sale volando la tapa
+function ponerDisco(artistId, albumIndex, tema = null, origen = null) {
     const artist = artistsData.find(a => a.id === artistId);
     if (artist && artist.discography[albumIndex]) Sala.poner(armarDisco(artist, albumIndex), tema, origen);
 }
@@ -297,7 +297,7 @@ function renderLugares() {
 
     grid.innerHTML = Object.entries(ESCENAS).map(([id, e]) => `
         <button type="button" class="lugar" role="radio" data-lugar="${id}">
-            <span class="lugar-foto"><img src="img/sala/lugar-${id}.webp" alt="" width="960" height="540"></span>
+            <span class="lugar-foto"><img src="${Fotos.ruta(`lugar-${id}`)}" alt="" width="960" height="540"></span>
             <strong>${e.nombre}</strong>
             <span class="lugar-detalle">${e.detalle}</span>
         </button>`).join('');
@@ -389,6 +389,7 @@ function renderDetailPage() {
 
     renderHistoria(artist);
     renderBatea(artist);
+    Sonido.deLaBanda(artist.id); // así ya están cuando ponga un disco
 
     // Arranca por el disco donde está la canción más conocida
     document.getElementById('poner-disco').addEventListener('click', () => {
@@ -403,7 +404,7 @@ function renderBatea(artist) {
 
     batea.addEventListener('click', e => {
         const boton = e.target.closest('[data-disco]');
-        if (boton) ponerDisco(artist.id, Number(boton.dataset.disco), 0, boton.querySelector('.edicion-foto'));
+        if (boton) ponerDisco(artist.id, Number(boton.dataset.disco), null, boton.querySelector('.edicion-foto'));
     });
 }
 
@@ -440,19 +441,24 @@ function renderAlbumPage() {
     volver.href = ficha;
     volver.querySelector('span').textContent = artist.name;
 
-    // La nota musical marca los temas que ya tienen mp3
-    document.getElementById('full-tracklist').innerHTML = album.songs.map((song, i) => `
+    const lista = document.getElementById('full-tracklist');
+    lista.innerHTML = album.songs.map((song, i) => `
         <li><button type="button" data-tema="${i}">
-            <span>${escapar(getSongTitle(song))}</span>
-            ${getSongFile(song) ? '<i class="fas fa-music" title="Con audio"></i>' : ''}<i class="fas fa-play"></i>
+            <span>${escapar(getSongTitle(song))}</span><i class="fas fa-play"></i>
         </button></li>`).join('');
 
-    document.getElementById('full-tracklist').addEventListener('click', e => {
+    // Quedan marcados los pocos temas que no se pueden escuchar
+    const disco = armarDisco(artist, albumIndex);
+    Sonido.deLaBanda(artist.id).then(() => lista.querySelectorAll('[data-tema]').forEach((b, i) => {
+        if (Sonido.buscar(disco, i) === null) b.insertAdjacentHTML('beforeend', '<small class="sin-audio">sin audio</small>');
+    }));
+
+    lista.addEventListener('click', e => {
         const fila = e.target.closest('[data-tema]');
         if (fila) ponerDisco(artist.id, albumIndex, Number(fila.dataset.tema), tapa);
     });
     ['album-escuchar', 'album-poner'].forEach(id =>
-        document.getElementById(id).addEventListener('click', () => ponerDisco(artist.id, albumIndex, 0, tapa)));
+        document.getElementById(id).addEventListener('click', () => ponerDisco(artist.id, albumIndex, null, tapa)));
 
     renderOtrosDiscos(artist, albumIndex);
 }

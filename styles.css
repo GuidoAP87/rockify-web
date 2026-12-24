@@ -235,7 +235,6 @@ button { font: inherit; color: inherit; }
 .tema-punto, .tema-ir { display: none; }
 .tema > .fas { justify-self: center; font-size: .85rem; }
 .tema > .fa-play { color: var(--sol); opacity: 0; transition: opacity .2s; }
-.tema > .fa-music { color: var(--celeste); }
 .tema:hover > .fa-play, .tema:focus-within > .fa-play { opacity: 1; }
 
 /* --- Página del disco --- */
@@ -271,7 +270,7 @@ button { font: inherit; color: inherit; }
 .album-tracklist button::before { content: counter(tema); min-width: 24px; text-align: right; color: var(--humo); font-variant-numeric: tabular-nums; }
 .album-tracklist button span { flex: 1; }
 .album-tracklist .fa-play { font-size: .8rem; color: var(--sol); opacity: 0; transition: opacity .2s; }
-.album-tracklist .fa-music { font-size: .85rem; color: var(--celeste); }
+.album-tracklist .sin-audio { font-size: .86rem; color: var(--humo); }
 .album-tracklist button:hover { background: rgba(246, 241, 231, .08); }
 .album-tracklist button:hover .fa-play, .album-tracklist button:focus-visible .fa-play { opacity: 1; }
 
@@ -306,6 +305,12 @@ button { font: inherit; color: inherit; }
 .lightbox p { text-align: center; }
 .lightbox-cerrar { position: absolute; top: 26px; right: 32px; font-size: 1.9rem; cursor: pointer; transition: color .2s; }
 .lightbox-cerrar:hover { color: var(--sol); }
+
+/* --- El pie --- */
+.pie { max-width: calc(66ch + 2 * var(--margen)); margin: 0 auto; padding: 56px var(--margen) 0; color: var(--humo); font-size: .92rem; line-height: 1.55; text-align: center; text-wrap: balance; }
+.pie a { color: inherit; text-underline-offset: 3px; transition: color .2s; }
+.pie a:hover { color: var(--sol); }
+.pie-claro { color: var(--papel); } /* sobre el color de la tapa, que puede ser claro */
 
 /* --- Pantallas chicas --- */
 @media (max-width: 1000px) {

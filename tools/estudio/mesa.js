@@ -1,8 +1,9 @@
 // ======================================================
 //  LA MESA DE CADA LUGAR, CON SU TOCADISCOS
 // ======================================================
-// v es la vista: 'ancha' (compu) o 'alta' (celular). La mesa va de z = -230 al
-// frente; el plano y = 0 es donde se apoya todo.
+// v es la vista: 'ancha' (compu) o 'alta' (celular). El plano y = 0 es donde se apoya todo.
+// A la izquierda va la funda, al medio el tocadiscos y a la derecha la tele (teles.js), que
+// es otra foto: adelante de las dos no puede haber nada más alto que un mate.
 
 import * as THREE from 'three';
 import { grupo, caja, cil, bola, aro, plano, disco, tubo, pieza, pintura, brilla, lienzo, letras, puntos, nube, ruido, dado, madera, grano, tela, cepillado } from './nucleo.js';
@@ -11,14 +12,15 @@ import * as cosas from './cosas.js';
 
 const { M } = cosas;
 const LARGO = 2500;
-export const FONDO = -230;
+// En el celular la mesa es más honda: la tele va atrás del tocadiscos
+export const FONDO = { ancha: -230, alta: -480 };
 export const FRENTE = { ancha: 200, alta: 330 };
 
 // Tapa de la mesa: el canto redondeado y, encima, la superficie con su textura
 function tablero(p, v, mat, canto, { alto = 28, r = 7 } = {}) {
-    const f = FRENTE[v], d = f - FONDO;
-    caja(p, [LARGO, alto, d], canto, { en: [0, -alto / 2 - .1, FONDO + d / 2], r });
-    pieza(p, new THREE.PlaneGeometry(LARGO, d - r * 1.4), mat, { en: [0, .02, FONDO + d / 2], giro: [-90, 0, 0], sombra: false });
+    const f = FRENTE[v], F = FONDO[v], d = f - F;
+    caja(p, [LARGO, alto, d], canto, { en: [0, -alto / 2 - .1, F + d / 2], r });
+    pieza(p, new THREE.PlaneGeometry(LARGO, d - r * 1.4), mat, { en: [0, .02, F + d / 2], giro: [-90, 0, 0], sombra: false });
     return f;
 }
 
@@ -46,16 +48,17 @@ function escritorio(p, v) {
     if (v === 'alta') {
         cosas.pua(p, '#e8b52c', { en: [-150, 0, 232], giro: [0, 24, 0] }); cosas.pua(p, '#c8372d', { en: [-118, 0, 252], giro: [0, -50, 0] });
         cosas.casete(p, 'Enganchados', { en: [128, 0, 252], giro: [0, -14, 0] });
+        cosas.termo(p, { en: [-318, 0, -300], giro: [0, 12, 0] }); cosas.mate(p, { en: [-306, 0, -176], giro: [0, 150, 0] });
         return;
     }
-    cosas.mate(p, { en: [470, 0, 60], giro: [0, -20, 0] });
-    cosas.termo(p, { en: [566, 0, -92], giro: [0, 12, 0] });
-    cosas.despertador(p, { en: [-512, 0, -168], giro: [0, 14, 0] });
-    cosas.casete(p, 'Enganchados', { en: [-470, 0, 52], giro: [0, 17, 0] });
-    cosas.casete(p, 'Rock nacional 92', { en: [-444, 9, 60], giro: [0, -9, 0] }, '#e4ddcb', '#3f77ad');
-    cosas.hojas(p, { en: [-300, 0, 104], giro: [0, 11, 0] }); cosas.lapiz(p, { en: [-262, 11, 70], giro: [0, -34, 0] });
-    cosas.pua(p, '#e8b52c', { en: [-168, 0, 104], giro: [0, 24, 0] }); cosas.pua(p, '#c8372d', { en: [-140, 0, 128], giro: [0, -50, 0] }); cosas.pua(p, '#3f77ad', { en: [-176, 0, 148], giro: [0, 100, 0] });
-    cosas.entrada(p, '01873', { en: [420, 0, 168], giro: [0, 14, 0] }); cosas.entrada(p, '01874', { en: [452, 1.6, 150], giro: [0, -10, 0] }, '#75aadb');
+    cosas.mate(p, { en: [-276, 0, 122], giro: [0, 158, 0] });
+    cosas.termo(p, { en: [640, 0, -70], giro: [0, 12, 0] });
+    cosas.despertador(p, { en: [438, 0, 104], giro: [0, -9, 0] });
+    cosas.casete(p, 'Enganchados', { en: [-540, 0, 66], giro: [0, 17, 0] });
+    cosas.casete(p, 'Rock nacional 92', { en: [-514, 9, 74], giro: [0, -9, 0] }, '#e4ddcb', '#3f77ad');
+    cosas.hojas(p, { en: [-404, 0, 96], giro: [0, 11, 0] }); cosas.lapiz(p, { en: [-366, 11, 62], giro: [0, -34, 0] });
+    cosas.pua(p, '#e8b52c', { en: [-352, 0, 128], giro: [0, 24, 0] }); cosas.pua(p, '#c8372d', { en: [-338, 0, 90], giro: [0, -50, 0] });
+    cosas.entrada(p, '01873', { en: [296, 0, 116], giro: [0, 14, 0] }); cosas.entrada(p, '01874', { en: [312, 1.6, 92], giro: [0, -10, 0] }, '#75aadb');
 }
 
 // --------------------------------------------------
@@ -70,30 +73,31 @@ function anvil(p, v) {
     });
     const f = tablero(p, v, pintura('#ffffff', { map: lam, r: .5, env: .5 }), M.negro(), { alto: 24, r: 3 });
     const alu = pintura('#c9c5cf', { m: 1, r: .3, rug: cepillado([12, 1], 190, 80) });
-    caja(p, [LARGO, 2.4, 30], alu, { en: [0, .9, f - 14], r: 1 }); caja(p, [LARGO, 34, 3], alu, { en: [0, -15, f + .6], r: 1 }); caja(p, [LARGO, 2.4, 24], alu, { en: [0, .9, FONDO + 11], r: 1 });
-    for (let x = -1200; x <= 1200; x += 80) { bola(p, 4.6, M.acero(), { en: [x, 2, f - 15], seg: 20, esc: [1, .5, 1] }); bola(p, 4.6, M.acero(), { en: [x + 40, -20, f + 2], seg: 20, esc: [1, 1, .5] }); bola(p, 4, M.acero(), { en: [x, 2, FONDO + 11], seg: 16, esc: [1, .5, 1] }); }
+    caja(p, [LARGO, 2.4, 30], alu, { en: [0, .9, f - 14], r: 1 }); caja(p, [LARGO, 34, 3], alu, { en: [0, -15, f + .6], r: 1 }); caja(p, [LARGO, 2.4, 24], alu, { en: [0, .9, FONDO[v] + 11], r: 1 });
+    for (let x = -1200; x <= 1200; x += 80) { bola(p, 4.6, M.acero(), { en: [x, 2, f - 15], seg: 20, esc: [1, .5, 1] }); bola(p, 4.6, M.acero(), { en: [x + 40, -20, f + 2], seg: 20, esc: [1, 1, .5] }); bola(p, 4, M.acero(), { en: [x, 2, FONDO[v] + 11], seg: 16, esc: [1, .5, 1] }); }
     caja(p, [LARGO, 420, 20], pintura('#322e38', { r: .7, bump: grano([24, 6], 1), bf: 2 }), { en: [0, -240, f - 14], r: 1 });
     for (const x of [-430, 430]) { caja(p, [120, 110, 4], alu, { en: [x, -108, f - 2], r: 6 }); caja(p, [96, 86, 4], M.mate(), { en: [x, -108, f], r: 4 }); pieza(p, new THREE.TorusGeometry(22, 5, 12, 40), M.cromo(), { en: [x, -108, f + 5] }); }
-    if (v === 'alta') { cosas.baquetas(p, { en: [-20, 0, 246], giro: [0, 4, 0] }, 290); cosas.pua(p, '#e8b52c', { en: [186, 0, 236], giro: [0, 24, 0] }); return; }
-    cosas.pedal(p, 'MILONGA FUZZ', { en: [450, 0, 34], giro: [0, -11, 0] });
-    cosas.pedal(p, 'ECO DEL SUR', { en: [548, 0, 8], giro: [0, -8, 0] }, '#3f8fb0', '#0d1b22', false);
+    if (v === 'alta') { cosas.baquetas(p, { en: [-20, 0, 246], giro: [0, 4, 0] }, 290); cosas.pua(p, '#e8b52c', { en: [186, 0, 236], giro: [0, 24, 0] }); cosas.auriculares(p, { en: [-316, 0, -250], giro: [0, 24, 0], esc: .92 }, '#2a2830'); return; }
+    // Los pedales, encadenados delante de la tele
+    cosas.pedal(p, 'MILONGA FUZZ', { en: [356, 0, 112], giro: [0, -11, 0], esc: .9 });
+    cosas.pedal(p, 'ECO DEL SUR', { en: [452, 0, 100], giro: [0, -8, 0], esc: .9 }, '#3f8fb0', '#0d1b22', false);
     const cable = pintura('#d8372c', { r: .55 }), nudo = pintura('#0f0e12', { r: .5 });
-    cosas.fichaJack(p, { en: [422, 21, 18], giro: [0, 169, 0] }); cosas.fichaJack(p, { en: [500, 21, 10], giro: [0, -8, 0] });
-    tubo(p, [[405, 21, 15], [392, 14, 24], [396, 4, 70], [430, 4, 128], [500, 4, 142], [560, 4, 118], [600, 4, 132], [700, 4, 110]], 3.6, cable, { pasos: 140 });
-    cosas.fichaJack(p, { en: [594, 21, -6], giro: [0, -8, 0] }); tubo(p, [[618, 21, -3], [640, 14, 8], [660, 4, 40], [690, 4, 60], [760, 4, 40]], 3.6, nudo, { pasos: 80 });
+    cosas.fichaJack(p, { en: [330, 19, 98], giro: [0, 169, 0], esc: .9 }); cosas.fichaJack(p, { en: [406, 19, 98], giro: [0, -8, 0], esc: .9 });
+    tubo(p, [[313, 19, 95], [298, 13, 104], [292, 4, 138], [304, 4, 176], [360, 4, 186], [440, 4, 176], [520, 4, 184], [640, 4, 166], [760, 4, 176]], 3.4, cable, { pasos: 160 });
+    cosas.fichaJack(p, { en: [494, 19, 88], giro: [0, -8, 0], esc: .9 }); tubo(p, [[516, 19, 90], [536, 13, 98], [556, 4, 120], [600, 4, 134], [700, 4, 116]], 3.4, nudo, { pasos: 80 });
     // cable enrollado
-    const vueltas = []; for (let i = 0; i <= 150; i++) { const a = i / 150 * Math.PI * 9, r = 58 + Math.sin(i * .7) * 4; vueltas.push([-520 + Math.cos(a) * r, 4.5 + i * .06, -40 + Math.sin(a) * r * .94]); } tubo(p, vueltas, 3.7, nudo, { pasos: 900, lados: 8 }); caja(p, [18, 17, 11], pintura('#e8b52c', { r: .8, bump: tela([2, 2]) }), { en: [-520, 9, 17], r: 2 });
-    cosas.cinta(p, { en: [-404, 0, 96], giro: [0, 0, 0] });
-    cosas.baquetas(p, { en: [-232, 0, 112], giro: [0, 9, 0] }, 300);
-    cosas.pua(p, '#f1ead8', { en: [-120, 0, 72], giro: [0, 24, 0] }); cosas.pua(p, '#c8372d', { en: [-318, 0, 60], giro: [0, -60, 0] }); cosas.pua(p, '#e8b52c', { en: [420, 0, 160], giro: [0, 80, 0] });
-    cosas.auriculares(p, { en: [556, 0, -150], giro: [0, -24, 0], esc: .92 }, '#2a2830');
+    const vueltas = []; for (let i = 0; i <= 150; i++) { const a = i / 150 * Math.PI * 9, r = 58 + Math.sin(i * .7) * 4; vueltas.push([-506 + Math.cos(a) * r * .9, 4.5 + i * .06, 92 + Math.sin(a) * r * .85]); } tubo(p, vueltas, 3.7, nudo, { pasos: 900, lados: 8 }); caja(p, [18, 17, 11], pintura('#e8b52c', { r: .8, bump: tela([2, 2]) }), { en: [-506, 9, 142], r: 2 });
+    cosas.cinta(p, { en: [-280, 0, 118], giro: [0, 0, 0] });
+    cosas.baquetas(p, { en: [-404, 7, 48], giro: [0, 5, 0] }, 262);
+    cosas.pua(p, '#f1ead8', { en: [-372, 0, 128], giro: [0, 24, 0] }); cosas.pua(p, '#c8372d', { en: [-346, 0, 104], giro: [0, -60, 0] }); cosas.pua(p, '#e8b52c', { en: [270, 0, 64], giro: [0, 80, 0] });
+    cosas.auriculares(p, { en: [664, 0, -60], giro: [0, -24, 0], esc: .92 }, '#2a2830');
 }
 
 // --------------------------------------------------
 //  La terraza: una mesa de baldosas calcáreas
 // --------------------------------------------------
 function mesaDeBaldosas(p, v) {
-    const L = 256, f = FRENTE[v], d = f - FONDO - 60, nx = 18, nz = Math.round(d / 105);
+    const L = 256, f = FRENTE[v], d = f - FONDO[v] - 60, nx = 18, nz = Math.round(d / 105);
     const baldosa = (c, x, y, r) => {
         const tono = (h, k) => { const n = parseInt(h.slice(1), 16), j = r(-k, k); return `rgb(${[16, 8, 0].map(s => Math.max(0, Math.min(255, (n >> s & 255) + j))).join()})`; };
         c.save(); c.translate(x, y); c.beginPath(); c.rect(3, 3, L - 6, L - 6); c.clip();
@@ -110,18 +114,18 @@ function mesaDeBaldosas(p, v) {
     const m = lienzo(nx * L, nz * L, (c, w, h) => { const r = dado(515); c.fillStyle = '#8d7f6c'; c.fillRect(0, 0, w, h); for (let y = 0; y < nz; y++) for (let x = 0; x < nx; x++) baldosa(c, x * L, y * L, r); });
     const junta = lienzo(nx * 64, nz * 64, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.strokeStyle = '#000'; c.lineWidth = 2.6; for (let x = 0; x <= nx; x++) { c.beginPath(); c.moveTo(x * 64, 0); c.lineTo(x * 64, h); c.stroke(); } for (let y = 0; y <= nz; y++) { c.beginPath(); c.moveTo(0, y * 64); c.lineTo(w, y * 64); c.stroke(); } }, { gris: true });
     const cem = pintura('#b9a58c', { r: .9, bump: grano([14, 3], .4), bf: 3 });
-    caja(p, [LARGO, 46, f - FONDO], cem, { en: [0, -23.4, (f + FONDO) / 2], r: 7 });
-    pieza(p, new THREE.PlaneGeometry(nx * d / nz, d), pintura('#ffffff', { map: m, bump: junta, bf: 2, r: .48, env: .45 }), { en: [0, .05, (f + FONDO) / 2], giro: [-90, 0, 0], sombra: false });
+    caja(p, [LARGO, 46, f - FONDO[v]], cem, { en: [0, -23.4, (f + FONDO[v]) / 2], r: 7 });
+    pieza(p, new THREE.PlaneGeometry(nx * d / nz, d), pintura('#ffffff', { map: m, bump: junta, bf: 2, r: .48, env: .45 }), { en: [0, .05, (f + FONDO[v]) / 2], giro: [-90, 0, 0], sombra: false });
     const lad = lienzo(1024, 512, (c, w, h) => { const r = dado(99); c.fillStyle = '#6d5a50'; c.fillRect(0, 0, w, h); for (let y = 0, k = 0; y < h; y += 43, k++) for (let x = -(k % 2) * 64; x < w; x += 128) { const j = r(-16, 16); c.fillStyle = `rgb(${158 + j},${80 + j * .8},${58 + j * .6})`; c.fillRect(x + 4, y + 4, 120, 35); } });
     pieza(p, new THREE.PlaneGeometry(LARGO, 520), pintura('#ffffff', { map: lad, r: .9 }), { en: [0, -306, f - 24] });
-    if (v === 'alta') { cosas.cartas(p, { en: [-40, 0, 262], giro: [0, 6, 0], esc: .9 }); return; }
-    cosas.termo(p, { en: [500, 0, -120], giro: [0, 8, 0] }, '#c23b34'); cosas.mate(p, { en: [440, 0, 22], giro: [0, -34, 0] }, '#2d2320');
-    cosas.maceta(p, { en: [-520, 0, -118] });
-    cosas.cartas(p, { en: [-318, 0, 98], giro: [0, 9, 0] });
-    cosas.pua(p, '#75aadb', { en: [-160, 0, 66], giro: [0, 34, 0] });
+    if (v === 'alta') { cosas.cartas(p, { en: [-40, 0, 262], giro: [0, 6, 0], esc: .9 }); cosas.maceta(p, { en: [-318, 0, -290], esc: .9 }); cosas.mate(p, { en: [-306, 0, -170], giro: [0, 150, 0] }, '#2d2320'); return; }
+    cosas.termo(p, { en: [640, 0, -80], giro: [0, 8, 0] }, '#c23b34'); cosas.mate(p, { en: [-276, 0, 122], giro: [0, 158, 0] }, '#2d2320');
+    cosas.maceta(p, { en: [-664, 0, -90] });
+    cosas.cartas(p, { en: [-412, 0, 100], giro: [0, 9, 0] });
+    cosas.pua(p, '#75aadb', { en: [300, 0, 96], giro: [0, 34, 0] });
     // porotos para anotar los tantos
-    const r = dado(43); for (let i = 0; i < 11; i++) pieza(p, new THREE.SphereGeometry(1, 16, 10), pintura(i % 3 ? '#efe6d2' : '#5b2418', { r: .4, laca: .4 }), { en: [-478 + r(-34, 34), 3.6, 74 + r(-26, 26)], giro: [0, r(0, 180), 0], esc: [7, 3.6, 4.6] });
-    cosas.vaso(p, { en: [566, 0, 44] }, '#b5642a');
+    const r = dado(43); for (let i = 0; i < 11; i++) pieza(p, new THREE.SphereGeometry(1, 16, 10), pintura(i % 3 ? '#efe6d2' : '#5b2418', { r: .4, laca: .4 }), { en: [-530 + r(-30, 30), 3.6, 92 + r(-24, 24)], giro: [0, r(0, 180), 0], esc: [7, 3.6, 4.6] });
+    cosas.vaso(p, { en: [500, 0, 108] }, '#b5642a');
 }
 
 // --------------------------------------------------
@@ -149,12 +153,13 @@ function aparador(p, v) {
     const pu = laqueada(madera({ w: 1024, h: 512, tonos: ['#241107', '#532b14', '#7a4622'], tablas: 1, vetas: 9, semilla: 6 }), { r: .4 });
     caja(p, [LARGO, 420, 20], pu, { en: [0, -240, f - 26], r: 1 });
     for (const x of [-1000, -600, -200, 200, 600, 1000]) { caja(p, [388, 380, 12], pu, { en: [x, -224, f - 14], r: 3 }); cil(p, [17, 17, 5], M.oro(), { en: [x + ((x + 1000) / 400 % 2 ? -160 : 160), -120, f - 6], giro: [90, 0, 0] }); }
-    if (v === 'alta') { cosas.cepillo(p, { en: [-128, 0, 246], giro: [0, 12, 0] }); return; }
-    carpetita(p, 92, { en: [500, .3, -84] }); cosas.sifon(p, { en: [500, 0, -96], giro: [0, 26, 0] }); cosas.vaso(p, { en: [450, 0, 46] });
-    cosas.pinguino(p, { en: [588, 0, 26], giro: [0, -26, 0] });
-    cosas.cajonDeDiscos(p, { en: [-566, 0, -96], giro: [0, 12, 0] }, { n: 40 });
-    cosas.auriculares(p, { en: [-300, 0, 74], giro: [0, 16, 0], esc: .9 }, '#d98a2b');
-    cosas.cepillo(p, { en: [-150, 0, 128], giro: [0, -14, 0] });
+    carpetita(p, v === 'alta' ? 150 : 190, { en: [v === 'alta' ? 30 : 400, .3, v === 'alta' ? -330 : -84] }); // abajo de la tele, como corresponde
+    if (v === 'alta') { cosas.cepillo(p, { en: [-128, 0, 246], giro: [0, 12, 0] }); cosas.sifon(p, { en: [-316, 0, -300], giro: [0, 26, 0] }); cosas.pinguino(p, { en: [-304, 0, -170], giro: [0, 26, 0] }); return; }
+    cosas.sifon(p, { en: [650, 0, -70], giro: [0, 26, 0] }); cosas.vaso(p, { en: [474, 0, 112] });
+    cosas.pinguino(p, { en: [-276, 0, 126], giro: [0, 22, 0], esc: .72 });
+    cosas.cajonDeDiscos(p, { en: [-800, 0, -96], giro: [0, 12, 0] }, { n: 40 });
+    cosas.auriculares(p, { en: [-436, 0, 84], giro: [0, 16, 0], esc: .9 }, '#d98a2b');
+    cosas.cepillo(p, { en: [320, 0, 118], giro: [0, -14, 0] });
 }
 
 export const MESAS = { pieza: escritorio, ensayo: anvil, terraza: mesaDeBaldosas, living: aparador };
@@ -202,8 +207,8 @@ export const LUCES = {
     }
 };
 
-const LUGAR_DEL_EQUIPO = { ancha: [150, 0, 4], alta: [0, 0, 8] };
-const LUGAR_DE_LA_FUNDA = { ancha: { en: [-262, 162, -70], giro: [0, 6, 0] }, alta: { en: [0, 150, -196], giro: [-3, 0, 0] } };
+const LUGAR_DEL_EQUIPO = { ancha: [0, 0, 4], alta: [0, 0, 8] };
+const LUGAR_DE_LA_FUNDA = { ancha: { en: [-400, 162, -70], giro: [0, 6, 0] }, alta: { en: [-96, 150, -372], giro: [0, 0, 0] } };
 
 export function armarMesa(escena, lugar, v) {
     const g = grupo(escena);

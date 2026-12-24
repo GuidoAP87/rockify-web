@@ -1,8 +1,9 @@
 # Rockify
 
 Landing page dedicada al Rock Nacional Argentino: 38 artistas, 526 álbumes y
-más de 7.200 canciones, con buscador, fichas de banda, discografías navegables y
-un reproductor con estética de vinilo.
+7.300 canciones, con buscador, fichas de banda, discografías navegables y un
+reproductor con estética de vinilo. La música suena con los videos oficiales de
+YouTube.
 
 **En vivo:** https://guidoap87.github.io/rockify-web/
 
@@ -15,21 +16,24 @@ un reproductor con estética de vinilo.
 - `buscador.js` — la búsqueda en bandas, discos y canciones
 - `styles.css` — estilos de las páginas
 - `sala.js` y `sala.css` — la sala de escucha: las animaciones del vinilo en 3D y el reproductor
+- `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
 - `img/muro/` — las tiras de tapas del fondo de la portada
-- `img/sala/` — las fotos de los lugares y del tocadiscos, y la miniatura de cada uno
+- `img/sala/` — las fotos de los lugares, del tocadiscos y de las teles, y la miniatura de cada lugar
 - `img/mini/` — la tapa chica y el color del lomo de cada disco, para el buscador
 - `data/artists.json` — la base de datos completa: discografías, historia, curiosidades y galería
+- `data/audio/` — el video de cada canción, en un archivo por banda (`<id>.json`)
 - `index.js` — servidor Express que sirve el sitio y expone la API
 - `tools/malvinas.py` — genera `img/malvinas.png`, el icono del logo (necesita Pillow)
-- `tools/estudio/` — modela en 3D los lugares y el tocadiscos, y saca las fotos de `img/sala/`
+- `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 - `tools/minis.py` — genera `img/mini/` (necesita Pillow)
+- `tools/audio.js` — revisa que los videos coincidan con los discos, y lista los temas que no suenan
 
 Los HTML piden los estilos y los scripts con `?v=fecha`. Al publicar cambios en esos
-archivos conviene actualizar la fecha: así nadie ve la página nueva con los estilos
-viejos que guardó el navegador.
+archivos, o en las fotos de `img/sala/`, conviene actualizar la fecha: así nadie ve la
+página nueva con los estilos o los cuartos viejos que guardó el navegador.
 
 El front lee `data/artists.json` directamente, así que el sitio funciona como
 páginas estáticas (es lo que hace GitHub Pages). Si ese archivo no está
@@ -71,8 +75,34 @@ Si falta la tapa chica se usa la grande.
 
 ## Agregar audio a una canción
 
-En `data/artists.json` las canciones son strings. Para que una suene, se
-reemplaza el string por un objeto y se deja el mp3 en `audio/`:
+Los temas suenan con su video oficial de YouTube. El código del video (lo que va
+después de `v=` en la dirección) se anota en `data/audio/<id de la banda>.json`, con
+el disco y el tema escritos igual que en `data/artists.json`:
+
+```json
+{
+  "Doble Vida": {
+    "En la ciudad de la furia": "a1b2c3d4e5F",
+    "Lo que sangra (La cúpula)": "g6h7i8j9k0L otra"
+  }
+}
+```
+
+- `otra`, después del código, avisa en la sala que es otra versión: la de ese disco no está.
+- Si hay dos discos con el mismo nombre, se les agrega el año: `"Ratones Paranoicos (1986)"`. Si un
+  tema se repite en el disco, el segundo lleva `(2)`.
+- Un tema sin anotar no suena: el reproductor lo avisa y ofrece buscarlo en YouTube.
+- Conviene usar solo videos del canal de la banda, de su sello o de los que terminan en "Topic",
+  que son los que sube la discográfica.
+
+Después de cambiar algo hay que correr el control, que avisa si un nombre no coincide:
+
+```bash
+node tools/audio.js            # con --faltan lista los que no suenan
+```
+
+Si hay permiso para publicar la grabación, también puede sonar un mp3 propio, que le gana al
+video. Se deja en `audio/` y en `data/artists.json` se reemplaza el string por un objeto:
 
 ```json
 "songs": ["Necesito", { "title": "Fuego", "file": "fuego.mp3" }]
@@ -86,15 +116,31 @@ lado, el disco se da vuelta. El lugar y el ruido de la púa se guardan en el
 navegador (`localStorage`, claves `rockify.lugar` y `rockify.pua`). Con "reducir
 movimiento" activado en el sistema, el disco aparece puesto sin animaciones.
 
-El cuarto y la mesa son fotos de modelos en 3D. Lo que cambia con cada disco (las
-tapas en la pared, el nombre en el neón o en el trapo, la lista de temas, la hora)
-se dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D
-visto con la misma cámara de las fotos.
+El cuarto, la mesa y la tele son fotos de modelos en 3D. Lo que cambia con cada disco
+(las tapas en la pared, el nombre en el neón o en el trapo, los temas, la hora) se
+dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D visto con
+la misma cámara de las fotos.
+
+Adentro de la sala no hay paneles. El video se ve en el vidrio de una tele chica, y los
+temas están escritos a mano en una hoja pegada en la pared. Se eligen ahí mismo; para
+leerlos todos o ver los otros discos, la hoja se despega y viene adelante. Donde no se
+llegaría a leer (en los celulares, por ejemplo) hay una nota al lado de los controles.
+`calcular`, en `sala.js`, decide dónde va cada cosa según el tamaño de la ventana.
+
+Al salir queda solo el reproductor, en una ventanita en la esquina (clase `mini`). El video
+no cambia de lugar en el HTML, porque al moverlo se recarga y se corta la música.
+
+[Las reglas de YouTube](https://developers.google.com/youtube/terms/developer-policies) no dejan
+usar solo el audio de un video ni hacerlo sonar escondido: mientras suena se tiene que ver
+entero, sin nada encima y de 200 x 200 píxeles como mínimo. Por eso la tele no se achica más
+que eso y nada le pasa por delante cuando está prendida. Con un mp3 propio queda apagada.
+El aviso del pie de cada página, con los términos de YouTube y la política de privacidad de
+Google, también es una de esas reglas.
 
 Para volver a sacar las fotos después de tocar un modelo:
 
 ```bash
-node tools/estudio/revelar.js                  # todas: unos seis minutos
+node tools/estudio/revelar.js                  # todas: unos diez minutos
 node tools/estudio/revelar.js mesa-pieza       # solo esa
 node tools/estudio/revelar.js --prueba mesa-pieza   # chica y rápida, en la carpeta temporal
 ```
@@ -103,11 +149,12 @@ Usa el Edge o el Chrome instalado, con placa de video. No hace falta para correr
 
 Para sumar un lugar:
 
-1. En `tools/estudio/`, el cuarto en `cuartos.js`, y la mesa y sus luces en `mesa.js`.
-   Se suma a `lista.mjs` y se sacan las fotos.
-2. En `escenas.js`, su entrada en `ESCENAS`: `pintar` para lo que lleva de la banda y
-   `vivo` para lo que se mueve.
-3. En `sala.css`, la luz sobre la funda y la sombra del brazo en `.sala[data-lugar="..."]`.
+1. En `tools/estudio/`, el cuarto y su hoja en blanco en `cuartos.js`, la mesa y sus luces en
+   `mesa.js`, y la tele en `teles.js`. Se suma a `lista.mjs` y se sacan las fotos.
+2. En `escenas.js`, su entrada en `ESCENAS`: `pintar` para lo que lleva de la banda, `vivo`
+   para lo que se mueve y `hoja` para la letra de los temas.
+3. En `sala.css`, la luz sobre la funda, la sombra del brazo y el papel de la hoja grande en
+   `.sala[data-lugar="..."]`.
 4. Una captura de la sala sin los controles, de 960x540, en
    `img/sala/lugar-<id>.webp`: es la miniatura de la portada.
 
