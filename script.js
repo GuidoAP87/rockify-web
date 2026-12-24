@@ -272,7 +272,7 @@ function usarGenerica() {
 
 function renderHomePage() {
     renderLugares();
-    renderArtistsGrid();
+    Buscador.armar(artistsData);
 
     document.getElementById('disco-al-azar').addEventListener('click', () => {
         if (!artistsData.length) return;
@@ -280,9 +280,9 @@ function renderHomePage() {
         ponerDisco(artist.id, Math.floor(Math.random() * artist.discography.length));
     });
 
-    // El navegador busca el ancla antes de que existan las tarjetas
-    const ancla = window.location.hash && document.querySelector(window.location.hash);
-    if (ancla) ancla.scrollIntoView();
+    // El navegador busca el ancla antes de que existan las tarjetas. De #buscar se ocupa el buscador.
+    const ancla = window.location.hash && window.location.hash !== '#buscar' && document.querySelector(window.location.hash);
+    if (ancla) ancla.scrollIntoView({ behavior: 'instant' });   // al llegar de otra página, sin recorrerla toda
 }
 
 function renderLugares() {
@@ -318,34 +318,37 @@ function renderLugares() {
     marcar();
 }
 
-function renderArtistsGrid() {
-    const grid = document.getElementById('artist-grid');
-    if (!grid) return;
-    if (!artistsData.length) {
-        grid.innerHTML = '<p class="sin-datos">No pudimos cargar las bandas. Probá recargando la página.</p>';
-        return;
-    }
-
-    grid.innerHTML = artistsData.map(artist => `
+// La tarjeta de una banda. nota aclara por qué salió en el buscador: «con Pity Álvarez»
+function tarjetaBanda(artist, nota = '') {
+    return `
         <article class="card" data-id="${artist.id}">
             <img src="${escapar(artist.image)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
             <div class="card-content">
                 <h3 class="card-title"><a href="detalle.html?id=${artist.id}">${conTildes(artist.name)}</a></h3>
-                <p class="card-discos">${contar(artist.discography.length, 'disco', 'discos')}</p>
+                <p class="card-discos">${contar(artist.discography.length, 'disco', 'discos')}${nota ? ` · ${escapar(nota)}` : ''}</p>
                 <div class="card-mas"><ul class="song-list">${
                     (artist.topSongs || []).slice(0, 3).map((s, i) => `
                     <li><button type="button" data-destacada="${i}"><i class="fas fa-play"></i> ${escapar(getSongTitle(s))}</button></li>`).join('')
                 }</ul></div>
             </div>
-        </article>`).join('');
+        </article>`;
+}
 
-    grid.addEventListener('click', e => {
-        const boton = e.target.closest('[data-destacada]');
-        if (!boton) return;
-        const card = boton.closest('.card');
-        const artist = artistsData.find(a => a.id === Number(card.dataset.id));
-        ponerDestacada(artist, Number(boton.dataset.destacada), card.querySelector('img'));
-    });
+// Un disco con el vinilo que se asoma. En el buscador lleva también el nombre de la banda.
+function tarjetaDisco(artist, i, conBanda = false) {
+    const album = artist.discography[i];
+    const pagina = `album.html?artistId=${artist.id}&albumIndex=${i}`;
+    return `
+        <article class="edicion">
+            <button type="button" class="edicion-tapa" data-banda="${artist.id}" data-disco="${i}" aria-label="Poner ${escapar(album.title)}">
+                <span class="edicion-vinilo"><img src="${escapar(album.cover)}" alt="" loading="lazy"></span>
+                <img class="edicion-foto" src="${escapar(album.cover)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
+                <span class="edicion-play"><i class="fas fa-play"></i></span>
+            </button>
+            <h3><a href="${pagina}">${escapar(album.title)}</a></h3>
+            ${conBanda ? `<p class="edicion-banda"><a href="detalle.html?id=${artist.id}">${escapar(artist.name)}</a></p>` : ''}
+            <p>${album.year ? `${album.year} · ` : ''}<a href="${pagina}">Ver ${album.songs.length === 1 ? 'el tema' : `los ${album.songs.length} temas`}</a></p>
+        </article>`;
 }
 
 // ======================================================
@@ -390,16 +393,7 @@ function renderDetailPage() {
 
 function renderBatea(artist) {
     const batea = document.getElementById('discography-list');
-    batea.innerHTML = artist.discography.map((album, i) => `
-        <article class="edicion">
-            <button type="button" class="edicion-tapa" data-disco="${i}" aria-label="Poner ${escapar(album.title)}">
-                <span class="edicion-vinilo"><img src="${escapar(album.cover)}" alt="" loading="lazy"></span>
-                <img class="edicion-foto" src="${escapar(album.cover)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
-                <span class="edicion-play"><i class="fas fa-play"></i></span>
-            </button>
-            <h3><a href="album.html?artistId=${artist.id}&albumIndex=${i}">${escapar(album.title)}</a></h3>
-            <p>${album.year ? `${album.year} · ` : ''}<a href="album.html?artistId=${artist.id}&albumIndex=${i}">Ver ${album.songs.length === 1 ? 'el tema' : `los ${album.songs.length} temas`}</a></p>
-        </article>`).join('');
+    batea.innerHTML = artist.discography.map((_, i) => tarjetaDisco(artist, i)).join('');
 
     batea.addEventListener('click', e => {
         const boton = e.target.closest('[data-disco]');
@@ -428,6 +422,7 @@ function renderAlbumPage() {
     document.getElementById('review-artist').href = ficha;
     document.getElementById('review-year').textContent = album.year ? `, editado en ${album.year}` : '';
     document.getElementById('album-tracks-count').textContent = contar(album.songs.length, 'tema', 'temas');
+    document.querySelector('.album-description').hidden = false;   // recién ahora está completo
     tapa.onerror = usarGenerica;
     tapa.src = album.cover;
     tapa.alt = `Tapa de ${album.title}`;

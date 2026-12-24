@@ -1,28 +1,31 @@
 # Rockify
 
-Landing page dedicada al Rock Nacional Argentino: 37 artistas, 339 álbumes y
-más de 3.800 canciones, con fichas de banda, discografías navegables y un
-reproductor con estética de vinilo.
+Landing page dedicada al Rock Nacional Argentino: 38 artistas, 526 álbumes y
+más de 7.200 canciones, con buscador, fichas de banda, discografías navegables y
+un reproductor con estética de vinilo.
 
 **En vivo:** https://guidoap87.github.io/rockify-web/
 
 ## Cómo está armado
 
-- `index.html` — portada con la grilla de bandas
+- `index.html` — portada con el buscador y la grilla de bandas
 - `detalle.html` — ficha del artista y su discografía (`?id=`)
 - `album.html` — tracklist de un álbum (`?artistId=&albumIndex=`)
 - `script.js` — render de las tres páginas
+- `buscador.js` — la búsqueda en bandas, discos y canciones
 - `styles.css` — estilos de las páginas
 - `sala.js` y `sala.css` — la sala de escucha: las animaciones del vinilo en 3D y el reproductor
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
 - `img/muro/` — las tiras de tapas del fondo de la portada
 - `img/sala/` — las fotos de los lugares y del tocadiscos, y la miniatura de cada uno
+- `img/mini/` — la tapa chica y el color del lomo de cada disco, para el buscador
 - `data/artists.json` — la base de datos completa: discografías, historia, curiosidades y galería
 - `index.js` — servidor Express que sirve el sitio y expone la API
 - `tools/malvinas.py` — genera `img/malvinas.png`, el icono del logo (necesita Pillow)
 - `tools/estudio/` — modela en 3D los lugares y el tocadiscos, y saca las fotos de `img/sala/`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
+- `tools/minis.py` — genera `img/mini/` (necesita Pillow)
 
 Los HTML piden los estilos y los scripts con `?v=fecha`. Al publicar cambios en esos
 archivos conviene actualizar la fecha: así nadie ve la página nueva con los estilos
@@ -46,7 +49,25 @@ Y abrir http://localhost:3000.
 | Ruta                 | Devuelve                        |
 | -------------------- | ------------------------------- |
 | `GET /api/artists`   | Todos los artistas              |
-| `GET /api/artists/:id` | Un artista por id (1 a 37)    |
+| `GET /api/artists/:id` | Un artista por id (1 a 38)    |
+
+## El buscador
+
+Busca a medida que se escribe, sin que importen las tildes, los signos ni el orden de
+las palabras. Entiende también otras formas de escribir lo mismo ("té para 3", "sr
+cobranza", "jijiji"), los integrantes y el origen de cada banda, y prueba con la
+palabra más parecida si algo está mal escrito. Lo que se busca queda en la dirección:
+`index.html?q=soda&ver=canciones`.
+
+Si a una banda se la conoce por otro nombre, se lista en `alias`, al lado de `name`:
+
+```json
+"name": "Patricio Rey y sus Redonditos de Ricota",
+"alias": ["Los Redondos", "Los Redonditos"],
+```
+
+Después de sumar un disco o cambiar una tapa hay que correr `python tools/minis.py`.
+Si falta la tapa chica se usa la grande.
 
 ## Agregar audio a una canción
 
