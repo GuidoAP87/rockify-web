@@ -11,6 +11,11 @@ const currentPage = window.location.pathname;
 //  INICIALIZACIÓN
 // ======================================================
 document.addEventListener('DOMContentLoaded', async () => {
+    // Si tocan un botón antes de que lleguen los datos, se cumple apenas la página está lista
+    let pendiente = null;
+    const anotar = e => { pendiente = e.target.closest('#album-escuchar, #album-poner, #disco-al-azar') || pendiente; };
+    document.addEventListener('click', anotar);
+
     await fetchArtistsData();
 
     Sala.configurar({
@@ -28,6 +33,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
         renderHomePage();
     }
+
+    document.removeEventListener('click', anotar);
+    if (pendiente) pendiente.click();
 });
 
 // ======================================================
@@ -200,16 +208,20 @@ function getSongFile(song) {
 
 const armarTemas = canciones => canciones.map(s => ({ titulo: getSongTitle(s), archivo: getSongFile(s) }));
 
+// El disco tal como lo pide la sala (ver sala.js)
+function armarDisco(artist, albumIndex) {
+    const album = artist.discography[albumIndex];
+    return {
+        clave: `${artist.id}-${albumIndex}`, artistId: artist.id, albumIndex,
+        artista: artist.name, titulo: album.title, anio: album.year, tapa: album.cover,
+        temas: armarTemas(album.songs)
+    };
+}
+
 // origen es la imagen desde la que sale volando la tapa
 function ponerDisco(artistId, albumIndex, tema = 0, origen = null) {
     const artist = artistsData.find(a => a.id === artistId);
-    const album = artist && artist.discography[albumIndex];
-    if (!album) return;
-    Sala.poner({
-        clave: `${artistId}-${albumIndex}`, artistId, albumIndex,
-        artista: artist.name, titulo: album.title, anio: album.year, tapa: album.cover,
-        temas: armarTemas(album.songs)
-    }, tema, origen);
+    if (artist && artist.discography[albumIndex]) Sala.poner(armarDisco(artist, albumIndex), tema, origen);
 }
 
 const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -419,7 +431,8 @@ function renderAlbumPage() {
     tapa.onerror = usarGenerica;
     tapa.src = album.cover;
     tapa.alt = `Tapa de ${album.title}`;
-    document.getElementById('vinyl-label-img').src = album.cover;
+    Promise.all([Fotos.cargar(album.cover), Fotos.letras()]).then(([img]) =>
+        Vinilo.dibujar(document.getElementById('vinyl-disc'), armarDisco(artist, albumIndex), 'A', img));
     document.getElementById('album-bg').style.backgroundImage = `url("${album.cover}")`;
 
     const volver = document.getElementById('album-volver');

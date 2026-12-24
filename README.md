@@ -13,14 +13,16 @@ reproductor con estética de vinilo.
 - `album.html` — tracklist de un álbum (`?artistId=&albumIndex=`)
 - `script.js` — render de las tres páginas
 - `styles.css` — estilos de las páginas
-- `sala.js` y `sala.css` — la sala de escucha: el tocadiscos en 3D, las animaciones del vinilo y el reproductor
-- `escenas.js` — los dibujos de cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa)
+- `sala.js` y `sala.css` — la sala de escucha: las animaciones del vinilo en 3D y el reproductor
+- `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
+- `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
 - `img/muro/` — las tiras de tapas del fondo de la portada
-- `img/sala/` — piezas del tocadiscos y la miniatura de cada lugar
+- `img/sala/` — las fotos de los lugares y del tocadiscos, y la miniatura de cada uno
 - `data/artists.json` — la base de datos completa: discografías, historia, curiosidades y galería
 - `index.js` — servidor Express que sirve el sitio y expone la API
 - `tools/malvinas.py` — genera `img/malvinas.png`, el icono del logo (necesita Pillow)
-- `tools/sala.py` — genera el vinilo, el plato y la perilla de `img/sala/` (necesita Pillow y numpy)
+- `tools/estudio/` — modela en 3D los lugares y el tocadiscos, y saca las fotos de `img/sala/`
+- `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 
 Los HTML piden los estilos y los scripts con `?v=fecha`. Al publicar cambios en esos
 archivos conviene actualizar la fecha: así nadie ve la página nueva con los estilos
@@ -58,17 +60,34 @@ reemplaza el string por un objeto y se deja el mp3 en `audio/`:
 ## La sala de escucha
 
 Al poner un disco se abre el lugar que eligió quien escucha: el vinilo sale de
-la funda, vuela al tocadiscos y baja la púa. La elección se guarda en el
-navegador (`localStorage`, clave `rockify.lugar`). Con "reducir movimiento"
-activado en el sistema, el disco aparece puesto sin animaciones.
+la funda, vuela al tocadiscos y baja la púa. Si el tema elegido está del otro
+lado, el disco se da vuelta. El lugar y el ruido de la púa se guardan en el
+navegador (`localStorage`, claves `rockify.lugar` y `rockify.pua`). Con "reducir
+movimiento" activado en el sistema, el disco aparece puesto sin animaciones.
+
+El cuarto y la mesa son fotos de modelos en 3D. Lo que cambia con cada disco (las
+tapas en la pared, el nombre en el neón o en el trapo, la lista de temas, la hora)
+se dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D
+visto con la misma cámara de las fotos.
+
+Para volver a sacar las fotos después de tocar un modelo:
+
+```bash
+node tools/estudio/revelar.js                  # todas: unos seis minutos
+node tools/estudio/revelar.js mesa-pieza       # solo esa
+node tools/estudio/revelar.js --prueba mesa-pieza   # chica y rápida, en la carpeta temporal
+```
+
+Usa el Edge o el Chrome instalado, con placa de video. No hace falta para correr el sitio.
 
 Para sumar un lugar:
 
-1. En `escenas.js`, una función que devuelva un SVG de 1600x900 (la mesa tapa
-   todo lo que esté por debajo de y=432) y su entrada en `ESCENAS`.
-2. En `sala.css`, los colores del mueble y del equipo en
-   `.sala[data-lugar="..."]`. Si no se definen, usa los de la pieza.
-3. Una captura de la sala sin los controles, de 960x540, en
+1. En `tools/estudio/`, el cuarto en `cuartos.js`, y la mesa y sus luces en `mesa.js`.
+   Se suma a `lista.mjs` y se sacan las fotos.
+2. En `escenas.js`, su entrada en `ESCENAS`: `pintar` para lo que lleva de la banda y
+   `vivo` para lo que se mueve.
+3. En `sala.css`, la luz sobre la funda y la sombra del brazo en `.sala[data-lugar="..."]`.
+4. Una captura de la sala sin los controles, de 960x540, en
    `img/sala/lugar-<id>.webp`: es la miniatura de la portada.
 
 ## La sección de historia

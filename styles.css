@@ -151,14 +151,17 @@ button { font: inherit; color: inherit; }
 .btn-back { display: inline-flex; align-items: center; gap: 9px; color: var(--sol); text-decoration: none; font-weight: 700; }
 .btn-back i { transition: transform .2s; }
 .btn-back:hover i { transform: translateX(-4px); }
-.album-grid-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(40px, 9vw, 150px); align-items: start; max-width: 1260px; margin-top: 26px; }
+.album-grid-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(70px, 13vw, 190px); align-items: start; max-width: 1260px; margin-top: 26px; }
 /* La tapa se achica en ventanas bajas para que entre junto con los otros discos */
 .album-cover-section { --tapa: clamp(210px, calc(100vh - 330px), 400px); position: sticky; top: 96px; width: var(--tapa); display: flex; flex-direction: column; gap: 26px; }
 .vinyl-presentation { position: relative; width: var(--tapa); height: var(--tapa); border: 0; background: none; cursor: pointer; }
 .main-cover { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
-.vinyl-disk-decoration { position: absolute; inset: 2%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); display: grid; place-items: center; background: url('img/sala/vinilo.webp') center / 100% 100%; transform: translateX(17%); transition: transform .8s cubic-bezier(.2, .8, .3, 1); }
-.vinyl-disk-decoration img { width: 35%; height: 35%; border-radius: 50%; object-fit: cover; }
-.vinyl-presentation:hover .vinyl-disk-decoration { transform: translateX(34%) rotate(180deg); }
+.vinyl-disk-decoration { position: absolute; inset: 2%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); background: #0a0a0c; transform: translateX(22%); transition: transform .8s cubic-bezier(.2, .8, .3, 1); }
+.vinyl-disk-decoration canvas { width: 100%; height: 100%; display: block; transition: transform .8s cubic-bezier(.2, .8, .3, 1); }
+/* La luz no gira con el disco */
+.vinyl-disk-decoration::after { content: ''; position: absolute; inset: 0; background: url('img/sala/brillo-tapa.webp') center / 100% 100%; }
+.vinyl-presentation:hover .vinyl-disk-decoration, .vinyl-presentation:focus-visible .vinyl-disk-decoration { transform: translateX(min(47%, 12vw)); }
+.vinyl-presentation:hover canvas, .vinyl-presentation:focus-visible canvas { transform: rotate(160deg); }
 .otros-discos-titulo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; color: var(--humo); font-weight: 600; }
 .otros-discos-titulo a { color: var(--sol); text-decoration: none; }
 .otros-discos-titulo a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -216,7 +219,7 @@ button { font: inherit; color: inherit; }
     .lugar, .lugar:nth-child(-n+2) { grid-column: auto; }
     .lugar:nth-child(n) .lugar-foto { aspect-ratio: 16 / 9; }
     .lugar:last-child { grid-column: 1 / -1; }
-    .lugar:last-child .lugar-foto { aspect-ratio: 32 / 9; }
+    .lugar:last-child .lugar-foto { aspect-ratio: 28 / 9; }
 }
 @media (max-width: 820px) {
     .historia-texto { display: block; }

@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Genera img/sala/: el vinilo, su brillo, el plato y la perilla del tocadiscos.
+"""Genera img/sala/vinilo.webp: el disco chico de las fichas y de la barra de abajo.
 
-Son dibujos que en CSS piden degradados conicos. La placa de video tarda en
-prepararlos y la primera vez congelaban la sala mas de un segundo; como
-imagenes no frenan nada. Necesita Pillow y numpy.
+El vinilo grande lo dibuja vinilo.js y las fotos de la sala salen de tools/estudio.
+Necesita Pillow y numpy.
 """
 import os
 import numpy as np
@@ -21,22 +20,12 @@ def grilla(lado):
     return np.hypot(x, y), np.degrees(np.arctan2(x, -y)) % 360
 
 
-def hexa(c):
-    return np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
-
-
 def guardar(nombre, rgb, alfa, lado):
     rgba = np.dstack([np.clip(rgb, 0, 255), np.clip(alfa, 0, 1) * 255]).astype(np.uint8)
     im = Image.fromarray(rgba, 'RGBA').resize((lado, lado), Image.LANCZOS)
     ruta = os.path.join(SALIDA, nombre)
     im.save(ruta, quality=86, method=6)
     print(nombre, im.size, os.path.getsize(ruta), 'bytes')
-
-
-def reflejo(angulo, desde, fuerte, suave):
-    """Los dos destellos opuestos de un vinilo bajo una lampara."""
-    a = (angulo - desde) % 360 / 360
-    return np.interp(a, [0, .04, .09, .15, .46, .54, .60, 1], [0, 0, fuerte, 0, 0, suave, 0, 0])
 
 
 def vinilo(lado=480):
@@ -55,28 +44,5 @@ def vinilo(lado=480):
     guardar('vinilo.webp', rgb, r <= .995, lado)
 
 
-def brillo(lado=440):
-    r, a = grilla(lado)
-    zona = np.interp(r, [55 / 148, 57 / 148, .985, 1], [0, 1, 1, 0])
-    guardar('brillo.webp', np.full(r.shape + (3,), 255.), reflejo(a, 18, .24, .16) * zona, lado)
-
-
-def plato(lado=624):
-    r, a = grilla(lado)
-    punto = (a % 4) < 1.6                                 # las marcas del estroboscopio
-    rgb = np.where(punto[..., None], hexa('#f3f0e8'), hexa('#77736b'))
-    rgb = np.where(((r > 142 / 156) & (r < 144.5 / 156))[..., None], hexa('#6d6a64'), rgb)
-    guardar('plato.webp', rgb, r <= .998, lado)
-
-
-def perilla(lado=102):
-    r, a = grilla(lado)
-    b = (a - 40) % 360 / 360
-    tonos = [hexa(c) for c in ('#8d8a86', '#f4f2ee', '#8d8a86', '#e2dfd9', '#8d8a86')]
-    rgb = np.dstack([np.interp(b, [0, .25, .5, .75, 1], [t[k] for t in tonos]) for k in range(3)])
-    guardar('perilla.webp', rgb, r <= .99, lado)
-
-
 if __name__ == '__main__':
-    os.makedirs(SALIDA, exist_ok=True)
-    vinilo(); brillo(); plato(); perilla()
+    vinilo()

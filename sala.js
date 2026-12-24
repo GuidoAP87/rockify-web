@@ -3,7 +3,11 @@
 // ======================================================
 // El reproductor del sitio. Al poner un disco se abre un lugar en 3D: el vinilo
 // sale de la funda, vuela al tocadiscos y baja la púa. El lugar lo elige quien
-// escucha y queda guardado en el navegador. Los dibujos están en escenas.js.
+// escucha y queda guardado en el navegador. Los lugares están en escenas.js; los
+// surcos, la etiqueta y el ruido de la púa, en vinilo.js.
+//
+// El cuarto y la mesa son fotos. Lo que se mueve (la funda, el disco, el plato y el
+// brazo) está en 3D, visto con la misma cámara con que se sacaron esas fotos.
 //
 // Un "disco" es { clave, artistId, albumIndex, artista, titulo, anio, tapa, temas }.
 // clave lo identifica (sirve para saber si ya está puesto) y temas es
@@ -17,15 +21,30 @@ const Sala = (() => {
     // Medidas del tocadiscos, en unidades del mundo 3D. El centro del plato y el
     // eje del brazo se miden desde el centro de la tapa del equipo.
     const EQUIPO = { alto: 46, plato: 14, centro: { x: -58, z: 0 }, eje: { x: 166, z: -118 }, brazo: 240 };
-    const SURCO = { afuera: 137, adentro: 62 };
     const VUELTA = 1800; // 33 1/3 rpm
     const ALZADO = 4, APOYADO = -2.8; // grados del brazo en el aire y sobre el surco
+
+    // Las cámaras de las fotos de la mesa: son las VISTAS de tools/estudio/fotos.js, y si
+    // cambia una hay que cambiar la otra. ojo es la altura desde donde se mira; foto, lo
+    // que abarca la imagen; borde, dónde termina la mesa atrás.
+    const VISTAS = {
+        ancha: { base: [980, 640], piso: .645, inclinacion: 32, ojo: 221, foto: { x: -960, y: -340, w: 1920, h: 710 }, borde: -133,
+            funda: { x: -262, y: -162, z: -70, ry: 6 }, equipo: { x: 150, z: 4 }, salida: { x: 222, y: -34 } },
+        alta: { base: [530, 830], piso: .6, inclinacion: 34, ojo: 300, foto: { x: -400, y: -300, w: 800, h: 750 }, borde: -148,
+            funda: { x: 0, y: -160, z: -212, ry: 0 }, equipo: { x: 0, z: 8 }, salida: { x: 0, y: -206 } }
+    };
+    // El frente del atril, que tapa el pie de la funda (solo en la vista ancha)
+    const ATRIL = { x: -362, y: -66, w: 216, h: 40 };
 
     const audio = new Audio();
     let caja = null;           // el <dialog>
     const n = {};              // nodos internos
     let disco = null;          // el disco cargado
-    let vestido = null;        // el disco que muestran la funda y el vinilo
+    let vestido = null;        // el disco y el lado que muestran la funda y el vinilo
+    let ladoPuesto = 'A';      // el que está hacia arriba
+    let vuelta = null;         // la promesa del disco dándose vuelta
+    let ambiente = null;       // lo que muestra el fondo: lugar, disco y tamaño
+    let pedido = 0;            // el último cambio de fondo pedido
     let tema = 0;
     let lugar = leerLugar();
     let turno = 0;             // cada acción nueva invalida las animaciones viejas
@@ -65,37 +84,33 @@ const Sala = (() => {
         caja.innerHTML = `
             <div class="sala-fondo"></div>
             <div class="sala-escenario" aria-hidden="true">
+                <img class="mesa-foto" alt="" decoding="sync">
                 <div class="mundo">
-                    <div class="mueble-tapa"></div>
-                    <div class="mueble-frente"></div>
+                    <div class="despertador"></div>
                     <div class="funda">
-                        <div class="funda-sombra"></div>
                         <div class="funda-atras"></div>
+                        <div class="funda-interior"></div>
+                        <div class="funda-canto"></div>
                         <div class="funda-frente"><img alt=""></div>
                     </div>
                     <div class="equipo">
-                        <div class="equipo-sombra"></div>
-                        <div class="equipo-lado izquierdo"></div>
-                        <div class="equipo-lado derecho"></div>
-                        <div class="equipo-frente"><span>ROCKIFY</span><i></i></div>
                         <div class="equipo-tapa">
-                            <div class="equipo-superficie"></div>
-                            <div class="plato"><b></b><b></b><b></b><div class="plato-cara"></div></div>
-                            <div class="perilla"></div>
-                            <div class="botonera"><span>33</span><span>45</span></div>
-                            <div class="equipo-led"></div>
-                            <div class="brazo-apoyo"></div>
-                            <div class="brazo-base"><b></b><b></b><b></b></div>
+                            <div class="plato"><div class="plato-cara"></div><i class="eje"></i><i class="eje"></i></div>
+                            <div class="disco-sombra"></div>
+                            <div class="estrobo"></div>
                             <div class="brazo-sombra"></div>
-                            <div class="brazo"><div class="brazo-contrapeso"></div><div class="brazo-tubo"></div><div class="brazo-capsula"></div></div>
+                            <div class="brazo"><div class="brazo-foto"></div></div>
                         </div>
                     </div>
                     <div class="disco">
+                        <div class="disco-brillo reverso"></div>
+                        <canvas class="disco-reverso"></canvas>
                         <div class="disco-canto"></div>
-                        <div class="disco-giro"><canvas width="640" height="640"></canvas><img class="disco-etiqueta" alt=""><i class="disco-agujero"></i></div>
+                        <div class="disco-giro"><canvas></canvas></div>
                         <div class="disco-brillo"></div>
                     </div>
                 </div>
+                <div class="atril-frente"></div>
             </div>
             <div class="sala-luz"></div>
 
@@ -129,15 +144,17 @@ const Sala = (() => {
                 <div class="sala-extras">
                     <button type="button" class="sala-boton sala-texto" data-abrir="temas" aria-expanded="false"><i class="fas fa-list-ol"></i> Temas</button>
                     <button type="button" class="sala-boton sala-texto" data-abrir="discos" aria-expanded="false"><i class="fas fa-compact-disc"></i> Discos</button>
+                    <button type="button" class="sala-boton sala-texto sala-pua" data-hacer="pua" aria-pressed="true" title="El ruido de la púa sobre el vinilo"><i class="fas fa-volume-down"></i> Púa</button>
                 </div>
             </div>`;
         document.body.appendChild(caja);
 
         const q = s => caja.querySelector(s);
         Object.assign(n, {
-            fondo: q('.sala-fondo'), escenario: q('.sala-escenario'), mundo: q('.mundo'), mueble: q('.mueble-tapa'), luz: q('.sala-luz'),
-            funda: q('.funda'), tapa: q('.funda-frente img'), equipo: q('.equipo'), brazo: q('.brazo'), brazoSombra: q('.brazo-sombra'),
-            disco: q('.disco'), giro: q('.disco-giro'), lienzo: q('.disco canvas'), etiqueta: q('.disco-etiqueta'), plato: q('.plato-cara'),
+            fondo: q('.sala-fondo'), escenario: q('.sala-escenario'), mesa: q('.mesa-foto'), mundo: q('.mundo'), atril: q('.atril-frente'),
+            despertador: q('.despertador'), funda: q('.funda'), tapa: q('.funda-frente img'), interior: q('.funda-interior'), equipo: q('.equipo'),
+            brazo: q('.brazo'), brazoSombra: q('.brazo-sombra'), disco: q('.disco'), giro: q('.disco-giro'), lienzo: q('.disco-giro canvas'),
+            reverso: q('.disco-reverso'), sombra: q('.disco-sombra'), plato: q('.plato-cara'), pua: q('.sala-pua'),
             lugares: q('.lugares'), panel: q('.sala-panel'), temas: q('.sala-temas'), discos: q('.sala-discos'),
             tema: q('.sala-tema'), de: q('.sala-de'), aviso: q('.sala-aviso'), play: q('.sala-play'),
             avance: q('.sala-avance'), barra: q('.sala-avance input'), reloj: q('.sala-avance time')
@@ -146,15 +163,17 @@ const Sala = (() => {
         n.lugares.innerHTML = Object.entries(ESCENAS).map(([id, e]) =>
             `<button type="button" role="radio" data-lugar="${id}" aria-checked="false">${e.nombre}</button>`).join('');
 
-        // El plato y el disco giran juntos; la velocidad sube y baja de a poco
-        giros = [n.giro, n.plato].map(nodo => {
-            const a = nodo.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: VUELTA, iterations: Infinity });
+        // El plato y el disco giran juntos; la velocidad sube y baja de a poco. El disco
+        // está apenas alabeado, como cualquiera que tenga sus años
+        giros = [[n.giro, ' rotateX(.35deg)'], [n.plato, '']].map(([nodo, alabeo]) => {
+            const a = nodo.animate([{ transform: `rotate(0deg)${alabeo}` }, { transform: `rotate(360deg)${alabeo}` }], { duration: VUELTA, iterations: Infinity });
             a.pause();
             return a;
         });
 
         conectar();
         crearMini();
+        marcarPua();
     }
 
     function conectar() {
@@ -194,7 +213,16 @@ const Sala = (() => {
 
         caja.addEventListener('cancel', e => { e.preventDefault(); salir(); });
         window.addEventListener('popstate', () => { if (caja.open) ocultar(); });
-        window.addEventListener('resize', () => { if (caja.open) acomodar(); });
+        let espera;
+        window.addEventListener('resize', () => {
+            if (!caja.open) return;
+            acomodar();
+            clearTimeout(espera);
+            espera = setTimeout(() => { if (caja.open) ambientar(); }, 200); // puede hacer falta otra foto
+        });
+        document.addEventListener('visibilitychange', () => { if (document.hidden) Pua.levantar(); else if (caja.open && sonando) Pua.apoyar(tieneAudio()); });
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) caja.addEventListener('pointermove', mirar);
+        setInterval(() => { if (caja.open) ponerHora(); }, 5000);
 
         audio.addEventListener('ended', siguiente);
         audio.addEventListener('timeupdate', pintarAvance);
@@ -204,31 +232,6 @@ const Sala = (() => {
             if (audio.duration) audio.currentTime = audio.duration * n.barra.value / 1000;
         });
     }
-
-    // --------------------------------------------------
-    //  El vinilo: un surco más ancho entre tema y tema
-    // --------------------------------------------------
-    function dibujarDisco(cantidad) {
-        const c = n.lienzo.getContext('2d', { willReadFrequently: true }), m = 320, escala = m / 148;
-        c.clearRect(0, 0, 640, 640);
-        c.beginPath(); c.arc(m, m, 319, 0, Math.PI * 2); c.fillStyle = '#0b0b0d'; c.fill();
-        let semilla = 7;
-        const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
-        for (let r = SURCO.adentro * escala; r < SURCO.afuera * escala; r += 1.7) {
-            c.beginPath(); c.arc(m, m, r, 0, Math.PI * 2);
-            c.strokeStyle = `rgba(255,255,255,${(0.025 + azar() * 0.075).toFixed(3)})`;
-            c.lineWidth = 0.9; c.stroke();
-        }
-        for (let i = 0; i <= cantidad; i++) {
-            c.beginPath(); c.arc(m, m, radioDelTema(i, cantidad) * escala, 0, Math.PI * 2);
-            c.strokeStyle = '#050506'; c.lineWidth = 5; c.stroke();
-            c.beginPath(); c.arc(m, m, radioDelTema(i, cantidad) * escala + 3, 0, Math.PI * 2);
-            c.strokeStyle = 'rgba(255,255,255,.13)'; c.lineWidth = 1; c.stroke();
-        }
-        c.beginPath(); c.arc(m, m, 316, 0, Math.PI * 2); c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 2; c.stroke();
-    }
-
-    const radioDelTema = (i, cantidad) => SURCO.afuera - (SURCO.afuera - SURCO.adentro) * (i / Math.max(1, cantidad));
 
     // Ángulo del brazo para que la púa caiga a cierta distancia del centro
     function anguloPara(radio) {
@@ -241,27 +244,30 @@ const Sala = (() => {
 
     function anguloActual() {
         const total = disco ? disco.temas.length : 1;
-        const avance = audio.duration && tieneAudio() ? audio.currentTime / audio.duration : 0.06;
-        return anguloPara(radioDelTema(tema + avance, total));
+        const avance = audio.duration && tieneAudio() ? Math.min(.999, audio.currentTime / audio.duration) : 0.06;
+        return anguloPara(Vinilo.radioDelTema(total, tema + avance));
     }
 
     // --------------------------------------------------
     //  Posiciones en el espacio
     // --------------------------------------------------
+    const conPanel = () => !n.panel.hidden && caja.clientWidth > 1000;
+    const ancho = () => caja.clientWidth - (conPanel() ? 360 : 0);
+    const esAlta = () => ancho() / caja.clientHeight < 0.95;
+
     function medidas() {
-        const w = caja.clientWidth - (caja.classList.contains('con-panel') ? 360 : 0), h = caja.clientHeight;
-        const angosto = w / h < 0.95;
+        const w = ancho(), h = caja.clientHeight, angosto = esAlta();
         if (lugar === 'tapa') {
             const s = angosto ? Math.min(w / 430, h / 700) : Math.min(w / 760, h / 560);
             return {
-                s, piso: angosto ? 0.41 : 0.45, inclinacion: 0,
+                s, centro: w / 2, piso: angosto ? 0.41 : 0.45, inclinacion: 0, ojo: 0,
                 funda: angosto ? { x: 0, y: 40, z: 0, ry: 0 } : { x: -78, y: 0, z: 0, ry: 0 },
                 salida: angosto ? { x: 0, y: -118 } : { x: 158, y: 0 }
             };
         }
-        return angosto
-            ? { s: Math.min(w / 500, h / 830), piso: 0.6, inclinacion: 34, funda: { x: 0, y: -150, z: -212, ry: 0 }, equipo: { x: 0, z: 8 }, salida: { x: 0, y: -206 } }
-            : { s: Math.min(w / 980, h / 640), piso: 0.645, inclinacion: 32, funda: { x: -262, y: -150, z: -70, ry: 6 }, equipo: { x: 150, z: 4 }, salida: { x: 222, y: -34 } };
+        // La mesa llega siempre a los bordes, hasta en las ventanas más apaisadas
+        const v = VISTAS[angosto ? 'alta' : 'ancha'], alBorde = (caja.clientWidth - w / 2) / (v.foto.w / 2);
+        return { ...v, s: Math.max(alBorde, Math.min(w / v.base[0], h / v.base[1])), centro: w / 2 };
     }
 
     const forma = (x, y, z, ry, kx, ky, rx) =>
@@ -277,28 +283,57 @@ const Sala = (() => {
         p.arriba = forma((f.x + m.salida.x + px) / 2, f.y + m.salida.y - 120, f.z + 60, f.ry / 2, 0, 0, 28);
         p.encima = forma(px, py - 96, pz, 0, 0, 0, 84);
         p.final = forma(px, py, pz, 0, 0, 0, 90);
+        Object.assign(p, { x: px, y: py, z: pz });
         return p;
     }
 
     function acomodar() {
-        caja.classList.toggle('con-panel', !n.panel.hidden && caja.clientWidth > 1000);
-        const m = medidas();
-        n.escenario.style.perspective = `${1500 * m.s}px`;
-        n.mundo.style.top = `${m.piso * 100}%`;
-        n.mundo.style.transform = `scale3d(${m.s}, ${m.s}, ${m.s}) rotateX(${-m.inclinacion}deg)`;
+        caja.classList.toggle('alta', esAlta());
+        const m = medidas(), s = m.s, cy = m.piso * caja.clientHeight;
+        n.escenario.style.perspective = `${1500 * s}px`;
+        n.escenario.style.perspectiveOrigin = `${m.centro}px ${cy - m.ojo * s}px`;
+        n.mundo.style.left = `${m.centro}px`;
+        n.mundo.style.top = `${cy}px`;
+        n.mundo.style.transform = `scale3d(${s}, ${s}, ${s}) rotateX(${-m.inclinacion}deg)`;
         n.funda.style.transform = `translate3d(${m.funda.x}px, ${m.funda.y}px, ${m.funda.z}px) rotateY(${m.funda.ry}deg)`;
         if (m.equipo) n.equipo.style.transform = `translate3d(${m.equipo.x}px, 0, ${m.equipo.z}px)`;
+        if (m.foto) {
+            const f = m.foto, a = ATRIL, px = k => `${(k * s).toFixed(2)}px`;
+            const poner = (nodo, c) => Object.assign(nodo.style, { left: `${m.centro + c.x * s}px`, top: `${cy + c.y * s}px`, width: px(c.w), height: px(c.h) });
+            poner(n.mesa, f);
+            poner(n.atril, a);
+            n.atril.style.backgroundSize = `${px(f.w)} ${px(f.h)}`;
+            n.atril.style.backgroundPosition = `${px(f.x - a.x)} ${px(f.y - a.y)}`;
+        }
         if (puesto) n.disco.style.transform = poses().final;
-        subirFondo();
+        ubicarCuarto(m);
     }
 
-    // En ventanas bajas la mesa taparía el dibujo: el fondo sube la mitad de lo que falta
-    function subirFondo() {
-        const dibujo = n.fondo.querySelector('svg');
-        if (!dibujo) return;
-        const escala = Math.max(caja.clientWidth / 1600, caja.clientHeight / 900);
-        const borde = n.mueble.getBoundingClientRect().top;
-        dibujo.style.transform = `translateY(${Math.min(0, (borde - 432 * escala) / 2)}px)`;
+    // El cuarto cubre la pantalla de punta a punta, y se corre apenas cuando se mueve el mouse
+    const mira = { x: 0, y: 0, ax: 0, ay: 0, cuadro: 0 };
+    const escalaDelCuarto = () => Math.max(caja.clientWidth / 1600, caja.clientHeight / 900);
+
+    function ubicarCuarto(m = medidas()) {
+        const cuarto = n.fondo.lastElementChild;
+        if (!cuarto || !cuarto.matches('.cuarto')) return;
+        const k = escalaDelCuarto(), g = k * 1.02;
+        // En ventanas bajas la mesa taparía demasiado: el cuarto sube la mitad de lo que falta
+        const borde = m.borde ? m.piso * caja.clientHeight + m.borde * m.s : 0, sube = Math.min(0, (borde - 415 * k) / 2);
+        cuarto.style.transform = `translate3d(${(caja.clientWidth / 2 - 800 * g + mira.x).toFixed(2)}px, ${(sube - 4 + mira.y).toFixed(2)}px, 0) scale(${g})`;
+    }
+
+    function mirar(e) {
+        if (movimientoReducido.matches) return;
+        mira.ax = (.5 - e.clientX / caja.clientWidth) * 16;
+        mira.ay = (.5 - e.clientY / caja.clientHeight) * 7;
+        if (mira.cuadro) return;
+        const paso = () => {
+            mira.x += (mira.ax - mira.x) * .07;
+            mira.y += (mira.ay - mira.y) * .07;
+            ubicarCuarto();
+            mira.cuadro = caja.open && Math.abs(mira.ax - mira.x) + Math.abs(mira.ay - mira.y) > .06 ? requestAnimationFrame(paso) : 0;
+        };
+        mira.cuadro = requestAnimationFrame(paso);
     }
 
     // --------------------------------------------------
@@ -352,8 +387,12 @@ const Sala = (() => {
 
     // La primera vez, la placa de video tarda en preparar la sala y la página se frena.
     // Se la dibuja a oscuras, con la tapa quieta, y la función empieza cuando ya va pareja.
-    async function prepararSala() {
+    async function prepararSala(lista) {
         caja.classList.remove('dibujada', 'prendida');
+        const demora = setTimeout(() => avisar('Prendiendo las luces…'), 900);
+        await lista;
+        clearTimeout(demora);
+        avisarAudio();
         await cuadro();
         await cuadro();
         caja.classList.add('dibujada');
@@ -407,6 +446,7 @@ const Sala = (() => {
     async function sacarDisco(mio) {
         const p = poses();
         n.disco.style.visibility = 'visible';
+        acompañar(true, lugar === 'tapa' ? 1100 : 2300);
         if (lugar === 'tapa') {
             await mover(n.disco, [{ transform: p.guardado }, { transform: p.final }], 1100, { easing: 'cubic-bezier(.3,.05,.15,1)' });
             if (mio !== turno) return;
@@ -428,12 +468,62 @@ const Sala = (() => {
         await esperar(180);
     }
 
+    // Lo que acompaña al disco cuando sale (o, al revés, cuando vuelve): el sobre de papel
+    // se asoma de la funda y la sombra se cierra sobre el plato
+    function acompañar(sale, duracion) {
+        const papel = [{ transform: 'translateX(0)' }, { transform: 'translateX(13px)', offset: .34 }, { transform: 'translateX(9px)' }];
+        const sombra = [{ opacity: 0, transform: 'translateZ(15px) scale(1.5)' }, { opacity: 0, transform: 'translateZ(15px) scale(1.5)', offset: .5 }, { opacity: .5, transform: 'translateZ(15px) scale(1.16)', offset: .84 }, { opacity: .85, transform: 'translateZ(15px) scale(1)' }];
+        [[n.interior, papel], [n.sombra, sombra]].forEach(([nodo, cuadros]) => {
+            nodo.getAnimations().forEach(a => a.cancel());
+            nodo.animate(cuadros, { duration: movimientoReducido.matches ? 0 : duracion, fill: 'both', direction: sale ? 'normal' : 'reverse' });
+        });
+    }
+
+    // El disco se levanta, se da vuelta en el aire y cae del otro lado
+    async function darVuelta() {
+        const lado = Vinilo.ladoDe(disco.temas.length, tema);
+        if (!movimientoReducido.matches) {
+            await moverBrazo(pose.angulo, ALZADO, 200);
+            const p = poses();
+            if (lugar === 'tapa') await mover(n.disco, [{ transform: p.final }, { transform: p.guardado }], 520, { easing: 'cubic-bezier(.5,0,.7,.4)' });
+            else {
+                girar(0, 500);
+                dibujarLado(n.reverso, disco, lado, await Fotos.cargar(disco.tapa));
+                await moverBrazo(0, ALZADO, 480);
+                const aire = grados => forma(p.x, p.y - 172, p.z, 0, 0, 0, grados);
+                const lejos = { opacity: .5, transform: 'translateZ(15px) scale(1.12)' }, cerca = { opacity: .85, transform: 'translateZ(15px) scale(1)' };
+                n.sombra.animate([cerca, { ...lejos, offset: .36 }, { ...lejos, offset: .64 }, cerca], 1500);
+                await mover(n.disco, [
+                    { transform: p.final, easing: 'cubic-bezier(.4,0,.5,1)' },
+                    { transform: aire(122), offset: .36, easing: 'linear' },
+                    { transform: aire(238), offset: .64, easing: 'cubic-bezier(.5,0,.6,1)' },
+                    { transform: forma(p.x, p.y, p.z, 0, 0, 0, 270) }
+                ], 1500);
+            }
+        }
+        await vestir();
+        giros.forEach(g => { g.currentTime = 0; }); // el dibujo queda como estaba en el reverso
+        n.disco.style.transform = poses()[lugar === 'tapa' && !movimientoReducido.matches ? 'guardado' : 'final'];
+        if (lugar === 'tapa') await mover(n.disco, [{ transform: poses().guardado }, { transform: poses().final }], 700, { easing: 'cubic-bezier(.3,.05,.15,1)' });
+        girar(1, 800);
+    }
+
+    // Se asegura de que el tema elegido esté del lado de arriba. La vuelta no se corta por la mitad
+    async function ponerLado(mio) {
+        if (vuelta) await vuelta;
+        if (mio !== turno || Vinilo.ladoDe(disco.temas.length, tema) === ladoPuesto) return;
+        vuelta = darVuelta();
+        await vuelta;
+        vuelta = null;
+    }
+
     async function guardarDisco(mio) {
         const p = poses();
         await moverBrazo(pose.angulo, ALZADO, 220);
         if (mio !== turno) return;
         const vuelve = moverBrazo(0, 0, 650);
         girar(0, 500);
+        acompañar(false, lugar === 'tapa' ? 600 : 1350);
         const cuadros = lugar === 'tapa'
             ? [{ transform: p.final }, { transform: p.guardado }]
             : [
@@ -447,6 +537,8 @@ const Sala = (() => {
     }
 
     async function bajarPua(mio) {
+        await ponerLado(mio);
+        if (mio !== turno) return;
         if (lugar !== 'tapa') {
             const destino = anguloActual();
             await moverBrazo(pose.angulo, ALZADO, 200);
@@ -467,6 +559,7 @@ const Sala = (() => {
     // Se llama dentro del clic: así el navegador deja que suene unos segundos después
     function prepararAudio() {
         enPausa = false;
+        Pua.preparar();
         audio.pause();
         if (!tieneAudio()) { audio.removeAttribute('src'); audio.load(); return; }
         audio.src = `audio/${disco.temas[tema].archivo}`;
@@ -478,6 +571,7 @@ const Sala = (() => {
     function sonar() {
         sonando = true;
         enPausa = false;
+        if (caja.open) Pua.apoyar(tieneAudio());
         if (tieneAudio()) {
             audio.muted = false;
             audio.play().catch(() => avisar('El navegador frenó el audio. Tocá play para escucharlo.'));
@@ -485,7 +579,14 @@ const Sala = (() => {
         pintarEstado();
     }
 
+    // La púa se levanta: para la música y para la fritura
+    function callar() {
+        sonando = false;
+        Pua.levantar();
+    }
+
     function avisar(texto) { n.aviso.textContent = texto; }
+    const avisarAudio = () => avisar(tieneAudio() ? '' : 'Este tema todavía no tiene audio cargado.');
 
     // --------------------------------------------------
     //  Lo que puede hacer quien escucha
@@ -498,38 +599,46 @@ const Sala = (() => {
 
         if (mismo) {
             tema = indice;
-            sonando = false;
+            callar();
             prepararAudio();
             pintarTodo();
-            if (abierta) acomodar();
-            else { mostrar(); pintarLugar(); reacomodar(); } // el lugar pudo cambiar con la sala cerrada
+            if (abierta) acomodar(); else volver(); // el lugar pudo cambiar con la sala cerrada
             if (velocidad < 1) girar(1, 700);
             await bajarPua(mio);
             return;
         }
 
         const cambia = abierta && puesto;
-        sonando = false;
+        if (vuelta) await vuelta;
+        if (mio !== turno) return;
+        callar();
         disco = nuevo;
         tema = indice;
         puesto = false;
         prepararAudio();
         pintarTodo();
+        const lista = abierta ? prepararLugar() : null; // las tapas nuevas se cargan mientras el otro vuelve
         if (cambia) {
             await guardarDisco(mio); // el anterior vuelve a su funda
             if (mio !== turno) return;
         }
 
-        vestir();
-        if (!abierta) mostrar();
-        pintarLugar();
+        const vestida = vestir();
+        if (abierta) { colgarLugar(await lista); await vestida; if (mio !== turno) return; }
+        else { caja.dataset.lugar = lugar; mostrar(); }
         reiniciarEquipo();
         acomodar();
 
         const copia = presentarTapa(origen);
-        if (!abierta && !movimientoReducido.matches) {
-            await prepararSala();
-            prender();
+        if (!abierta) {
+            // Con una conexión muy lenta no se espera para siempre: el cuarto aparece cuando llega
+            const listo = Promise.race([Promise.all([ambientar(), vestida]), new Promise(r => setTimeout(r, 12000))]);
+            if (movimientoReducido.matches) await listo;
+            else {
+                await prepararSala(listo);
+                if (!caja.open) return; // se arrepintió antes de entrar
+                prender();
+            }
             if (mio !== turno) { // ya pidieron otra cosa
                 if (copia) copia.viajera.remove();
                 n.funda.style.opacity = 1;
@@ -546,16 +655,26 @@ const Sala = (() => {
         await bajarPua(mio);
     }
 
-    // Pone la tapa y los surcos del disco cargado
-    function vestir() {
-        if (vestido === disco.clave) return;
-        vestido = disco.clave;
-        dibujarDisco(disco.temas.length);
-        n.tapa.src = n.etiqueta.src = disco.tapa;
+    // Pone la tapa, y en el vinilo el lado donde está el tema elegido
+    async function vestir() {
+        const lado = Vinilo.ladoDe(disco.temas.length, tema), clave = `${disco.clave}|${lado}`;
+        ladoPuesto = lado;
+        if (vestido === clave) return;
+        vestido = clave;
+        if (n.tapa.getAttribute('src') !== disco.tapa) n.tapa.src = disco.tapa;
+        const puesta = disco, [img] = await Promise.all([Fotos.cargar(disco.tapa), Fotos.letras()]);
+        if (vestido === clave) dibujarLado(n.lienzo, puesta, lado, img);
+    }
+
+    // Con la definición justa para el tamaño en que se ve: de más, los surcos hacen moaré
+    function dibujarLado(lienzo, cual, lado, tapa) {
+        const px = 296 * medidas().s * Math.min(3, window.devicePixelRatio || 1);
+        lienzo.width = lienzo.height = Math.min(1280, Math.max(420, Math.ceil(px * 1.15 / 20) * 20));
+        Vinilo.dibujar(lienzo, cual, lado, tapa);
     }
 
     function reiniciarEquipo() {
-        [n.disco, n.brazo, n.brazoSombra].forEach(x => x.getAnimations().forEach(a => a.cancel()));
+        [n.disco, n.brazo, n.brazoSombra, n.interior, n.sombra].forEach(x => x.getAnimations().forEach(a => a.cancel()));
         girar(0, 1);
         pose = { angulo: 0, alzado: 0 };
         n.brazo.style.transform = brazo(0, 0);
@@ -569,7 +688,7 @@ const Sala = (() => {
         const total = disco.temas.length;
         const mio = ++turno;
         tema = (indice + total) % total;
-        sonando = false;
+        callar();
         prepararAudio();
         pintarTodo();
         if (!puesto) { dejarPuesto(); }
@@ -584,13 +703,14 @@ const Sala = (() => {
         if (!disco) return;
         const mio = ++turno;
         if (sonando) {
-            sonando = false;
+            callar();
             enPausa = true;
             audio.pause();
             pintarEstado();
             if (lugar !== 'tapa') await moverBrazo(pose.angulo, ALZADO, 260);
             if (mio === turno) girar(0, 1100);
         } else {
+            Pua.preparar();
             if (!puesto) dejarPuesto();
             girar(1, 700);
             await bajarPua(mio);
@@ -598,7 +718,13 @@ const Sala = (() => {
     }
 
     const cerrarPanel = () => { n.panel.hidden = true; marcarPanel(); acomodar(); n.play.focus({ preventScroll: true }); };
-    const acciones = { alternar, siguiente, anterior, cerrarPanel };
+    const pua = () => { if (Pua.alternar() && sonando) { Pua.preparar(); Pua.apoyar(tieneAudio()); } marcarPua(); };
+    const acciones = { alternar, siguiente, anterior, cerrarPanel, pua };
+
+    function marcarPua() {
+        n.pua.setAttribute('aria-pressed', String(Pua.prendida()));
+        n.pua.firstElementChild.className = `fas ${Pua.prendida() ? 'fa-volume-down' : 'fa-volume-mute'}`;
+    }
 
     // Si interrumpen el vuelo, el disco aparece directamente en su lugar
     function dejarPuesto() {
@@ -608,6 +734,7 @@ const Sala = (() => {
         n.disco.style.transform = poses().final;
         n.funda.style.opacity = 1;
         puesto = true;
+        acompañar(true, 0);
     }
 
     async function elegirLugar(id) {
@@ -619,8 +746,9 @@ const Sala = (() => {
         lugar = id;
         guardarLugar();
         marcarLugar();
-        await esperar(320);
-        pintarLugar();
+        const [listo] = await Promise.all([prepararLugar(), esperar(320)]);
+        if (id !== lugar) return; // eligió otro mientras tanto
+        colgarLugar(listo);
         // Si mientras tanto pidieron otra cosa, esa acción se ocupa del disco
         if (mio === turno) reacomodar(); else acomodar();
         caja.classList.remove('cambiando');
@@ -641,12 +769,22 @@ const Sala = (() => {
     // --------------------------------------------------
     //  Abrir y cerrar
     // --------------------------------------------------
+    // Vuelve a la sala con el disco que ya estaba puesto
+    function volver() {
+        caja.dataset.lugar = lugar;
+        mostrar();
+        reacomodar();
+        if (sonando) Pua.apoyar(tieneAudio());
+        ambientar().then(() => { if (caja.open) reacomodar(); });
+    }
+
     function mostrar() {
         caja.showModal();
         document.documentElement.classList.add('en-la-sala');
         history.pushState({ sala: true }, '');
         prender();
         n.play.focus({ preventScroll: true });
+        ponerHora();
         pintarMini();
     }
 
@@ -664,9 +802,16 @@ const Sala = (() => {
 
     function ocultar() {
         caja.close();
+        Pua.levantar(); // afuera de la sala queda solo la música
         document.documentElement.classList.remove('en-la-sala');
-        if (disco && !puesto) dejarPuesto();
         pintarMini();
+        if (!disco || puesto) return;
+        // Se fue en pleno vuelo: el disco queda puesto y suena desde la barra
+        const mio = ++turno;
+        caja.querySelectorAll('.tapa-viajera').forEach(v => v.remove());
+        dejarPuesto();
+        girar(1, 1);
+        bajarPua(mio);
     }
 
     function alternarPanel(cual) {
@@ -693,16 +838,73 @@ const Sala = (() => {
     // --------------------------------------------------
     //  Pintar
     // --------------------------------------------------
-    function pintarLugar() {
+    // Qué parte del cuarto se ve, y con cuánta definición conviene pintarla
+    function encuadre() {
+        const alta = caja.clientWidth / caja.clientHeight < 0.95, k = escalaDelCuarto();
+        const mitad = Math.min(alta ? 440 : 800, Math.ceil(caja.clientWidth / 2 / k / 20 + 1) * 20);
+        const res = Math.ceil(k * Math.min(3, window.devicePixelRatio || 1) * 5) / 5;
+        return { alta, desde: 800 - mitad, hasta: 800 + mitad, res: Math.min(alta ? 2.8 : 2, Math.max(1.2, res)) };
+    }
+
+    // Busca las fotos del lugar y lo arma con las cosas de la banda, sin mostrarlo todavía
+    async function prepararLugar() {
+        const mio = ++pedido, id = lugar, mesaAlta = esAlta(), marco = encuadre();
+        const clave = [id, mesaAlta, disco.clave, marco.alta, marco.desde, marco.res].join('|');
+        const listo = { mio, id, clave, fotos: Fotos.de(id, { mesaAlta, fondoAlto: marco.alta }) };
+        if (clave === ambiente) return listo;
         const otras = vecinos(disco).map(v => v.tapa).filter(t => t !== disco.tapa);
         // Siempre hay al menos cuatro imágenes para colgar, aunque se repitan
-        const tapas = [disco.tapa, ...otras];
-        const base = tapas.length;
+        const tapas = [disco.tapa, ...otras], base = tapas.length;
         while (tapas.length < 4) tapas.push(tapas[tapas.length % base]);
-        caja.dataset.lugar = lugar;
-        n.fondo.innerHTML = ESCENAS[lugar].dibujar('sala-', { nombre: disco.artista, tapas });
-        marcarLugar();
+        const banda = { nombre: disco.artista, temas: disco.temas.map(t => t.titulo), tapas };
+        const [nodo] = await Promise.all([ESCENAS.armar(id, banda, marco), ...Object.values(listo.fotos).map(Fotos.cargar)]);
+        return { ...listo, nodo };
     }
+
+    function colgarLugar({ mio, id, clave, nodo, fotos }) {
+        if (mio !== pedido || !nodo) return; // hay uno más nuevo en camino, o ya está colgado
+        ambiente = clave;
+        caja.dataset.lugar = id;
+        // Si la luz está prendida (cambió el disco o la ventana), se pasa de uno a otro con un fundido
+        const aLaVista = caja.open && caja.classList.contains('prendida') && !caja.classList.contains('cambiando') && !movimientoReducido.matches;
+        if (aLaVista && n.fondo.lastElementChild) {
+            const viejos = [...n.fondo.children], quitar = () => viejos.forEach(v => v.remove());
+            n.fondo.appendChild(nodo);
+            nodo.animate([{ opacity: 0 }, { opacity: 1 }], 600).finished.then(quitar, quitar);
+        } else n.fondo.replaceChildren(nodo);
+        if (fotos.mesa) n.mesa.src = fotos.mesa;
+        ['mesa', 'plato', 'brazo', 'brillo'].forEach(f => { if (fotos[f]) caja.style.setProperty(`--${f}`, `url("${fotos[f]}")`); });
+        marcarLugar();
+        ponerHora();
+        acomodar();
+    }
+
+    const ambientar = () => prepararLugar().then(colgarLugar);
+
+    // El despertador de la pieza da la hora de quien escucha, con sus siete palitos por número
+    const PALITOS = ['M3 1H13L11 4H5Z', 'M14 2V14L12.5 15L11 13.5V5Z', 'M14 30V18L12.5 17L11 18.5V27Z', 'M3 31H13L11 28H5Z', 'M2 30V18L3.5 17L5 18.5V27Z', 'M2 2V14L3.5 15L5 13.5V5Z', 'M4 16L5.4 14.6H10.6L12 16L10.6 17.4H5.4Z'];
+    const NUMEROS = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
+
+    function ponerHora() {
+        if (n.fondo.lastElementChild) ESCENAS.ponerEnHora(n.fondo.lastElementChild);
+        const h = new Date(), hora = [h.getHours(), h.getMinutes()].map(x => String(x).padStart(2, '0')).join('');
+        if (lugar !== 'pieza' || n.despertador.dataset.hora === hora) return;
+        n.despertador.dataset.hora = hora;
+        const cifras = [...hora].map((d, i) => `<g transform="translate(${[2, 20, 46, 64][i]} 0)">${PALITOS.map((p, j) =>
+            `<path d="${p}" fill="${NUMEROS[d].includes(j) ? '#ff4a30' : '#2c0a08'}"/>`).join('')}</g>`).join('');
+        n.despertador.innerHTML = `<svg viewBox="0 0 82 32" aria-hidden="true">${cifras}<g class="puntitos" fill="#ff4a30"><rect x="39.5" y="9" width="3" height="3.4"/><rect x="39.5" y="19.6" width="3" height="3.4"/></g></svg>`;
+    }
+
+    // Con la página ya cargada, trae las fotos del lugar elegido: así la primera vez no hay que esperar
+    function precargar() {
+        const red = navigator.connection;
+        if (red && (red.saveData || /2g/.test(red.effectiveType || ''))) return;
+        const alta = window.innerWidth / window.innerHeight < 0.95;
+        Object.values(Fotos.de(lugar, { mesaAlta: alta, fondoAlto: alta })).forEach(Fotos.cargar);
+    }
+    const conTiempo = window.requestIdleCallback || (f => setTimeout(f, 1200));
+    window.addEventListener('load', () => conTiempo(precargar));
+    document.addEventListener('lugar-elegido', () => conTiempo(precargar));
 
     function marcarLugar() {
         n.lugares.querySelectorAll('[data-lugar]').forEach(b => {
@@ -719,7 +921,14 @@ const Sala = (() => {
         n.de.textContent = [disco.artista, disco.titulo + (disco.anio ? ` (${disco.anio})` : '')].join(' · ');
 
         n.temas.innerHTML = '';
+        const corte = Vinilo.corte(disco.temas.length);
         disco.temas.forEach((t, i) => {
+            if (corte < disco.temas.length && (i === 0 || i === corte)) {
+                const titulo = document.createElement('li');
+                titulo.className = 'lado';
+                titulo.textContent = i ? 'Lado B' : 'Lado A';
+                n.temas.appendChild(titulo);
+            }
             const li = document.createElement('li');
             const b = document.createElement('button');
             b.type = 'button';
@@ -759,7 +968,7 @@ const Sala = (() => {
             b.setAttribute('aria-label', nombre);
             b.firstElementChild.className = `fas ${icono}`;
         });
-        avisar(tieneAudio() ? '' : 'Este tema todavía no tiene audio cargado.');
+        avisarAudio();
         pintarMini();
     }
 
@@ -799,7 +1008,7 @@ const Sala = (() => {
         mini.addEventListener('click', e => {
             const hacer = e.target.closest('[data-hacer]');
             if (hacer) acciones[hacer.dataset.hacer]();
-            else if (e.target.closest('.mini-abrir, .mini-sala')) { mostrar(); pintarLugar(); reacomodar(); }
+            else if (e.target.closest('.mini-abrir, .mini-sala')) { Pua.preparar(); volver(); }
         });
         document.body.appendChild(mini);
     }

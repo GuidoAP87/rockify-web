@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>El estudio de Rockify</title>
+    <link rel="icon" href="../../img/malvinas.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat+Brush&display=block">
+    <style>
+        @font-face { font-family: 'Mundial86'; src: url('../../fonts/mundial86.ttf'); }
+        body { margin: 0; background: #56524d repeating-conic-gradient(#4b4743 0 25%, transparent 0 50%) 0 0 / 24px 24px; }
+        canvas { display: block; max-width: 100vw; }
+    </style>
+    <script type="importmap">{ "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }</script>
+</head>
+<body>
+    <!-- index.html?foto=mesa-pieza&escala=1&pases=60  (revelar.js la abre y guarda el resultado) -->
+    <script type="module">
+        const q = new URLSearchParams(location.search);
+        window.estado = { listo: false };
+        try {
+            await Promise.all(['400 40px Mundial86', '700 40px Archivo', '800 40px Archivo', '600 40px Archivo', '400 40px "Caveat Brush"'].map(f => document.fonts.load(f, 'ROCKÁÑ33')));
+            const { sacarFoto } = await import('./fotos.js');
+            const t = performance.now();
+            const { lienzo, datos } = await sacarFoto(q.get('foto'), { escala: Number(q.get('escala')) || 0, pases: Number(q.get('pases')) || 0 });
+            document.body.append(lienzo);
+            window.lienzo = lienzo;
+            window.estado = { listo: true, segundos: ((performance.now() - t) / 1000).toFixed(1), ...datos };
+        } catch (e) { window.estado = { listo: true, error: e.stack || String(e) }; }
+    </script>
+</body>
+</html>
