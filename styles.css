@@ -362,6 +362,9 @@ button { font: inherit; color: inherit; }
     .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); }
     .grupo { margin-bottom: 40px; }
     .banda img { width: 84px; height: 84px; }
+    /* Los botones llenan el ancho: así entran de a dos por renglón */
+    .hero-botones { gap: 10px; }
+    .hero-botones .boton { flex: 1 1 auto; justify-content: center; padding-inline: 15px; gap: 9px; }
     .navbar { padding-block: 6px 9px; gap: 12px; }
     .logo-container { gap: 9px; }
     .logo-disco { width: 40px; height: 40px; }

@@ -230,14 +230,17 @@ export function cartas(p, op) {
     return g;
 }
 
-export function hojas(p, op) { // un cuaderno espiralado con acordes
+const acordes = c => {
+    const t = (s, x, y, k = 11, col = '#1d2c6b') => letras(c, s, x, y, k, { color: col, familia: 'Caveat Brush', peso: 400, alin: 'left' });
+    t('Mi   Do   Sol   Re', 28, 20, 12, '#b3261e'); t('la la la, la la la...', 28, 36); t('Lam   Fa   Mi7', 28, 52, 12, '#b3261e'); t('(acá va el solo)', 28, 68); t('estribillo x2 !!', 28, 92, 14); t('ensayo jueves 20 hs', 28, 124); t('llevar cuerdas', 28, 140);
+    c.strokeStyle = '#1d2c6b'; c.lineWidth = 1; c.beginPath(); c.moveTo(28, 98); c.quadraticCurveTo(60, 102, 96, 97); c.stroke();
+};
+export function hojas(p, op, escribir = acordes) { // un cuaderno espiralado, con acordes o con lo que haga falta
     const g = grupo(p, op);
     const m = lienzo(148 * 6, 205 * 6, c => {
         c.scale(6, 6); c.fillStyle = '#f5efe0'; c.fillRect(0, 0, 148, 205); c.strokeStyle = 'rgba(80,120,190,.4)'; c.lineWidth = .4; for (let y = 24; y < 200; y += 8) { c.beginPath(); c.moveTo(0, y); c.lineTo(148, y); c.stroke(); }
         c.strokeStyle = 'rgba(200,60,60,.5)'; c.beginPath(); c.moveTo(22, 0); c.lineTo(22, 205); c.stroke();
-        const t = (s, x, y, k = 11, col = '#1d2c6b') => letras(c, s, x, y, k, { color: col, familia: 'Caveat Brush', peso: 400, alin: 'left' });
-        t('Mi   Do   Sol   Re', 28, 20, 12, '#b3261e'); t('la la la, la la la...', 28, 36); t('Lam   Fa   Mi7', 28, 52, 12, '#b3261e'); t('(acá va el solo)', 28, 68); t('estribillo x2 !!', 28, 92, 14); t('ensayo jueves 20 hs', 28, 124); t('llevar cuerdas', 28, 140);
-        c.strokeStyle = '#1d2c6b'; c.lineWidth = 1; c.beginPath(); c.moveTo(28, 98); c.quadraticCurveTo(60, 102, 96, 97); c.stroke();
+        escribir(c);
     });
     caja(g, [148, 7, 205], pintura('#264a7a', { r: .5 }), { en: [0, 3.5, 0], r: 1 });
     plano(g, [146, 203], pintura('#ffffff', { map: m, r: .9 }), { en: [0, 7.4, 0], giro: [-90, 0, 0], sombra: false });

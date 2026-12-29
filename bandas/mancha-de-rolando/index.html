@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" data-banda="mancha-de-rolando">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- La arma tools/enlaces/armar.js a partir de detalle.html: los cambios van allá -->
+    <base href="../../">
+    <title>ROCKIFY | Mancha de Rolando</title>
+    <link rel="canonical" href="https://guidoap87.github.io/rockify-web/bandas/mancha-de-rolando/">
+    <meta name="description" content="18 discos y 217 canciones. Elegí uno y ponelo en el tocadiscos.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rockify">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Mancha de Rolando: historia, discos y canciones">
+    <meta property="og:description" content="18 discos y 217 canciones. Elegí uno y ponelo en el tocadiscos.">
+    <meta property="og:url" content="https://guidoap87.github.io/rockify-web/bandas/mancha-de-rolando/">
+    <meta property="og:image" content="https://guidoap87.github.io/rockify-web/bandas/mancha-de-rolando/compartir.jpg?v=13bebe0fff">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Una foto de Mancha de Rolando arriba de tres de sus discos">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/icono-32.png" sizes="32x32">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icono-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat+Brush&family=Caveat:wght@600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=2026-12-29">
+    <link rel="stylesheet" href="sala.css?v=2026-12-29">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="logo-container" href="index.html">
+            <img class="logo-disco" src="img/logo.svg" alt="Las Islas Malvinas en el centro de un vinilo" width="52" height="52">
+            <span class="logo-text">ROCKIFY</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#artistas">Bandas</a></li>
+            <li><a href="index.html#lugares">Tu lugar</a></li>
+            <li><a class="nav-buscar" href="index.html#buscar"><i class="fas fa-search"></i> <span>Buscar</span></a></li>
+        </ul>
+    </nav>
+
+    <header class="artist-header">
+        <div id="detail-fondo" class="artist-fondo" aria-hidden="true"></div>
+        <div class="artist-info-container">
+            <div class="artist-text">
+                <h1 id="detail-name" class="titulo-patrio"></h1>
+                <p id="detail-bio" class="artist-bio"></p>
+                <div class="hero-botones">
+                    <button type="button" class="boton boton-sol" id="poner-disco"><i class="fas fa-play"></i> Poner un disco</button>
+                    <button type="button" class="boton" id="ver-discos">Ver los discos</button>
+                    <button type="button" class="boton" id="compartir"><i class="fas fa-share-nodes"></i> <span aria-live="polite">Compartir</span></button>
+                </div>
+            </div>
+            <img id="detail-img" alt="" class="artist-profile-pic">
+        </div>
+    </header>
+
+    <section id="historia-seccion" class="container historia-seccion"></section>
+
+    <main id="discografia" class="container">
+        <h2>Discografía</h2>
+        <div id="discography-list" class="batea"></div>
+    </main>
+
+    <div id="lightbox" class="lightbox oculto">
+        <i class="fas fa-times lightbox-cerrar"></i>
+        <img id="lightbox-img" alt="">
+        <p id="lightbox-epigrafe"></p>
+    </div>
+
+    <footer class="pie">
+        <p>La música suena con el reproductor de YouTube. Al usarlo aceptás los <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">términos de YouTube</a> y la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
+    </footer>
+
+    <script src="escenas.js?v=2026-12-29"></script>
+    <script src="vinilo.js?v=2026-12-29"></script>
+    <script src="sonido.js?v=2026-12-29"></script>
+    <script src="sala.js?v=2026-12-29"></script>
+    <script src="script.js?v=2026-12-29"></script>
+</body>
+</html>

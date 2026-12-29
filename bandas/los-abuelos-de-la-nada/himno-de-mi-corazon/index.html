@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-banda="los-abuelos-de-la-nada" data-disco="himno-de-mi-corazon">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- La arma tools/enlaces/armar.js a partir de album.html: los cambios van allá -->
+    <base href="../../../">
+    <title>ROCKIFY | Himno de mi corazón, de Los Abuelos de la Nada</title>
+    <link rel="canonical" href="https://guidoap87.github.io/rockify-web/bandas/los-abuelos-de-la-nada/himno-de-mi-corazon/">
+    <meta name="description" content="Disco de 1984, 10 temas. Ponelo en el tocadiscos y escuchalo.">
+    <meta property="og:type" content="music.album">
+    <meta property="og:site_name" content="Rockify">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Himno de mi corazón, de Los Abuelos de la Nada">
+    <meta property="og:description" content="Disco de 1984, 10 temas. Ponelo en el tocadiscos y escuchalo.">
+    <meta property="og:url" content="https://guidoap87.github.io/rockify-web/bandas/los-abuelos-de-la-nada/himno-de-mi-corazon/">
+    <meta property="og:image" content="https://guidoap87.github.io/rockify-web/bandas/los-abuelos-de-la-nada/himno-de-mi-corazon/compartir.jpg?v=74625347f3">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La tapa de Himno de mi corazón, con el vinilo asomando de la funda">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="img/icono-32.png" sizes="32x32">
+    <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icono-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat+Brush&family=Caveat:wght@600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=2026-12-29">
+    <link rel="stylesheet" href="sala.css?v=2026-12-29">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="logo-container" href="index.html">
+            <img class="logo-disco" src="img/logo.svg" alt="Las Islas Malvinas en el centro de un vinilo" width="52" height="52">
+            <span class="logo-text">ROCKIFY</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#artistas">Bandas</a></li>
+            <li><a href="index.html#lugares">Tu lugar</a></li>
+            <li><a class="nav-buscar" href="index.html#buscar"><i class="fas fa-search"></i> <span>Buscar</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="album-page-container">
+        <div id="album-bg" class="album-background"></div>
+
+        <div class="container">
+            <a href="index.html#artistas" id="album-volver" class="btn-back"><i class="fas fa-chevron-left"></i> <span>Volver</span></a>
+
+            <div class="album-grid-layout">
+                <div class="album-cover-section">
+                    <button type="button" id="album-poner" class="vinyl-presentation" aria-label="Poner el disco">
+                        <span class="vinyl-disk-decoration"><canvas id="vinyl-disc" width="760" height="760"></canvas></span>
+                        <img id="album-cover-img" alt="" class="main-cover">
+                    </button>
+
+                    <div id="otros-discos" class="otros-discos" hidden>
+                        <div class="otros-discos-titulo">
+                            <span>Otros discos</span>
+                            <a id="otros-discos-todos" href=""></a>
+                        </div>
+                        <div id="otros-discos-grid" class="otros-discos-grid"></div>
+                    </div>
+                </div>
+
+                <div class="album-info-section">
+                    <h1 id="album-title" class="album-big-title"></h1>
+                    <p class="album-description" hidden>
+                        Un disco de <a id="review-artist" href=""></a><span id="review-year"></span>.
+                        <span id="album-tracks-count"></span>.
+                    </p>
+                    <div class="hero-botones">
+                        <button type="button" class="boton boton-sol" id="album-escuchar"><i class="fas fa-play"></i> Poner el disco</button>
+                        <button type="button" class="boton" id="compartir"><i class="fas fa-share-nodes"></i> <span aria-live="polite">Compartir</span></button>
+                    </div>
+                    <ol id="full-tracklist" class="album-tracklist"></ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="pie pie-claro">
+        <p>La música suena con el reproductor de YouTube. Al usarlo aceptás los <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">términos de YouTube</a> y la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
+    </footer>
+
+    <script src="escenas.js?v=2026-12-29"></script>
+    <script src="vinilo.js?v=2026-12-29"></script>
+    <script src="sonido.js?v=2026-12-29"></script>
+    <script src="sala.js?v=2026-12-29"></script>
+    <script src="script.js?v=2026-12-29"></script>
+</body>
+</html>

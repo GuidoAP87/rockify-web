@@ -7,7 +7,7 @@ import { armarMesa, LUCES } from './mesa.js';
 import { platoDeArriba, brazoDeArriba } from './tocadiscos.js';
 import { CUARTOS } from './cuartos.js';
 import { tele } from './teles.js';
-import { compartir } from './compartir.js';
+import { compartir, mesaDeDisco, mesaDeBanda } from './compartir.js';
 
 // Las dos cámaras de la mesa. Son las mismas de VISTAS en sala.js: si se cambia
 // una, hay que cambiar la otra y volver a sacar las fotos.
@@ -82,6 +82,10 @@ for (const lugar of Object.keys(LUCES)) {
     }
 }
 TOMAS.compartir = (e, r) => compartir(e, r, brillo);
+for (const tono of ['blanco', 'negro']) {
+    TOMAS[`mesa-disco-${tono}`] = (e, r) => mesaDeDisco(e, r, brillo, tono);
+    TOMAS[`mesa-banda-${tono}`] = (e, r) => mesaDeBanda(e, r, brillo, tono);
+}
 TOMAS['tele-tapa'] = (e, r) => tele(e, r, 'tapa', 'ancha', VISTAS.ancha);
 for (const [lugar, cuarto] of Object.entries(CUARTOS)) {
     TOMAS[`tele-${lugar}`] = (e, r) => tele(e, r, lugar, 'ancha', VISTAS.ancha);

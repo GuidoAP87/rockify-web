@@ -5,15 +5,13 @@
 // se arman las páginas.
 let artistsData = [];
 
-const currentPage = window.location.pathname;
-
 // ======================================================
 //  INICIALIZACIÓN
 // ======================================================
 document.addEventListener('DOMContentLoaded', async () => {
     // Si tocan un botón antes de que lleguen los datos, se cumple apenas la página está lista
     let pendiente = null;
-    const anotar = e => { pendiente = e.target.closest('#album-escuchar, #album-poner, #disco-al-azar') || pendiente; };
+    const anotar = e => { pendiente = e.target.closest('#album-escuchar, #album-poner, #disco-al-azar, #poner-disco, #ver-discos, #compartir') || pendiente; };
     document.addEventListener('click', anotar);
 
     await fetchArtistsData();
@@ -26,9 +24,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         alElegirVecino: (artistId, indice) => ponerDisco(artistId, indice)
     });
 
-    if (currentPage.includes('detalle.html')) {
+    if (document.getElementById('detail-name')) {
         renderDetailPage();
-    } else if (currentPage.includes('album.html')) {
+    } else if (document.getElementById('album-title')) {
         renderAlbumPage();
     } else {
         renderHomePage();
@@ -50,7 +48,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Primero intenta el JSON estático (así anda en GitHub Pages, sin servidor).
 // Si no está disponible —por ejemplo abriendo el HTML con doble clic—
 // cae al servidor Express local.
-const FUENTES_DE_DATOS = ['data/artists.json', 'http://localhost:3000/api/artists'];
+// Los datos llevan la misma versión (?v=) que este archivo: así la página de un disco nuevo no
+// lo busca en los datos viejos que guardó el navegador.
+const FUENTES_DE_DATOS = [`data/artists.json${new URL(document.currentScript.src).search}`, 'http://localhost:3000/api/artists'];
 
 async function fetchArtistsData() {
     for (const url of FUENTES_DE_DATOS) {
@@ -66,6 +66,49 @@ async function fetchArtistsData() {
 
     console.error('❌ No pude cargar los datos de ninguna fuente.');
     artistsData = [];
+}
+
+// ======================================================
+//  LA DIRECCIÓN DE CADA BANDA Y DE CADA DISCO
+// ======================================================
+// Cada uno tiene su página en bandas/, para que al compartirla se vean su tapa y su nombre. Las
+// arma tools/enlaces/armar.js a partir de detalle.html y album.html. Lo que se acaba de cargar y
+// todavía no tiene la suya usa esas dos directamente.
+const alFinal = window.location.protocol === 'file:' ? 'index.html' : '';   // abierto con doble clic
+const paginaBanda = artist => artist.pagina ? `bandas/${artist.pagina}/${alFinal}` : `detalle.html?id=${artist.id}`;
+const paginaDisco = (artist, i) => artist.pagina && artist.discography[i].pagina
+    ? `bandas/${artist.pagina}/${artist.discography[i].pagina}/${alFinal}`
+    : `album.html?artistId=${artist.id}&albumIndex=${i}`;
+
+// Los enlaces de antes (detalle.html?id=13) siguen andando y muestran la dirección nueva, que es
+// la que conviene compartir. Con <base> todo se sigue pidiendo desde la raíz del sitio.
+function mostrarDireccion(pagina) {
+    if (document.documentElement.dataset.banda || alFinal || !pagina.startsWith('bandas/')) return;
+    const base = document.createElement('base');
+    base.href = new URL('.', window.location.href).href;
+    document.head.prepend(base);
+    history.replaceState(history.state, '', pagina);
+}
+
+// En el celular abre el menú para elegir por dónde mandarlo; en la compu copia el enlace
+function prepararCompartir(titulo, pagina) {
+    const boton = document.getElementById('compartir');
+    if (!boton) return; // una copia vieja de la página, guardada por el navegador
+    const rotulo = boton.querySelector('span'), icono = boton.querySelector('i');
+    const url = new URL(pagina, document.baseURI).href, conMenu = navigator.share && window.matchMedia('(pointer: coarse)').matches;
+    let vuelve;
+    boton.addEventListener('click', async () => {
+        if (conMenu) {
+            try { await navigator.share({ title: titulo, url }); } catch (e) { /* lo cerró sin elegir */ }
+            return;
+        }
+        let copiado = true;
+        try { await navigator.clipboard.writeText(url); } catch (e) { copiado = false; }
+        rotulo.textContent = copiado ? 'Enlace copiado' : 'Copialo de la barra de arriba';
+        icono.className = copiado ? 'fas fa-check' : 'fas fa-arrow-up';
+        clearTimeout(vuelve);
+        vuelve = setTimeout(() => { rotulo.textContent = 'Compartir'; icono.className = 'fas fa-share-nodes'; }, 2600);
+    });
 }
 
 // ======================================================
@@ -330,7 +373,7 @@ function tarjetaBanda(artist, nota = '') {
         <article class="card" data-id="${artist.id}">
             <img src="${escapar(artist.image)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
             <div class="card-content">
-                <h3 class="card-title"><a href="detalle.html?id=${artist.id}">${conTildes(artist.name)}</a></h3>
+                <h3 class="card-title"><a href="${paginaBanda(artist)}">${conTildes(artist.name)}</a></h3>
                 <p class="card-discos">${contar(artist.discography.length, 'disco', 'discos')}${nota ? ` · ${escapar(nota)}` : ''}</p>
                 <div class="card-mas"><ul class="song-list">${
                     (artist.topSongs || []).slice(0, 3).map((s, i) => `
@@ -343,7 +386,7 @@ function tarjetaBanda(artist, nota = '') {
 // Un disco con el vinilo que se asoma. En el buscador lleva también el nombre de la banda.
 function tarjetaDisco(artist, i, conBanda = false) {
     const album = artist.discography[i];
-    const pagina = `album.html?artistId=${artist.id}&albumIndex=${i}`;
+    const pagina = paginaDisco(artist, i);
     return `
         <article class="edicion">
             <button type="button" class="edicion-tapa" data-banda="${artist.id}" data-disco="${i}" aria-label="Poner ${escapar(album.title)}">
@@ -352,7 +395,7 @@ function tarjetaDisco(artist, i, conBanda = false) {
                 <span class="edicion-play"><i class="fas fa-play"></i></span>
             </button>
             <h3><a href="${pagina}">${escapar(album.title)}</a></h3>
-            ${conBanda ? `<p class="edicion-banda"><a href="detalle.html?id=${artist.id}">${escapar(artist.name)}</a></p>` : ''}
+            ${conBanda ? `<p class="edicion-banda"><a href="${paginaBanda(artist)}">${escapar(artist.name)}</a></p>` : ''}
             <p>${album.year ? `${album.year} · ` : ''}<a href="${pagina}">Ver ${album.songs.length === 1 ? 'el tema' : `los ${album.songs.length} temas`}</a></p>
         </article>`;
 }
@@ -373,10 +416,13 @@ function mostrarNoEncontrado(titulo) {
 }
 
 function renderDetailPage() {
+    const { banda } = document.documentElement.dataset;
     const artistId = parseInt(new URLSearchParams(window.location.search).get('id'));
-    const artist = artistsData.find(a => a.id === artistId);
+    const artist = artistsData.find(a => banda ? a.pagina === banda : a.id === artistId);
     if (!artist) { mostrarNoEncontrado('No encontramos esa banda'); return; }
 
+    mostrarDireccion(paginaBanda(artist));
+    prepararCompartir(artist.name, paginaBanda(artist));
     document.title = `ROCKIFY | ${artist.name}`;
     document.getElementById('detail-name').innerHTML = conTildes(artist.name);
     document.getElementById('detail-bio').textContent = artist.bio;
@@ -385,7 +431,9 @@ function renderDetailPage() {
     foto.src = artist.image;
     foto.alt = artist.name;
     document.getElementById('detail-fondo').style.backgroundImage = `url("${artist.image}")`;
-    document.getElementById('ver-discos').textContent = `Ver ${artist.discography.length === 1 ? 'el disco' : `los ${artist.discography.length} discos`}`;
+    const verDiscos = document.getElementById('ver-discos');
+    verDiscos.textContent = `Ver ${artist.discography.length === 1 ? 'el disco' : `los ${artist.discography.length} discos`}`;
+    verDiscos.addEventListener('click', () => document.getElementById('discografia').scrollIntoView());
 
     renderHistoria(artist);
     renderBatea(artist);
@@ -413,16 +461,19 @@ function renderBatea(artist) {
 // ======================================================
 
 function renderAlbumPage() {
+    const { banda, disco: propio } = document.documentElement.dataset;
     const params = new URLSearchParams(window.location.search);
     const artistId = parseInt(params.get('artistId'));
-    const albumIndex = parseInt(params.get('albumIndex'));
-    const artist = artistsData.find(a => a.id === artistId);
+    const artist = artistsData.find(a => banda ? a.pagina === banda : a.id === artistId);
+    const albumIndex = banda && artist ? artist.discography.findIndex(d => d.pagina === propio) : parseInt(params.get('albumIndex'));
     if (!artist || !artist.discography[albumIndex]) { mostrarNoEncontrado('No encontramos ese disco'); return; }
 
     const album = artist.discography[albumIndex];
-    const ficha = `detalle.html?id=${artist.id}`;
+    const ficha = paginaBanda(artist);
     const tapa = document.getElementById('album-cover-img');
 
+    mostrarDireccion(paginaDisco(artist, albumIndex));
+    prepararCompartir(`${album.title}, de ${artist.name}`, paginaDisco(artist, albumIndex));
     document.title = `ROCKIFY | ${album.title}, de ${artist.name}`;
     document.getElementById('album-title').textContent = album.title;
     document.getElementById('review-artist').textContent = artist.name;
@@ -474,7 +525,7 @@ function renderOtrosDiscos(artist, albumIndex) {
         const album = artist.discography[index];
 
         const link = document.createElement('a');
-        link.href = `album.html?artistId=${artist.id}&albumIndex=${index}`;
+        link.href = paginaDisco(artist, index);
         link.title = album.year ? `${album.title} (${album.year})` : album.title;
 
         const img = document.createElement('img');
@@ -486,7 +537,7 @@ function renderOtrosDiscos(artist, albumIndex) {
     }
 
     const todos = document.getElementById('otros-discos-todos');
-    todos.href = `detalle.html?id=${artist.id}`;
+    todos.href = paginaBanda(artist);
     todos.textContent = `Ver los ${total}`;
     document.getElementById('otros-discos').hidden = false;
 }

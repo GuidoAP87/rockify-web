@@ -12,8 +12,9 @@ YouTube.
 ## Cómo está armado
 
 - `index.html` — portada con el buscador y la grilla de bandas
-- `detalle.html` — ficha del artista y su discografía (`?id=`)
-- `album.html` — tracklist de un álbum (`?artistId=&albumIndex=`)
+- `bandas/` — la página de cada banda y de cada disco, con su propia dirección. Las arma `tools/enlaces/armar.js`: no se tocan a mano
+- `detalle.html` — el modelo de las páginas de las bandas: la ficha y la discografía
+- `album.html` — el modelo de las páginas de los discos: la tapa y los temas
 - `script.js` — render de las tres páginas
 - `buscador.js` — la búsqueda en bandas, discos y canciones
 - `styles.css` — estilos de las páginas
@@ -21,7 +22,7 @@ YouTube.
 - `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
-- `img/compartir.jpg` — la imagen que sale al compartir el enlace por WhatsApp o en las redes
+- `img/compartir.jpg` — la imagen que sale al compartir la portada por WhatsApp o en las redes
 - `img/muro/` — las tiras de tapas del fondo de la portada
 - `img/sala/` — las fotos de los lugares, del tocadiscos y de las teles, y la miniatura de cada lugar
 - `img/mini/` — la tapa chica y el color del lomo de cada disco, para el buscador
@@ -30,14 +31,17 @@ YouTube.
 - `index.js` — servidor Express que sirve el sitio y expone la API
 - `tools/logo.py` — dibuja el logo (`img/logo.svg` y `img/logo-grande.svg`) y los íconos de la pestaña y del celular (`img/icono*`) a partir del mapa del Instituto Geográfico Nacional (necesita Pillow y numpy)
 - `tools/malvinas.py` — genera `img/malvinas.png`, el logo anterior; ya no se usa
-- `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/` y la de `img/compartir.jpg`
+- `tools/enlaces/` — arma `bandas/`: la página de cada banda y de cada disco, y la foto que sale al compartirla
+- `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/`, la de `img/compartir.jpg` y las mesas de `tools/enlaces/`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 - `tools/minis.py` — genera `img/mini/` (necesita Pillow)
 - `tools/audio.js` — revisa que los videos coincidan con los discos, y lista los temas que no suenan
 
 Los HTML piden los estilos y los scripts con `?v=fecha`. Al publicar cambios en esos
-archivos, o en las fotos de `img/sala/`, conviene actualizar la fecha: así nadie ve la
-página nueva con los estilos o los cuartos viejos que guardó el navegador.
+archivos, en `data/artists.json` o en las fotos de `img/sala/`, hay que actualizar la fecha
+en `index.html`, `detalle.html` y `album.html`, y después correr `node tools/enlaces/armar.js`,
+que la lleva a todas las páginas: así nadie ve la página nueva con los estilos, los datos o los
+cuartos viejos que guardó el navegador.
 
 El front lee `data/artists.json` directamente, así que el sitio funciona como
 páginas estáticas (es lo que hace GitHub Pages). Si ese archivo no está
@@ -59,6 +63,39 @@ Y abrir http://localhost:3000.
 | `GET /api/artists`   | Todos los artistas              |
 | `GET /api/artists/:id` | Un artista por id (1 a 38)    |
 
+## Los enlaces para compartir
+
+WhatsApp y las redes leen la página sin ejecutar los scripts. Para que muestren la tapa y el
+nombre, cada banda y cada disco tienen una página propia con esos datos ya escritos:
+
+- `bandas/soda-stereo/`
+- `bandas/soda-stereo/cancion-animal/`
+
+Al lado de cada página está su foto, `compartir.jpg`: la tapa puesta en la mesa, con el vinilo
+que asoma y el nombre escrito a mano. Todo eso lo hace una sola herramienta. Hay que correrla
+después de sumar o corregir una banda o un disco, de cambiar una tapa o una foto, y de tocar
+`detalle.html` o `album.html`:
+
+```bash
+node tools/enlaces/armar.js             # hace lo que falta o cambió y borra lo que sobra
+node tools/enlaces/armar.js --revisar   # solo cuenta qué haría
+```
+
+Usa el Edge o el Chrome instalado y necesita internet, por las letras. Hacer todas las fotos
+lleva uno o dos minutos; sumar un disco, unos segundos.
+
+- La dirección sale del nombre y queda anotada en `data/artists.json`, en `pagina`. Una vez
+  puesta no cambia, aunque se corrija el título: así siguen andando los enlaces que ya se
+  mandaron. Si un disco todavía no la tiene, el sitio usa `album.html?artistId=&albumIndex=`.
+- Los enlaces de antes (`detalle.html?id=13`) también andan, y muestran la dirección nueva.
+- Las redes guardan cada foto por su dirección. Por eso lleva una clave (`compartir.jpg?v=...`)
+  que cambia sola cuando cambia la foto.
+- Las páginas de `bandas/` piden todo desde la raíz del sitio, con `<base>`. Un enlace a una
+  parte de la misma página (`href="#discografia"`) iría a la portada: ahí va un botón.
+- La mesa, sin la tapa, es una foto del estudio 3D. Se saca una vez con el papel en blanco y otra
+  en negro; la diferencia es la luz que recibe, y con eso `componer.js` le pone encima cualquier
+  tapa. Las medidas están en `medidas.js`.
+
 ## El buscador
 
 Busca a medida que se escribe, sin que importen las tildes, los signos ni el orden de
@@ -74,8 +111,8 @@ Si a una banda se la conoce por otro nombre, se lista en `alias`, al lado de `na
 "alias": ["Los Redondos", "Los Redonditos"],
 ```
 
-Después de sumar un disco o cambiar una tapa hay que correr `python tools/minis.py`.
-Si falta la tapa chica se usa la grande.
+Después de sumar un disco o cambiar una tapa hay que correr `python tools/minis.py`, además
+de `node tools/enlaces/armar.js`. Si falta la tapa chica se usa la grande.
 
 ## Agregar audio a una canción
 
@@ -146,13 +183,15 @@ Para volver a sacar las fotos después de tocar un modelo:
 ```bash
 node tools/estudio/revelar.js                  # todas: unos diez minutos
 node tools/estudio/revelar.js mesa-pieza       # solo esa
-node tools/estudio/revelar.js compartir        # la imagen del enlace, en img/compartir.jpg
+node tools/estudio/revelar.js compartir        # la imagen de la portada, en img/compartir.jpg
+node tools/estudio/revelar.js mesa-disco-blanco mesa-disco-negro mesa-banda-blanco mesa-banda-negro
+                                               # las mesas de los enlaces, en tools/enlaces
 node tools/estudio/revelar.js --prueba mesa-pieza   # chica y rápida, en la carpeta temporal
 ```
 
 Usa el Edge o el Chrome instalado, con placa de video. No hace falta para correr el sitio.
 
-WhatsApp y las redes guardan la imagen del enlace. Si algún día se cambia, conviene
+WhatsApp y las redes guardan la imagen de la portada. Si algún día se cambia, conviene
 publicarla con otro nombre y corregir `og:image` en los tres HTML: así no aparece la vieja.
 
 Para sumar un lugar:
@@ -170,7 +209,7 @@ Para sumar un lugar:
 
 Cada artista tiene `ficha` (origen, años en actividad, integrantes), `historia`
 (un array de párrafos), `curiosidades` (objetos con `titulo` y `texto`) y
-`galeria`. Se renderizan en `detalle.html`, arriba de la discografía, y cada
+`galeria`. Se renderizan en la página de la banda, arriba de la discografía, y cada
 bloque se omite solo si viene vacío.
 
 La galería usa `galeria` cuando tiene entradas. Si está vacía se arma sola con la

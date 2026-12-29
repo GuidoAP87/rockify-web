@@ -2,6 +2,7 @@
   {
     "id": 1,
     "name": "Charly García",
+    "pagina": "charly-garcia",
     "bio": "La banda sonora de la historia argentina. Genio del oído absoluto, Charly definió cada década: el folk con Sui Generis en los 70, el rock virtuoso con Serú Girán, la modernidad pop en los 80 y la vanguardia 'Say No More' en los 90. Su obra es un mapa del inconsciente colectivo nacional.",
     "image": "img/Charly/charly.jpg",
     "topSongs": [
@@ -12,6 +13,7 @@
     "discography": [
       {
         "title": "PorSuiGieco",
+        "pagina": "porsuigieco",
         "cover": "img/Charly/porsuigieco.jpg",
         "year": 1976,
         "songs": [
@@ -31,6 +33,7 @@
       },
       {
         "title": "La Máquina de Hacer Pájaros",
+        "pagina": "la-maquina-de-hacer-pajaros",
         "cover": "img/Charly/lamaquina.jpg",
         "year": 1976,
         "songs": [
@@ -45,6 +48,7 @@
       },
       {
         "title": "Películas (La Máquina de Hacer Pájaros)",
+        "pagina": "peliculas-la-maquina-de-hacer-pajaros",
         "cover": "img/Charly/peliculas.jpg",
         "year": 1977,
         "songs": [
@@ -60,6 +64,7 @@
       },
       {
         "title": "Música del alma (En Vivo)",
+        "pagina": "musica-del-alma-en-vivo",
         "cover": "img/Charly/musicadelalma.jpg",
         "year": 1980,
         "songs": [
@@ -80,6 +85,7 @@
       },
       {
         "title": "Yendo de la cama al living",
+        "pagina": "yendo-de-la-cama-al-living",
         "cover": "img/Charly/yendo.jpg",
         "year": 1982,
         "songs": [
@@ -95,6 +101,7 @@
       },
       {
         "title": "Pubis angelical",
+        "pagina": "pubis-angelical",
         "cover": "img/Charly/pubisangelical.jpg",
         "year": 1982,
         "songs": [
@@ -117,6 +124,7 @@
       },
       {
         "title": "Clics modernos",
+        "pagina": "clics-modernos",
         "cover": "img/Charly/clics.jpg",
         "year": 1983,
         "songs": [
@@ -133,6 +141,7 @@
       },
       {
         "title": "Piano Bar",
+        "pagina": "piano-bar",
         "cover": "img/Charly/pianobar.jpg",
         "year": 1984,
         "songs": [
@@ -150,6 +159,7 @@
       },
       {
         "title": "Terapia intensiva",
+        "pagina": "terapia-intensiva",
         "cover": "img/Charly/terapiaintensiva.jpg",
         "year": 1984,
         "songs": [
@@ -164,6 +174,7 @@
       },
       {
         "title": "Tango (con Pedro Aznar)",
+        "pagina": "tango-con-pedro-aznar",
         "cover": "img/Charly/tango.jpg",
         "year": 1986,
         "songs": [
@@ -177,6 +188,7 @@
       },
       {
         "title": "Parte de la religión",
+        "pagina": "parte-de-la-religion",
         "cover": "img/Charly/parte.jpg",
         "year": 1987,
         "songs": [
@@ -194,6 +206,7 @@
       },
       {
         "title": "Lo que vendrá (Banda de sonido)",
+        "pagina": "lo-que-vendra-banda-de-sonido",
         "cover": "img/Charly/loquevendra.jpg",
         "year": 1988,
         "songs": [
@@ -212,6 +225,7 @@
       },
       {
         "title": "Cómo conseguir chicas",
+        "pagina": "como-conseguir-chicas",
         "cover": "img/Charly/conseguirchicas.jpg",
         "year": 1989,
         "songs": [
@@ -229,6 +243,7 @@
       },
       {
         "title": "Filosofía barata y zapatos de goma",
+        "pagina": "filosofia-barata-y-zapatos-de-goma",
         "cover": "img/Charly/filosofia.jpg",
         "year": 1990,
         "songs": [
@@ -247,6 +262,7 @@
       },
       {
         "title": "Tango 4 (con Pedro Aznar)",
+        "pagina": "tango-4-con-pedro-aznar",
         "cover": "img/Charly/tango4.jpg",
         "year": 1991,
         "songs": [
@@ -267,6 +283,7 @@
       },
       {
         "title": "La hija de la lágrima",
+        "pagina": "la-hija-de-la-lagrima",
         "cover": "img/Charly/lagrima.jpg",
         "year": 1994,
         "songs": [
@@ -297,6 +314,7 @@
       },
       {
         "title": "Hello! MTV Unplugged (En Vivo)",
+        "pagina": "hello-mtv-unplugged-en-vivo",
         "cover": "img/Charly/unplugged.jpg",
         "year": 1995,
         "songs": [
@@ -319,6 +337,7 @@
       },
       {
         "title": "Estaba en llamas cuando me acosté (En Vivo)",
+        "pagina": "estaba-en-llamas-cuando-me-acoste-en-vivo",
         "cover": "img/Charly/enllamas.jpg",
         "year": 1995,
         "songs": [
@@ -339,6 +358,7 @@
       },
       {
         "title": "Say No More",
+        "pagina": "say-no-more",
         "cover": "img/Charly/saynomore.jpg",
         "year": 1996,
         "songs": [
@@ -360,6 +380,7 @@
       },
       {
         "title": "El Aguante",
+        "pagina": "el-aguante",
         "cover": "img/Charly/elaguante.jpg",
         "year": 1998,
         "songs": [
@@ -377,6 +398,7 @@
       },
       {
         "title": "Demasiado Ego (En Vivo)",
+        "pagina": "demasiado-ego-en-vivo",
         "cover": "img/Charly/demasiadoego.jpg",
         "year": 1999,
         "songs": [
@@ -402,6 +424,7 @@
       },
       {
         "title": "Charly & Charly en Olivos (En Vivo)",
+        "pagina": "charly-charly-en-olivos-en-vivo",
         "cover": "img/Charly/olivos.jpg",
         "year": 1999,
         "songs": [
@@ -418,6 +441,7 @@
       },
       {
         "title": "Influencia",
+        "pagina": "influencia",
         "cover": "img/Charly/influencia.jpg",
         "year": 2002,
         "songs": [
@@ -438,6 +462,7 @@
       },
       {
         "title": "Rock and Roll YO",
+        "pagina": "rock-and-roll-yo",
         "cover": "img/Charly/rockandrollyo.jpg",
         "year": 2003,
         "songs": [
@@ -456,6 +481,7 @@
       },
       {
         "title": "El Concierto Subacuático (En Vivo)",
+        "pagina": "el-concierto-subacuatico-en-vivo",
         "cover": "img/Charly/subacuatico.jpg",
         "year": 2010,
         "songs": [
@@ -484,6 +510,7 @@
       },
       {
         "title": "Kill Gil",
+        "pagina": "kill-gil",
         "cover": "img/Charly/killgil.jpg",
         "year": 2010,
         "songs": [
@@ -502,6 +529,7 @@
       },
       {
         "title": "Random",
+        "pagina": "random",
         "cover": "img/Charly/random.jpg",
         "year": 2017,
         "songs": [
@@ -519,6 +547,7 @@
       },
       {
         "title": "La Lógica del Escorpión",
+        "pagina": "la-logica-del-escorpion",
         "cover": "img/Charly/escorpion.jpg",
         "year": 2024,
         "songs": [
@@ -567,6 +596,7 @@
   {
     "id": 2,
     "name": "Gustavo Cerati",
+    "pagina": "gustavo-cerati",
     "bio": "El arquitecto del sonido. Gustavo Cerati fue el alquimista moderno que dotó al rock de una elegancia inédita. Desde la masividad de Soda Stereo hasta su sofisticada carrera solista, tejió puentes perfectos entre la vanguardia sónica, la electrónica y la sensibilidad popular. Su legado es una fuerza natural.",
     "image": "img/Gustavo/cerati.jpg",
     "topSongs": [
@@ -577,6 +607,7 @@
     "discography": [
       {
         "title": "Colores Santos (con Melero)",
+        "pagina": "colores-santos-con-melero",
         "cover": "img/Gustavo/coloressantos.jpg",
         "year": 1992,
         "songs": [
@@ -595,6 +626,7 @@
       },
       {
         "title": "Amor Amarillo",
+        "pagina": "amor-amarillo",
         "cover": "img/Gustavo/amoramarillo.jpg",
         "year": 1993,
         "songs": [
@@ -613,6 +645,7 @@
       },
       {
         "title": "Bocanada",
+        "pagina": "bocanada",
         "cover": "img/Gustavo/bocanada.jpg",
         "year": 1999,
         "songs": [
@@ -635,6 +668,7 @@
       },
       {
         "title": "11 Episodios Sinfónicos",
+        "pagina": "11-episodios-sinfonicos",
         "cover": "img/Gustavo/episodiossinfonicos.jpg",
         "year": 2001,
         "songs": [
@@ -653,6 +687,7 @@
       },
       {
         "title": "+ Bien (Banda de sonido)",
+        "pagina": "bien-banda-de-sonido",
         "cover": "img/Gustavo/masbien.jpg",
         "year": 2001,
         "songs": [
@@ -671,6 +706,7 @@
       },
       {
         "title": "Siempre es hoy",
+        "pagina": "siempre-es-hoy",
         "cover": "img/Gustavo/siempreeshoy.jpg",
         "year": 2002,
         "songs": [
@@ -695,6 +731,7 @@
       },
       {
         "title": "Canciones elegidas 93-04",
+        "pagina": "canciones-elegidas-93-04",
         "cover": "img/Gustavo/cancioneselegidas.jpg",
         "year": 2004,
         "songs": [
@@ -720,6 +757,7 @@
       },
       {
         "title": "Ahí vamos",
+        "pagina": "ahi-vamos",
         "cover": "img/Gustavo/ahivamos.jpg",
         "year": 2006,
         "songs": [
@@ -740,6 +778,7 @@
       },
       {
         "title": "Fuerza Natural",
+        "pagina": "fuerza-natural",
         "cover": "img/Gustavo/fuerzanatural.jpg",
         "year": 2009,
         "songs": [
@@ -761,6 +800,7 @@
       },
       {
         "title": "Satélite Cerati",
+        "pagina": "satelite-cerati",
         "cover": "img/Gustavo/satelite.jpg",
         "year": 2018,
         "songs": [
@@ -782,6 +822,7 @@
       },
       {
         "title": "14 Episodios Sinfónicos (En Vivo)",
+        "pagina": "14-episodios-sinfonicos-en-vivo",
         "cover": "img/Gustavo/14episodios.jpg",
         "year": 2022,
         "songs": [
@@ -835,6 +876,7 @@
       "Los Redondos",
       "Los Redonditos"
     ],
+    "pagina": "patricio-rey-y-sus-redonditos-de-ricota",
     "bio": "El pogo más grande del mundo. Mística, independencia y el fenómeno social más grande de la historia argentina. Liderados por el Indio Solari y Skay Beilinson, crearon una religión pagana que atravesó generaciones, pasando de los sótanos del under a llenar estadios sin publicidad oficial.",
     "image": "img/Redondos/redondos.jpg",
     "topSongs": [
@@ -845,6 +887,7 @@
     "discography": [
       {
         "title": "Gulp!",
+        "pagina": "gulp",
         "cover": "img/Redondos/gulp.jpg",
         "year": 1985,
         "songs": [
@@ -863,6 +906,7 @@
       },
       {
         "title": "Oktubre",
+        "pagina": "oktubre",
         "cover": "img/Redondos/oktubre.jpg",
         "year": 1986,
         "songs": [
@@ -879,6 +923,7 @@
       },
       {
         "title": "Un baión para el ojo idiota",
+        "pagina": "un-baion-para-el-ojo-idiota",
         "cover": "img/Redondos/ubaion.jpg",
         "year": 1988,
         "songs": [
@@ -894,6 +939,7 @@
       },
       {
         "title": "¡Bang! ¡Bang! ... Estás liquidado",
+        "pagina": "bang-bang-estas-liquidado",
         "cover": "img/Redondos/bangbang.jpg",
         "year": 1989,
         "songs": [
@@ -910,6 +956,7 @@
       },
       {
         "title": "La mosca y la sopa",
+        "pagina": "la-mosca-y-la-sopa",
         "cover": "img/Redondos/lamosca.jpg",
         "year": 1991,
         "songs": [
@@ -927,6 +974,7 @@
       },
       {
         "title": "En Directo (En Vivo)",
+        "pagina": "en-directo-en-vivo",
         "cover": "img/Redondos/endirecto.jpg",
         "year": 1992,
         "songs": [
@@ -946,6 +994,7 @@
       },
       {
         "title": "Lobo suelto (Vol. 1)",
+        "pagina": "lobo-suelto-vol-1",
         "cover": "img/Redondos/lobosuelto.jpg",
         "year": 1993,
         "songs": [
@@ -966,6 +1015,7 @@
       },
       {
         "title": "Cordero atado (Vol. 2)",
+        "pagina": "cordero-atado-vol-2",
         "cover": "img/Redondos/corderoatado.jpg",
         "year": 1993,
         "songs": [
@@ -985,6 +1035,7 @@
       },
       {
         "title": "Luzbelito",
+        "pagina": "luzbelito",
         "cover": "img/Redondos/luzbelito.jpg",
         "year": 1996,
         "songs": [
@@ -1003,6 +1054,7 @@
       },
       {
         "title": "Último bondi a Finisterre",
+        "pagina": "ultimo-bondi-a-finisterre",
         "cover": "img/Redondos/ultimobondi.jpg",
         "year": 1998,
         "songs": [
@@ -1020,6 +1072,7 @@
       },
       {
         "title": "Momo Sampler",
+        "pagina": "momo-sampler",
         "cover": "img/Redondos/momosampler.jpg",
         "year": 2000,
         "songs": [
@@ -1069,6 +1122,7 @@
     "alias": [
       "El Flaco Spinetta"
     ],
+    "pagina": "luis-alberto-spinetta",
     "bio": "El Flaco. La figura más luminosa, compleja y respetada de nuestra música. Poeta, guitarrista y compositor que, a través de sus bandas eternas (Almendra, Pescado Rabioso, Invisible, Jade) y su carrera solista, definió la estética y la ética del rock nacional. Su obra es un jardín de gente.",
     "image": "img/Spinetta/spinetta.jpg",
     "topSongs": [
@@ -1079,6 +1133,7 @@
     "discography": [
       {
         "title": "Almendra I",
+        "pagina": "almendra-i",
         "cover": "img/Spinetta/almendra1.jpg",
         "year": 1969,
         "songs": [
@@ -1095,6 +1150,7 @@
       },
       {
         "title": "Almendra II",
+        "pagina": "almendra-ii",
         "cover": "img/Spinetta/almendra2.jpg",
         "year": 1970,
         "songs": [
@@ -1123,6 +1179,7 @@
       },
       {
         "title": "Spinettalandia y sus amigos",
+        "pagina": "spinettalandia-y-sus-amigos",
         "cover": "img/Spinetta/spinettalandia.jpg",
         "year": 1971,
         "songs": [
@@ -1141,6 +1198,7 @@
       },
       {
         "title": "Artaud",
+        "pagina": "artaud",
         "cover": "img/Spinetta/artaud.jpg",
         "year": 1973,
         "songs": [
@@ -1157,6 +1215,7 @@
       },
       {
         "title": "Invisible",
+        "pagina": "invisible",
         "cover": "img/Spinetta/invisible.jpg",
         "year": 1974,
         "songs": [
@@ -1172,6 +1231,7 @@
       },
       {
         "title": "Durazno sangrando (Invisible)",
+        "pagina": "durazno-sangrando-invisible",
         "cover": "img/Spinetta/duraznosangrando.jpg",
         "year": 1975,
         "songs": [
@@ -1184,6 +1244,7 @@
       },
       {
         "title": "El jardín de los presentes (Invisible)",
+        "pagina": "el-jardin-de-los-presentes-invisible",
         "cover": "img/Spinetta/jardin.jpg",
         "year": 1976,
         "songs": [
@@ -1199,6 +1260,7 @@
       },
       {
         "title": "A 18' del sol",
+        "pagina": "a-18-del-sol",
         "cover": "img/Spinetta/18delsol.jpg",
         "year": 1977,
         "songs": [
@@ -1214,6 +1276,7 @@
       },
       {
         "title": "Only Love Can Sustain",
+        "pagina": "only-love-can-sustain",
         "cover": "img/Spinetta/onlylove.jpg",
         "year": 1980,
         "songs": [
@@ -1232,6 +1295,7 @@
       },
       {
         "title": "Almendra en Obras I y II (En Vivo)",
+        "pagina": "almendra-en-obras-i-y-ii-en-vivo",
         "cover": "img/Spinetta/almendraenobras.jpg",
         "year": 1980,
         "songs": [
@@ -1252,6 +1316,7 @@
       },
       {
         "title": "El valle interior (Almendra)",
+        "pagina": "el-valle-interior-almendra",
         "cover": "img/Spinetta/valleinterior.jpg",
         "year": 1980,
         "songs": [
@@ -1266,6 +1331,7 @@
       },
       {
         "title": "Alma de diamante (Spinetta Jade)",
+        "pagina": "alma-de-diamante-spinetta-jade",
         "cover": "img/Spinetta/almadediamante.jpg",
         "year": 1980,
         "songs": [
@@ -1280,6 +1346,7 @@
       },
       {
         "title": "Los niños que escriben en el cielo (Spinetta Jade)",
+        "pagina": "los-ninos-que-escriben-en-el-cielo-spinetta-jade",
         "cover": "img/Spinetta/losninos.jpg",
         "year": 1981,
         "songs": [
@@ -1297,6 +1364,7 @@
       },
       {
         "title": "Kamikaze",
+        "pagina": "kamikaze",
         "cover": "img/Spinetta/kamikaze.jpg",
         "year": 1982,
         "songs": [
@@ -1315,6 +1383,7 @@
       },
       {
         "title": "Bajo Belgrano (Spinetta Jade)",
+        "pagina": "bajo-belgrano-spinetta-jade",
         "cover": "img/Spinetta/bajobelgrano.jpg",
         "year": 1983,
         "songs": [
@@ -1332,6 +1401,7 @@
       },
       {
         "title": "Mondo di cromo",
+        "pagina": "mondo-di-cromo",
         "cover": "img/Spinetta/mondodicromo.jpg",
         "year": 1983,
         "songs": [
@@ -1352,6 +1422,7 @@
       },
       {
         "title": "Madre en años luz (Spinetta Jade)",
+        "pagina": "madre-en-anios-luz-spinetta-jade",
         "cover": "img/Spinetta/madreenanosluz.jpg",
         "year": 1984,
         "songs": [
@@ -1368,6 +1439,7 @@
       },
       {
         "title": "Privé",
+        "pagina": "prive",
         "cover": "img/Spinetta/prive.jpg",
         "year": 1986,
         "songs": [
@@ -1386,6 +1458,7 @@
       },
       {
         "title": "La la la (con Fito Páez)",
+        "pagina": "la-la-la-con-fito-paez",
         "cover": "img/Spinetta/lalala.jpg",
         "year": 1986,
         "songs": [
@@ -1413,6 +1486,7 @@
       },
       {
         "title": "Téster de violencia",
+        "pagina": "tester-de-violencia",
         "cover": "img/Spinetta/tester.jpg",
         "year": 1988,
         "songs": [
@@ -1431,6 +1505,7 @@
       },
       {
         "title": "Don Lucero",
+        "pagina": "don-lucero",
         "cover": "img/Spinetta/donlucero.jpg",
         "year": 1989,
         "songs": [
@@ -1447,6 +1522,7 @@
       },
       {
         "title": "Exactas (En Vivo)",
+        "pagina": "exactas-en-vivo",
         "cover": "img/Spinetta/exactas.jpg",
         "year": 1990,
         "songs": [
@@ -1464,6 +1540,7 @@
       },
       {
         "title": "Pelusón of milk",
+        "pagina": "peluson-of-milk",
         "cover": "img/Spinetta/peluson.jpg",
         "year": 1991,
         "songs": [
@@ -1486,6 +1563,7 @@
       },
       {
         "title": "Almendra: el primer álbum más los singles",
+        "pagina": "almendra-el-primer-album-mas-los-singles",
         "cover": "img/Spinetta/almendrasingles.jpg",
         "year": 1992,
         "songs": [
@@ -1513,6 +1591,7 @@
       },
       {
         "title": "Fuego gris",
+        "pagina": "fuego-gris",
         "cover": "img/Spinetta/fuegogris.jpg",
         "year": 1993,
         "songs": [
@@ -1537,6 +1616,7 @@
       },
       {
         "title": "Spinetta y los Socios del Desierto",
+        "pagina": "spinetta-y-los-socios-del-desierto",
         "cover": "img/Spinetta/socios.jpg",
         "year": 1997,
         "songs": [
@@ -1577,6 +1657,7 @@
       },
       {
         "title": "Estrelicia MTV Unplugged (En Vivo)",
+        "pagina": "estrelicia-mtv-unplugged-en-vivo",
         "cover": "img/Spinetta/estrelicia.jpg",
         "year": 1997,
         "songs": [
@@ -1599,6 +1680,7 @@
       },
       {
         "title": "San Cristóforo (En Vivo)",
+        "pagina": "san-cristoforo-en-vivo",
         "cover": "img/Spinetta/sancristoforo.jpg",
         "year": 1998,
         "songs": [
@@ -1618,6 +1700,7 @@
       },
       {
         "title": "Los ojos",
+        "pagina": "los-ojos",
         "cover": "img/Spinetta/losojos.jpg",
         "year": 1999,
         "songs": [
@@ -1639,6 +1722,7 @@
       },
       {
         "title": "Silver Sorgo",
+        "pagina": "silver-sorgo",
         "cover": "img/Spinetta/silversorgo.jpg",
         "year": 2001,
         "songs": [
@@ -1658,6 +1742,7 @@
       },
       {
         "title": "Obras (En Vivo)",
+        "pagina": "obras-en-vivo",
         "cover": "img/Spinetta/obras.jpg",
         "year": 2002,
         "songs": [
@@ -1677,6 +1762,7 @@
       },
       {
         "title": "Para los árboles",
+        "pagina": "para-los-arboles",
         "cover": "img/Spinetta/paralosarboles.jpg",
         "year": 2003,
         "songs": [
@@ -1696,6 +1782,7 @@
       },
       {
         "title": "Camalotus",
+        "pagina": "camalotus",
         "cover": "img/Spinetta/camalotus.jpg",
         "year": 2004,
         "songs": [
@@ -1707,6 +1794,7 @@
       },
       {
         "title": "En vivo en el Teatro del Globo (Almendra)",
+        "pagina": "en-vivo-en-el-teatro-del-globo-almendra",
         "cover": "img/Spinetta/teatrodelglobo.jpg",
         "year": 2004,
         "songs": [
@@ -1730,6 +1818,7 @@
       },
       {
         "title": "Pan",
+        "pagina": "pan",
         "cover": "img/Spinetta/pan.jpg",
         "year": 2006,
         "songs": [
@@ -1749,6 +1838,7 @@
       },
       {
         "title": "Un mañana",
+        "pagina": "un-manana",
         "cover": "img/Spinetta/unmanana.jpg",
         "year": 2008,
         "songs": [
@@ -1768,6 +1858,7 @@
       },
       {
         "title": "Spinetta y las Bandas Eternas (En Vivo)",
+        "pagina": "spinetta-y-las-bandas-eternas-en-vivo",
         "cover": "img/Spinetta/bandaseternas.jpg",
         "year": 2010,
         "songs": [
@@ -1823,6 +1914,7 @@
       },
       {
         "title": "Los Amigo",
+        "pagina": "los-amigo",
         "cover": "img/Spinetta/losamigo.jpg",
         "year": 2015,
         "songs": [
@@ -1837,6 +1929,7 @@
       },
       {
         "title": "Los simples (Invisible)",
+        "pagina": "los-simples-invisible",
         "cover": "img/Spinetta/simplesinvisible.jpg",
         "year": 2019,
         "songs": [
@@ -1849,6 +1942,7 @@
       },
       {
         "title": "Ya no mires atrás",
+        "pagina": "ya-no-mires-atras",
         "cover": "img/Spinetta/yanomiresatras.jpg",
         "year": 2020,
         "songs": [
@@ -1863,6 +1957,7 @@
       },
       {
         "title": "Presentación Artaud, Teatro Astral 1973 (En Vivo)",
+        "pagina": "presentacion-artaud-teatro-astral-1973-en-vivo",
         "cover": "img/Spinetta/artaudastral1.jpg",
         "year": 2020,
         "songs": [
@@ -1884,6 +1979,7 @@
       },
       {
         "title": "Presentación Artaud, Vol. 2 (En Vivo)",
+        "pagina": "presentacion-artaud-vol-2-en-vivo",
         "cover": "img/Spinetta/artaudastral2.jpg",
         "year": 2021,
         "songs": [
@@ -1933,6 +2029,7 @@
   {
     "id": 5,
     "name": "Los Piojos",
+    "pagina": "los-piojos",
     "bio": "El ritual. Nacidos en El Palomar, fusionaron rock, candombe, murga y tango. Liderados por Andrés Ciro Martínez, pasaron del under a llenar estadios (River, Boca) convirtiéndose en una de las bandas más convocantes y festivas de la historia del rock nacional.",
     "image": "img/LosPiojos/lospiojos.jpg",
     "topSongs": [
@@ -1943,6 +2040,7 @@
     "discography": [
       {
         "title": "Chactuchac",
+        "pagina": "chactuchac",
         "cover": "img/LosPiojos/chactuchac.jpg",
         "year": 1992,
         "songs": [
@@ -1961,6 +2059,7 @@
       },
       {
         "title": "Ay Ay Ay",
+        "pagina": "ay-ay-ay",
         "cover": "img/LosPiojos/ayayay.jpg",
         "year": 1994,
         "songs": [
@@ -1981,6 +2080,7 @@
       },
       {
         "title": "3er Arco",
+        "pagina": "3er-arco",
         "cover": "img/LosPiojos/3erarco.jpg",
         "year": 1996,
         "songs": [
@@ -2001,6 +2101,7 @@
       },
       {
         "title": "Azul",
+        "pagina": "azul",
         "cover": "img/LosPiojos/azul.jpg",
         "year": 1998,
         "songs": [
@@ -2024,6 +2125,7 @@
       },
       {
         "title": "Ritual (En Vivo)",
+        "pagina": "ritual-en-vivo",
         "cover": "img/LosPiojos/ritual.jpg",
         "year": 1999,
         "songs": [
@@ -2046,6 +2148,7 @@
       },
       {
         "title": "Verde paisaje del infierno",
+        "pagina": "verde-paisaje-del-infierno",
         "cover": "img/LosPiojos/verdepaisaje.jpg",
         "year": 2000,
         "songs": [
@@ -2067,6 +2170,7 @@
       },
       {
         "title": "Huracanes en luna plateada (En Vivo)",
+        "pagina": "huracanes-en-luna-plateada-en-vivo",
         "cover": "img/LosPiojos/huracanes.jpg",
         "year": 2002,
         "songs": [
@@ -2094,6 +2198,7 @@
       },
       {
         "title": "Máquina de sangre",
+        "pagina": "maquina-de-sangre",
         "cover": "img/LosPiojos/maquina.jpg",
         "year": 2003,
         "songs": [
@@ -2114,6 +2219,7 @@
       },
       {
         "title": "Fantasmas peleándole al viento (En Vivo)",
+        "pagina": "fantasmas-peleandole-al-viento-en-vivo",
         "cover": "img/LosPiojos/fantasmas.jpg",
         "year": 2006,
         "songs": [
@@ -2136,6 +2242,7 @@
       },
       {
         "title": "Civilización",
+        "pagina": "civilizacion",
         "cover": "img/LosPiojos/civilizacion.jpg",
         "year": 2007,
         "songs": [
@@ -2184,6 +2291,7 @@
   {
     "id": 6,
     "name": "Intoxicados",
+    "pagina": "intoxicados",
     "bio": "La locura genial del Pity Álvarez. Tras la disolución de Viejas Locas, Pity rompió todos los moldes del 'rock chabón' mezclando rock con hip hop, reggae, funk y electrónica. Sus letras, entre lo cotidiano y lo surrealista, definieron la década del 2000.",
     "image": "img/Intoxicados/intoxicados.jpg",
     "topSongs": [
@@ -2194,6 +2302,7 @@
     "discography": [
       {
         "title": "¡¡Buen día!!",
+        "pagina": "buen-dia",
         "cover": "img/Intoxicados/buendia.jpg",
         "year": 2001,
         "songs": [
@@ -2213,6 +2322,7 @@
       },
       {
         "title": "No es sólo rock and roll",
+        "pagina": "no-es-solo-rock-and-roll",
         "cover": "img/Intoxicados/noessolorock.jpg",
         "year": 2003,
         "songs": [
@@ -2234,6 +2344,7 @@
       },
       {
         "title": "Otro día en el planeta Tierra",
+        "pagina": "otro-dia-en-el-planeta-tierra",
         "cover": "img/Intoxicados/otrodia.jpg",
         "year": 2005,
         "songs": [
@@ -2259,6 +2370,7 @@
       },
       {
         "title": "El exilio de las especies (Thend)",
+        "pagina": "el-exilio-de-las-especies-thend",
         "cover": "img/Intoxicados/elexilio.jpg",
         "year": 2008,
         "songs": [
@@ -2279,6 +2391,7 @@
       },
       {
         "title": "Otra noche en la Luna (En Vivo)",
+        "pagina": "otra-noche-en-la-luna-en-vivo",
         "cover": "img/Intoxicados/otranoche.jpg",
         "year": 2020,
         "songs": [
@@ -2299,6 +2412,7 @@
       },
       {
         "title": "Otra noche en la Luna, Episodio II (En Vivo)",
+        "pagina": "otra-noche-en-la-luna-episodio-ii-en-vivo",
         "cover": "img/Intoxicados/otranoche2.jpg",
         "year": 2021,
         "songs": [
@@ -2349,6 +2463,7 @@
   {
     "id": 7,
     "name": "Callejeros",
+    "pagina": "callejeros",
     "bio": "La voz de una generación barrial. Con letras directas, saxos melancólicos y una lírica que reflejaba la realidad urbana, Callejeros se convirtió en el símbolo del rock barrial de los 2000. Sus canciones son himnos que quedaron marcados a fuego en la historia argentina.",
     "image": "img/Callejeros/callejeros.jpg",
     "topSongs": [
@@ -2359,6 +2474,7 @@
     "discography": [
       {
         "title": "Sed",
+        "pagina": "sed",
         "cover": "img/Callejeros/sed.jpg",
         "year": 2001,
         "songs": [
@@ -2378,6 +2494,7 @@
       },
       {
         "title": "Presión",
+        "pagina": "presion",
         "cover": "img/Callejeros/presion.jpg",
         "year": 2003,
         "songs": [
@@ -2399,6 +2516,7 @@
       },
       {
         "title": "Rocanroles sin destino",
+        "pagina": "rocanroles-sin-destino",
         "cover": "img/Callejeros/rocanroles.jpg",
         "year": 2004,
         "songs": [
@@ -2420,6 +2538,7 @@
       },
       {
         "title": "Señales",
+        "pagina": "senales",
         "cover": "img/Callejeros/senales.jpg",
         "year": 2006,
         "songs": [
@@ -2439,6 +2558,7 @@
       },
       {
         "title": "Obras 2004 en Directo (En Vivo)",
+        "pagina": "obras-2004-en-directo-en-vivo",
         "cover": "img/Callejeros/obras2004.jpg",
         "year": 2008,
         "songs": [
@@ -2477,6 +2597,7 @@
       },
       {
         "title": "Disco Escultura",
+        "pagina": "disco-escultura",
         "cover": "img/Callejeros/discoescultura.jpg",
         "year": 2008,
         "songs": [
@@ -2525,6 +2646,7 @@
   {
     "id": 8,
     "name": "Las Pastillas del Abuelo",
+    "pagina": "las-pastillas-del-abuelo",
     "bio": "Rock, fusión y letras narrativas. Liderados por Piti Fernández, trajeron una nueva poética al rock de los 2000, mezclando rock barrial con reggae, candombe, chacarera y jazz. Sus canciones son crónicas urbanas que, desde 'El Sensei', marcaron a una generación entera.",
     "image": "img/Pastillas/pastillas.jpg",
     "topSongs": [
@@ -2535,6 +2657,7 @@
     "discography": [
       {
         "title": "Por Colectora",
+        "pagina": "por-colectora",
         "cover": "img/Pastillas/porcolectora.jpg",
         "year": 2005,
         "songs": [
@@ -2554,6 +2677,7 @@
       },
       {
         "title": "Las Pastillas del Abuelo",
+        "pagina": "las-pastillas-del-abuelo",
         "cover": "img/Pastillas/homonimo.jpg",
         "year": 2006,
         "songs": [
@@ -2573,6 +2697,7 @@
       },
       {
         "title": "Acústico",
+        "pagina": "acustico",
         "cover": "img/Pastillas/acustico.jpg",
         "year": 2007,
         "songs": [
@@ -2620,6 +2745,7 @@
       },
       {
         "title": "Crisis",
+        "pagina": "crisis",
         "cover": "img/Pastillas/crisis.jpg",
         "year": 2008,
         "songs": [
@@ -2642,6 +2768,7 @@
       },
       {
         "title": "Versiones",
+        "pagina": "versiones",
         "cover": "img/Pastillas/versiones.jpg",
         "year": 2010,
         "songs": [
@@ -2659,6 +2786,7 @@
       },
       {
         "title": "Desafíos",
+        "pagina": "desafios",
         "cover": "img/Pastillas/desafios.jpg",
         "year": 2011,
         "songs": [
@@ -2679,6 +2807,7 @@
       },
       {
         "title": "El Barrio en sus Puños",
+        "pagina": "el-barrio-en-sus-punos",
         "cover": "img/Pastillas/elbarrio.jpg",
         "year": 2014,
         "songs": [
@@ -2698,6 +2827,7 @@
       },
       {
         "title": "Paradojas",
+        "pagina": "paradojas",
         "cover": "img/Pastillas/paradojas.jpg",
         "year": 2015,
         "songs": [
@@ -2717,6 +2847,7 @@
       },
       {
         "title": "Vivo de Pastillas: Locura y Realidad (En Vivo)",
+        "pagina": "vivo-de-pastillas-locura-y-realidad-en-vivo",
         "cover": "img/Pastillas/vivo.jpg",
         "year": 2017,
         "songs": [
@@ -2742,6 +2873,7 @@
       },
       {
         "title": "2020",
+        "pagina": "2020",
         "cover": "img/Pastillas/2020.jpg",
         "year": 2020,
         "songs": [
@@ -2759,6 +2891,7 @@
       },
       {
         "title": "¿Quién sabe?",
+        "pagina": "quien-sabe",
         "cover": "img/Pastillas/quiensabe.jpg",
         "year": 2023,
         "songs": [
@@ -2771,6 +2904,7 @@
       },
       {
         "title": "Vínculos",
+        "pagina": "vinculos",
         "cover": "img/Pastillas/vinculos.jpg",
         "year": 2026,
         "songs": [
@@ -2816,6 +2950,7 @@
   {
     "id": 9,
     "name": "Divididos",
+    "pagina": "divididos",
     "bio": "La Aplanadora del Rock. Tras la muerte de Luca Prodan y el fin de Sumo, Ricardo Mollo y Diego Arnedo formaron este power trío que fusionó la potencia de Hendrix con el folklore argentino. Son la banda con el sonido más demoledor del país.",
     "image": "img/Divididos/divididos.jpg",
     "topSongs": [
@@ -2826,6 +2961,7 @@
     "discography": [
       {
         "title": "40 dibujos ahí en el piso",
+        "pagina": "40-dibujos-ahi-en-el-piso",
         "cover": "img/Divididos/40dibujos.jpg",
         "year": 1989,
         "songs": [
@@ -2846,6 +2982,7 @@
       },
       {
         "title": "Acariciando lo áspero",
+        "pagina": "acariciando-lo-aspero",
         "cover": "img/Divididos/acariciando.jpg",
         "year": 1991,
         "songs": [
@@ -2866,6 +3003,7 @@
       },
       {
         "title": "La era de la boludez",
+        "pagina": "la-era-de-la-boludez",
         "cover": "img/Divididos/laera.jpg",
         "year": 1993,
         "songs": [
@@ -2887,6 +3025,7 @@
       },
       {
         "title": "Otroletravaladna",
+        "pagina": "otroletravaladna",
         "cover": "img/Divididos/otroletra.jpg",
         "year": 1995,
         "songs": [
@@ -2906,6 +3045,7 @@
       },
       {
         "title": "Divididos (Compilado)",
+        "pagina": "divididos-compilado",
         "cover": "img/Divididos/compilado.jpg",
         "year": 1996,
         "songs": [
@@ -2926,6 +3066,7 @@
       },
       {
         "title": "Gol de mujer",
+        "pagina": "gol-de-mujer",
         "cover": "img/Divididos/goldemujer.jpg",
         "year": 1998,
         "songs": [
@@ -2949,6 +3090,7 @@
       },
       {
         "title": "Narigón del siglo",
+        "pagina": "narigon-del-siglo",
         "cover": "img/Divididos/narigon.jpg",
         "year": 2000,
         "songs": [
@@ -2969,6 +3111,7 @@
       },
       {
         "title": "Viveza criolla (En Vivo)",
+        "pagina": "viveza-criolla-en-vivo",
         "cover": "img/Divididos/vivezacriolla.jpg",
         "year": 2000,
         "songs": [
@@ -2990,6 +3133,7 @@
       },
       {
         "title": "Vengo del placard de otro",
+        "pagina": "vengo-del-placard-de-otro",
         "cover": "img/Divididos/placard.jpg",
         "year": 2002,
         "songs": [
@@ -3011,6 +3155,7 @@
       },
       {
         "title": "Vivo acá (En Vivo)",
+        "pagina": "vivo-aca-en-vivo",
         "cover": "img/Divididos/vivoaca.jpg",
         "year": 2003,
         "songs": [
@@ -3040,6 +3185,7 @@
       },
       {
         "title": "Amapola del 66",
+        "pagina": "amapola-del-66",
         "cover": "img/Divididos/amapola.jpg",
         "year": 2010,
         "songs": [
@@ -3061,6 +3207,7 @@
       },
       {
         "title": "Audio y agua (En Vivo)",
+        "pagina": "audio-y-agua-en-vivo",
         "cover": "img/Divididos/audioyagua.jpg",
         "year": 2011,
         "songs": [
@@ -3094,6 +3241,7 @@
       },
       {
         "title": "En el Teatro Flores (En Vivo)",
+        "pagina": "en-el-teatro-flores-en-vivo",
         "cover": "img/Divididos/teatroflores.jpg",
         "year": 2016,
         "songs": [
@@ -3110,6 +3258,7 @@
       },
       {
         "title": "Haciendo cosas raras",
+        "pagina": "haciendo-cosas-raras",
         "cover": "img/Divididos/haciendocosasraras.jpg",
         "year": 2018,
         "songs": [
@@ -3128,6 +3277,7 @@
       },
       {
         "title": "Experiencia 432 (Bulín Finoli)",
+        "pagina": "experiencia-432-bulin-finoli",
         "cover": "img/Divididos/experiencia432.jpg",
         "year": 2022,
         "songs": [
@@ -3149,6 +3299,7 @@
       },
       {
         "title": "Divididos en Argentinos Juniors (En Vivo)",
+        "pagina": "divididos-en-argentinos-juniors-en-vivo",
         "cover": "img/Divididos/argentinosjuniors.jpg",
         "year": 2024,
         "songs": [
@@ -3183,6 +3334,7 @@
       },
       {
         "title": "Divididos",
+        "pagina": "divididos",
         "cover": "img/Divididos/divididos2025.jpg",
         "year": 2025,
         "songs": [
@@ -3230,6 +3382,7 @@
   {
     "id": 10,
     "name": "Babasónicos",
+    "pagina": "babasonicos",
     "bio": "Iconos del rock sónico. Liderados por Adrián Dárgelos, pasaron de la movida sónica de los 90 a conquistar el mainstream con provocación, glamour y una reinvención constante. Son los maestros de la canción pop rock incorrecta y seductora.",
     "image": "img/Babasonicos/babasonicos.jpg",
     "topSongs": [
@@ -3240,6 +3393,7 @@
     "discography": [
       {
         "title": "Pasto",
+        "pagina": "pasto",
         "cover": "img/Babasonicos/pasto.jpg",
         "year": 1992,
         "songs": [
@@ -3267,6 +3421,7 @@
       },
       {
         "title": "Trance Zomba",
+        "pagina": "trance-zomba",
         "cover": "img/Babasonicos/trancezomba.jpg",
         "year": 1994,
         "songs": [
@@ -3286,6 +3441,7 @@
       },
       {
         "title": "Dopádromo",
+        "pagina": "dopadromo",
         "cover": "img/Babasonicos/dopadromo.jpg",
         "year": 1996,
         "songs": [
@@ -3305,6 +3461,7 @@
       },
       {
         "title": "Babasónica",
+        "pagina": "babasonica",
         "cover": "img/Babasonicos/babasonica.jpg",
         "year": 1997,
         "songs": [
@@ -3325,6 +3482,7 @@
       },
       {
         "title": "Vórtice marxista",
+        "pagina": "vortice-marxista",
         "cover": "img/Babasonicos/vorticemarxista.jpg",
         "year": 1998,
         "songs": [
@@ -3343,6 +3501,7 @@
       },
       {
         "title": "Miami",
+        "pagina": "miami",
         "cover": "img/Babasonicos/miami.jpg",
         "year": 1999,
         "songs": [
@@ -3368,6 +3527,7 @@
       },
       {
         "title": "Vedette",
+        "pagina": "vedette",
         "cover": "img/Babasonicos/vedette.jpg",
         "year": 2000,
         "songs": [
@@ -3387,6 +3547,7 @@
       },
       {
         "title": "Groncho",
+        "pagina": "groncho",
         "cover": "img/Babasonicos/groncho.jpg",
         "year": 2000,
         "songs": [
@@ -3403,6 +3564,7 @@
       },
       {
         "title": "Jessico",
+        "pagina": "jessico",
         "cover": "img/Babasonicos/jessico.jpg",
         "year": 2001,
         "songs": [
@@ -3422,6 +3584,7 @@
       },
       {
         "title": "Infame",
+        "pagina": "infame",
         "cover": "img/Babasonicos/infame.jpg",
         "year": 2003,
         "songs": [
@@ -3443,6 +3606,7 @@
       },
       {
         "title": "Anoche",
+        "pagina": "anoche",
         "cover": "img/Babasonicos/anoche.jpg",
         "year": 2005,
         "songs": [
@@ -3464,6 +3628,7 @@
       },
       {
         "title": "Mucho",
+        "pagina": "mucho",
         "cover": "img/Babasonicos/mucho.jpg",
         "year": 2008,
         "songs": [
@@ -3481,6 +3646,7 @@
       },
       {
         "title": "A propósito",
+        "pagina": "a-proposito",
         "cover": "img/Babasonicos/aproposito.jpg",
         "year": 2011,
         "songs": [
@@ -3501,6 +3667,7 @@
       },
       {
         "title": "Carolo",
+        "pagina": "carolo",
         "cover": "img/Babasonicos/carolo.jpg",
         "year": 2012,
         "songs": [
@@ -3519,6 +3686,7 @@
       },
       {
         "title": "Romantisísmico",
+        "pagina": "romantisismico",
         "cover": "img/Babasonicos/romantisismico.jpg",
         "year": 2013,
         "songs": [
@@ -3539,6 +3707,7 @@
       },
       {
         "title": "Babasónicos vs. El Público",
+        "pagina": "babasonicos-vs-el-publico",
         "cover": "img/Babasonicos/vselpublico.jpg",
         "year": 2013,
         "songs": [
@@ -3550,6 +3719,7 @@
       },
       {
         "title": "Shambala",
+        "pagina": "shambala",
         "cover": "img/Babasonicos/shambala.jpg",
         "year": 2015,
         "songs": [
@@ -3561,6 +3731,7 @@
       },
       {
         "title": "Impuesto de Fe (Desde Adentro - En Vivo)",
+        "pagina": "impuesto-de-fe-desde-adentro-en-vivo",
         "cover": "img/Babasonicos/impuestodefe.jpg",
         "year": 2016,
         "songs": [
@@ -3584,6 +3755,7 @@
       },
       {
         "title": "Inflame",
+        "pagina": "inflame",
         "cover": "img/Babasonicos/inflame.jpg",
         "year": 2016,
         "songs": [
@@ -3599,6 +3771,7 @@
       },
       {
         "title": "Repuesto de fe (En Vivo)",
+        "pagina": "repuesto-de-fe-en-vivo",
         "cover": "img/Babasonicos/repuestodefe.jpg",
         "year": 2017,
         "songs": [
@@ -3621,6 +3794,7 @@
       },
       {
         "title": "Discutible",
+        "pagina": "discutible",
         "cover": "img/Babasonicos/discutible.jpg",
         "year": 2018,
         "songs": [
@@ -3638,6 +3812,7 @@
       },
       {
         "title": "Trinchera",
+        "pagina": "trinchera",
         "cover": "img/Babasonicos/trinchera.jpg",
         "year": 2022,
         "songs": [
@@ -3656,6 +3831,7 @@
       },
       {
         "title": "Trinchera avanzada",
+        "pagina": "trinchera-avanzada",
         "cover": "img/Babasonicos/trincheraavanzada.jpg",
         "year": 2022,
         "songs": [
@@ -3677,6 +3853,7 @@
       },
       {
         "title": "Cuerpos, Vol. 1",
+        "pagina": "cuerpos-vol-1",
         "cover": "img/Babasonicos/cuerposvol1.jpg",
         "year": 2025,
         "songs": [
@@ -3721,6 +3898,7 @@
   {
     "id": 11,
     "name": "Guasones",
+    "pagina": "guasones",
     "bio": "Rock platense, guitarras stones y sentimiento de ruta. Liderados por Facundo Soto, se convirtieron en clásicos del rock and roll nacional con canciones que son himnos de la noche y el desamor. Su sonido crudo y directo es marca registrada.",
     "image": "img/Guasones/guasones.jpg",
     "topSongs": [
@@ -3731,6 +3909,7 @@
     "discography": [
       {
         "title": "Guasones",
+        "pagina": "guasones",
         "cover": "img/Guasones/guasone.jpg",
         "year": 2000,
         "songs": [
@@ -3750,6 +3929,7 @@
       },
       {
         "title": "Con la casa en orden",
+        "pagina": "con-la-casa-en-orden",
         "cover": "img/Guasones/lacasa.jpg",
         "year": 2001,
         "songs": [
@@ -3769,6 +3949,7 @@
       },
       {
         "title": "Como animales",
+        "pagina": "como-animales",
         "cover": "img/Guasones/comoanimales.jpg",
         "year": 2003,
         "songs": [
@@ -3790,6 +3971,7 @@
       },
       {
         "title": "Toro Rojo",
+        "pagina": "toro-rojo",
         "cover": "img/Guasones/tororojo.jpg",
         "year": 2005,
         "songs": [
@@ -3809,6 +3991,7 @@
       },
       {
         "title": "El Rock de mi Vida (En Vivo)",
+        "pagina": "el-rock-de-mi-vida-en-vivo",
         "cover": "img/Guasones/elrockdemivida.jpg",
         "year": 2007,
         "songs": [
@@ -3831,6 +4014,7 @@
       },
       {
         "title": "Esclavo",
+        "pagina": "esclavo",
         "cover": "img/Guasones/esclavo.jpg",
         "year": 2008,
         "songs": [
@@ -3850,6 +4034,7 @@
       },
       {
         "title": "Parque de Depresiones",
+        "pagina": "parque-de-depresiones",
         "cover": "img/Guasones/parque.jpg",
         "year": 2011,
         "songs": [
@@ -3870,6 +4055,7 @@
       },
       {
         "title": "Acústico Gran Rex (En Vivo)",
+        "pagina": "acustico-gran-rex-en-vivo",
         "cover": "img/Guasones/granrex.jpg",
         "year": 2013,
         "songs": [
@@ -3893,6 +4079,7 @@
       },
       {
         "title": "Locales Calientes",
+        "pagina": "locales-calientes",
         "cover": "img/Guasones/locales.jpg",
         "year": 2014,
         "songs": [
@@ -3912,6 +4099,7 @@
       },
       {
         "title": "Hasta el Final",
+        "pagina": "hasta-el-final",
         "cover": "img/Guasones/hastafinal.jpg",
         "year": 2017,
         "songs": [
@@ -3931,6 +4119,7 @@
       },
       {
         "title": "El Huracán, Vol. 9",
+        "pagina": "el-huracan-vol-9",
         "cover": "img/Guasones/elhuracan.jpg",
         "year": 2022,
         "songs": [
@@ -3949,6 +4138,7 @@
       },
       {
         "title": "Exilio",
+        "pagina": "exilio",
         "cover": "img/Guasones/exilio.jpg",
         "year": 2026,
         "songs": [
@@ -3993,6 +4183,7 @@
   {
     "id": 12,
     "name": "Bersuit Vergarabat",
+    "pagina": "bersuit-vergarabat",
     "bio": "La argentinidad al palo. Fusión de cumbia, murga, rock y cuarteto. Desde el under más bizarro en pijamas hasta llenar el estadio de River, Bersuit retrató como nadie las crisis y las fiestas de la sociedad argentina con letras ácidas y melodías populares.",
     "image": "img/Bersuit/bersuit.jpg",
     "topSongs": [
@@ -4003,6 +4194,7 @@
     "discography": [
       {
         "title": "Y punto",
+        "pagina": "y-punto",
         "cover": "img/Bersuit/ypunto.jpg",
         "year": 1992,
         "songs": [
@@ -4020,6 +4212,7 @@
       },
       {
         "title": "Asquerosa alegría",
+        "pagina": "asquerosa-alegria",
         "cover": "img/Bersuit/asquerosa.jpg",
         "year": 1993,
         "songs": [
@@ -4040,6 +4233,7 @@
       },
       {
         "title": "Don Leopardo",
+        "pagina": "don-leopardo",
         "cover": "img/Bersuit/donleopardo.jpg",
         "year": 1996,
         "songs": [
@@ -4065,6 +4259,7 @@
       },
       {
         "title": "Libertinaje",
+        "pagina": "libertinaje",
         "cover": "img/Bersuit/libertinaje.jpg",
         "year": 1998,
         "songs": [
@@ -4084,6 +4279,7 @@
       },
       {
         "title": "Hijos del Culo",
+        "pagina": "hijos-del-culo",
         "cover": "img/Bersuit/hijosdelculo.jpg",
         "year": 2000,
         "songs": [
@@ -4106,6 +4302,7 @@
       },
       {
         "title": "De la cabeza con Bersuit (En Vivo)",
+        "pagina": "de-la-cabeza-con-bersuit-en-vivo",
         "cover": "img/Bersuit/delacabeza.jpg",
         "year": 2002,
         "songs": [
@@ -4130,6 +4327,7 @@
       },
       {
         "title": "La Argentinidad al Palo",
+        "pagina": "la-argentinidad-al-palo",
         "cover": "img/Bersuit/laargentinidad.jpg",
         "year": 2004,
         "songs": [
@@ -4160,6 +4358,7 @@
       },
       {
         "title": "Testosterona",
+        "pagina": "testosterona",
         "cover": "img/Bersuit/testosterona.jpg",
         "year": 2005,
         "songs": [
@@ -4180,6 +4379,7 @@
       },
       {
         "title": "?",
+        "pagina": "disco-2007",
         "cover": "img/Bersuit/signo.jpg",
         "year": 2007,
         "songs": [
@@ -4200,6 +4400,7 @@
       },
       {
         "title": "La Revuelta",
+        "pagina": "la-revuelta",
         "cover": "img/Bersuit/larevuelta.jpg",
         "year": 2012,
         "songs": [
@@ -4219,6 +4420,7 @@
       },
       {
         "title": "El baile interior",
+        "pagina": "el-baile-interior",
         "cover": "img/Bersuit/elbaileinterior.jpg",
         "year": 2014,
         "songs": [
@@ -4238,6 +4440,7 @@
       },
       {
         "title": "La nube rosa",
+        "pagina": "la-nube-rosa",
         "cover": "img/Bersuit/lanuberosa.jpg",
         "year": 2016,
         "songs": [
@@ -4258,6 +4461,7 @@
       },
       {
         "title": "De la cabeza 2 (En Vivo)",
+        "pagina": "de-la-cabeza-2-en-vivo",
         "cover": "img/Bersuit/delacabeza2.jpg",
         "year": 2020,
         "songs": [
@@ -4298,6 +4502,7 @@
       },
       {
         "title": "Cocoliche Life",
+        "pagina": "cocoliche-life",
         "cover": "img/Bersuit/cocolichelife.jpg",
         "year": 2024,
         "songs": [
@@ -4347,6 +4552,7 @@
   {
     "id": 13,
     "name": "Soda Stereo",
+    "pagina": "soda-stereo",
     "bio": "La banda más grande de Latinoamérica. Gustavo Cerati, Zeta Bosio y Charly Alberti no solo exportaron el rock en español, sino que definieron la modernidad, la estética y el sonido de todo un continente. Desde la new wave hasta el rock sónico, su legado es infinito.",
     "image": "img/Soda/sodastereo.jpg",
     "topSongs": [
@@ -4357,6 +4563,7 @@
     "discography": [
       {
         "title": "Soda Stereo",
+        "pagina": "soda-stereo",
         "cover": "img/Soda/soda1.jpg",
         "year": 1984,
         "songs": [
@@ -4375,6 +4582,7 @@
       },
       {
         "title": "Nada Personal",
+        "pagina": "nada-personal",
         "cover": "img/Soda/nadapersonal.jpg",
         "year": 1985,
         "songs": [
@@ -4392,6 +4600,7 @@
       },
       {
         "title": "Signos",
+        "pagina": "signos",
         "cover": "img/Soda/signos.jpg",
         "year": 1986,
         "songs": [
@@ -4407,6 +4616,7 @@
       },
       {
         "title": "Ruido Blanco (En Vivo)",
+        "pagina": "ruido-blanco-en-vivo",
         "cover": "img/Soda/ruidoblanco.jpg",
         "year": 1987,
         "songs": [
@@ -4423,6 +4633,7 @@
       },
       {
         "title": "Doble Vida",
+        "pagina": "doble-vida",
         "cover": "img/Soda/doblevida.jpg",
         "year": 1988,
         "songs": [
@@ -4439,6 +4650,7 @@
       },
       {
         "title": "Languis",
+        "pagina": "languis",
         "cover": "img/Soda/languis.jpg",
         "year": 1989,
         "songs": [
@@ -4450,6 +4662,7 @@
       },
       {
         "title": "Canción Animal",
+        "pagina": "cancion-animal",
         "cover": "img/Soda/cancionanimal.jpg",
         "year": 1990,
         "songs": [
@@ -4467,6 +4680,7 @@
       },
       {
         "title": "Rex Mix",
+        "pagina": "rex-mix",
         "cover": "img/Soda/rexmix.jpg",
         "year": 1991,
         "songs": [
@@ -4481,6 +4695,7 @@
       },
       {
         "title": "Dynamo",
+        "pagina": "dynamo",
         "cover": "img/Soda/dynamo.jpg",
         "year": 1992,
         "songs": [
@@ -4500,6 +4715,7 @@
       },
       {
         "title": "Zona de promesas",
+        "pagina": "zona-de-promesas",
         "cover": "img/Soda/zonadepromesas.jpg",
         "year": 1993,
         "songs": [
@@ -4517,6 +4733,7 @@
       },
       {
         "title": "Sueño Stereo",
+        "pagina": "sueno-stereo",
         "cover": "img/Soda/suenostereo.jpg",
         "year": 1995,
         "songs": [
@@ -4536,6 +4753,7 @@
       },
       {
         "title": "Comfort y Música Para Volar (MTV Unplugged)",
+        "pagina": "comfort-y-musica-para-volar-mtv-unplugged",
         "cover": "img/Soda/comfort.jpg",
         "year": 1996,
         "songs": [
@@ -4554,6 +4772,7 @@
       },
       {
         "title": "El Último Concierto (En Vivo)",
+        "pagina": "el-ultimo-concierto-en-vivo",
         "cover": "img/Soda/elultimo.jpg",
         "year": 1997,
         "songs": [
@@ -4583,6 +4802,7 @@
       },
       {
         "title": "Gira Me Verás Volver (En Vivo)",
+        "pagina": "gira-me-veras-volver-en-vivo",
         "cover": "img/Soda/girameverasvolver.jpg",
         "year": 2008,
         "songs": [
@@ -4646,6 +4866,7 @@
   {
     "id": 14,
     "name": "Serú Girán",
+    "pagina": "seru-giran",
     "bio": "Los Beatles Argentinos. Charly García, David Lebón, Pedro Aznar y Oscar Moro formaron el supergrupo definitivo. Virtuosismo técnico, lírica profunda y resistencia cultural en los años más oscuros del país. Su legado es sinónimo de perfección musical.",
     "image": "img/SeruGiran/serugiran.jpg",
     "topSongs": [
@@ -4656,6 +4877,7 @@
     "discography": [
       {
         "title": "Serú Girán",
+        "pagina": "seru-giran",
         "cover": "img/SeruGiran/serugiran1.jpg",
         "year": 1978,
         "songs": [
@@ -4671,6 +4893,7 @@
       },
       {
         "title": "La Grasa de las Capitales",
+        "pagina": "la-grasa-de-las-capitales",
         "cover": "img/SeruGiran/lagrasa.jpg",
         "year": 1979,
         "songs": [
@@ -4687,6 +4910,7 @@
       },
       {
         "title": "Bicicleta",
+        "pagina": "bicicleta",
         "cover": "img/SeruGiran/bicicleta.jpg",
         "year": 1980,
         "songs": [
@@ -4702,6 +4926,7 @@
       },
       {
         "title": "Peperina",
+        "pagina": "peperina",
         "cover": "img/SeruGiran/peperina.jpg",
         "year": 1981,
         "songs": [
@@ -4720,6 +4945,7 @@
       },
       {
         "title": "No llores por mí, Argentina (En Vivo)",
+        "pagina": "no-llores-por-mi-argentina-en-vivo",
         "cover": "img/SeruGiran/nollores.jpg",
         "year": 1982,
         "songs": [
@@ -4737,6 +4963,7 @@
       },
       {
         "title": "Serú '92",
+        "pagina": "seru-92",
         "cover": "img/SeruGiran/seru92.jpg",
         "year": 1992,
         "songs": [
@@ -4755,6 +4982,7 @@
       },
       {
         "title": "En vivo I",
+        "pagina": "en-vivo-i",
         "cover": "img/SeruGiran/envivo1.jpg",
         "year": 1993,
         "songs": [
@@ -4773,6 +5001,7 @@
       },
       {
         "title": "En vivo II",
+        "pagina": "en-vivo-ii",
         "cover": "img/SeruGiran/envivo2.jpg",
         "year": 1993,
         "songs": [
@@ -4795,6 +5024,7 @@
       },
       {
         "title": "Yo no quiero volverme tan loco (En Vivo)",
+        "pagina": "yo-no-quiero-volverme-tan-loco-en-vivo",
         "cover": "img/SeruGiran/volvermetanloco.jpg",
         "year": 2000,
         "songs": [
@@ -4851,6 +5081,7 @@
   {
     "id": 15,
     "name": "La 25",
+    "pagina": "la-25",
     "bio": "Herederos del rock stone. Nacidos en Quilmes, La 25 levantó la bandera del rock and roll barrial cuando el género parecía apagarse. Con identidad de barrio, flequillos, zapatillas de lona y una fidelidad inquebrantable a los Rolling Stones, se convirtieron en la banda de culto del género.",
     "image": "img/La25/la25.jpg",
     "topSongs": [
@@ -4861,6 +5092,7 @@
     "discography": [
       {
         "title": "La Veinticinco Rock and Roll",
+        "pagina": "la-veinticinco-rock-and-roll",
         "cover": "img/La25/la25rockandroll.jpg",
         "year": 2001,
         "songs": [
@@ -4880,6 +5112,7 @@
       },
       {
         "title": "Así es el rock and roll",
+        "pagina": "asi-es-el-rock-and-roll",
         "cover": "img/La25/asies.jpg",
         "year": 2002,
         "songs": [
@@ -4900,6 +5133,7 @@
       },
       {
         "title": "Con el rock en las venas",
+        "pagina": "con-el-rock-en-las-venas",
         "cover": "img/La25/conelrock.jpg",
         "year": 2004,
         "songs": [
@@ -4919,6 +5153,7 @@
       },
       {
         "title": "Ruta 25 (En Vivo)",
+        "pagina": "ruta-25-en-vivo",
         "cover": "img/La25/ruta25.jpg",
         "year": 2005,
         "songs": [
@@ -4941,6 +5176,7 @@
       },
       {
         "title": "Mundo Perfecto",
+        "pagina": "mundo-perfecto",
         "cover": "img/La25/mundoperfecto.jpg",
         "year": 2006,
         "songs": [
@@ -4960,6 +5196,7 @@
       },
       {
         "title": "Mundo Imperfecto",
+        "pagina": "mundo-imperfecto",
         "cover": "img/La25/mundoimperfecto.jpg",
         "year": 2008,
         "songs": [
@@ -4979,6 +5216,7 @@
       },
       {
         "title": "S.H.O.C. (En Vivo)",
+        "pagina": "s-h-o-c-en-vivo",
         "cover": "img/La25/shoc.jpg",
         "year": 2010,
         "songs": [
@@ -5002,6 +5240,7 @@
       },
       {
         "title": "El Origen",
+        "pagina": "el-origen",
         "cover": "img/La25/elorigen.jpg",
         "year": 2013,
         "songs": [
@@ -5021,6 +5260,7 @@
       },
       {
         "title": "Vivo x La 25 (En Vivo)",
+        "pagina": "vivo-x-la-25-en-vivo",
         "cover": "img/La25/vivoxla25.jpg",
         "year": 2016,
         "songs": [
@@ -5054,6 +5294,7 @@
       },
       {
         "title": "Entre cuervos y chacales",
+        "pagina": "entre-cuervos-y-chacales",
         "cover": "img/La25/entrecuervos.jpg",
         "year": 2018,
         "songs": [
@@ -5101,6 +5342,7 @@
   {
     "id": 16,
     "name": "Las Pelotas",
+    "pagina": "las-pelotas",
     "bio": "La continuidad de Sumo con identidad propia. Tras la muerte de Luca, Germán Daffunchio y Alejandro Sokol formaron esta banda que supo mezclar reggae, rock y pop con una sensibilidad única. Son una de las bandas más queridas y respetadas de la escena nacional.",
     "image": "img/LasPelotas/laspelotas.jpg",
     "topSongs": [
@@ -5111,6 +5353,7 @@
     "discography": [
       {
         "title": "Corderos en la noche",
+        "pagina": "corderos-en-la-noche",
         "cover": "img/LasPelotas/corderos.jpg",
         "year": 1991,
         "songs": [
@@ -5128,6 +5371,7 @@
       },
       {
         "title": "Máscaras de sal",
+        "pagina": "mascaras-de-sal",
         "cover": "img/LasPelotas/mascaras.jpg",
         "year": 1994,
         "songs": [
@@ -5148,6 +5392,7 @@
       },
       {
         "title": "Amor seco",
+        "pagina": "amor-seco",
         "cover": "img/LasPelotas/amorseco.jpg",
         "year": 1995,
         "songs": [
@@ -5166,6 +5411,7 @@
       },
       {
         "title": "La clave del éxito",
+        "pagina": "la-clave-del-exito",
         "cover": "img/LasPelotas/laclave.jpg",
         "year": 1997,
         "songs": [
@@ -5189,6 +5435,7 @@
       },
       {
         "title": "¿Para qué?",
+        "pagina": "para-que",
         "cover": "img/LasPelotas/paraque.jpg",
         "year": 1998,
         "songs": [
@@ -5211,6 +5458,7 @@
       },
       {
         "title": "Todo por un polvo",
+        "pagina": "todo-por-un-polvo",
         "cover": "img/LasPelotas/todoporunpolvo.jpg",
         "year": 1999,
         "songs": [
@@ -5231,6 +5479,7 @@
       },
       {
         "title": "Esperando el milagro",
+        "pagina": "esperando-el-milagro",
         "cover": "img/LasPelotas/esperando.jpg",
         "year": 2003,
         "songs": [
@@ -5251,6 +5500,7 @@
       },
       {
         "title": "Show (En Vivo)",
+        "pagina": "show-en-vivo",
         "cover": "img/LasPelotas/show.jpg",
         "year": 2005,
         "songs": [
@@ -5274,6 +5524,7 @@
       },
       {
         "title": "Basta",
+        "pagina": "basta",
         "cover": "img/LasPelotas/basta.jpg",
         "year": 2007,
         "songs": [
@@ -5294,6 +5545,7 @@
       },
       {
         "title": "Despierta",
+        "pagina": "despierta",
         "cover": "img/LasPelotas/despierta.jpg",
         "year": 2009,
         "songs": [
@@ -5311,6 +5563,7 @@
       },
       {
         "title": "Vivo en el Luna Park (En Vivo)",
+        "pagina": "vivo-en-el-luna-park-en-vivo",
         "cover": "img/LasPelotas/vivolunapark.jpg",
         "year": 2011,
         "songs": [
@@ -5334,6 +5587,7 @@
       },
       {
         "title": "Cerca de las nubes",
+        "pagina": "cerca-de-las-nubes",
         "cover": "img/LasPelotas/cerca.jpg",
         "year": 2012,
         "songs": [
@@ -5353,6 +5607,7 @@
       },
       {
         "title": "5x5 (En Vivo)",
+        "pagina": "5x5-en-vivo",
         "cover": "img/LasPelotas/5x5.jpg",
         "year": 2014,
         "songs": [
@@ -5378,6 +5633,7 @@
       },
       {
         "title": "Brindando por nada",
+        "pagina": "brindando-por-nada",
         "cover": "img/LasPelotas/brindando.jpg",
         "year": 2016,
         "songs": [
@@ -5396,6 +5652,7 @@
       },
       {
         "title": "Es así",
+        "pagina": "es-asi",
         "cover": "img/LasPelotas/esasi.jpg",
         "year": 2020,
         "songs": [
@@ -5413,6 +5670,7 @@
       },
       {
         "title": "Sin la piel",
+        "pagina": "sin-la-piel",
         "cover": "img/LasPelotas/sinlapiel.jpg",
         "year": 2026,
         "songs": [
@@ -5460,6 +5718,7 @@
   {
     "id": 17,
     "name": "Viejas Locas",
+    "pagina": "viejas-locas",
     "bio": "El origen de todo. Antes de Intoxicados, Pity Álvarez definió el sonido del 'Rock Stone' argentino de los 90 desde el barrio de Piedrabuena. Con letras crudas sobre la vida en los monoblocks, la amistad y los excesos, Viejas Locas se convirtió en una banda de culto que marcó a fuego a toda una generación.",
     "image": "img/ViejasLocas/viejaslocas.jpg",
     "topSongs": [
@@ -5470,6 +5729,7 @@
     "discography": [
       {
         "title": "Viejas Locas",
+        "pagina": "viejas-locas",
         "cover": "img/ViejasLocas/viejaslocas.jpg",
         "year": 1995,
         "songs": [
@@ -5489,6 +5749,7 @@
       },
       {
         "title": "Hermanos de Sangre",
+        "pagina": "hermanos-de-sangre",
         "cover": "img/ViejasLocas/hermanos.jpg",
         "year": 1997,
         "songs": [
@@ -5509,6 +5770,7 @@
       },
       {
         "title": "Especial",
+        "pagina": "especial",
         "cover": "img/ViejasLocas/especial.jpg",
         "year": 1999,
         "songs": [
@@ -5531,6 +5793,7 @@
       },
       {
         "title": "Contra la pared",
+        "pagina": "contra-la-pared",
         "cover": "img/ViejasLocas/contralapared.jpg",
         "year": 2011,
         "songs": [
@@ -5551,6 +5814,7 @@
       },
       {
         "title": "Confinados 2020",
+        "pagina": "confinados-2020",
         "cover": "img/ViejasLocas/confinados.jpg",
         "year": 2020,
         "songs": [
@@ -5590,6 +5854,7 @@
   {
     "id": 18,
     "name": "Ciro y los Persas",
+    "pagina": "ciro-y-los-persas",
     "bio": "El Ritual continúa. Tras el parate de Los Piojos, Andrés Ciro Martínez formó Los Persas, demostrando que la mística seguía intacta. Llenando estadios como River y Vélez, Ciro mantuvo su lírica urbana y su rock con tintes de blues, funk y candombe.",
     "image": "img/Ciro/ciroylospersas.jpg",
     "topSongs": [
@@ -5600,6 +5865,7 @@
     "discography": [
       {
         "title": "Espejos",
+        "pagina": "espejos",
         "cover": "img/Ciro/espejos.jpg",
         "year": 2010,
         "songs": [
@@ -5622,6 +5888,7 @@
       },
       {
         "title": "27",
+        "pagina": "27",
         "cover": "img/Ciro/27.jpg",
         "year": 2012,
         "songs": [
@@ -5644,6 +5911,7 @@
       },
       {
         "title": "Qué placer verte otra vez (En Vivo)",
+        "pagina": "que-placer-verte-otra-vez-en-vivo",
         "cover": "img/Ciro/queplacer.jpg",
         "year": 2015,
         "songs": [
@@ -5683,6 +5951,7 @@
       },
       {
         "title": "Naranja Persa",
+        "pagina": "naranja-persa",
         "cover": "img/Ciro/naranjapersa.jpg",
         "year": 2016,
         "songs": [
@@ -5699,6 +5968,7 @@
       },
       {
         "title": "Naranja Persa 2",
+        "pagina": "naranja-persa-2",
         "cover": "img/Ciro/naranjapersa2.jpg",
         "year": 2018,
         "songs": [
@@ -5718,6 +5988,7 @@
       },
       {
         "title": "Ciro y los Persas en el Estadio de River (En Vivo)",
+        "pagina": "ciro-y-los-persas-en-el-estadio-de-river-en-vivo",
         "cover": "img/Ciro/river.jpg",
         "year": 2019,
         "songs": [
@@ -5745,6 +6016,7 @@
       },
       {
         "title": "Guerras (Un viaje en el tiempo)",
+        "pagina": "guerras-un-viaje-en-el-tiempo",
         "cover": "img/Ciro/guerreras.jpg",
         "year": 2020,
         "songs": [
@@ -5763,6 +6035,7 @@
       },
       {
         "title": "Sueños (Un viaje en el tiempo)",
+        "pagina": "suenos-un-viaje-en-el-tiempo",
         "cover": "img/Ciro/suenos.jpg",
         "year": 2022,
         "songs": [
@@ -5809,6 +6082,7 @@
   {
     "id": 19,
     "name": "Andrés Calamaro",
+    "pagina": "andres-calamaro",
     "bio": "El Salmón. Poeta, compositor y máquina de hacer canciones. Desde sus inicios en Los Abuelos de la Nada y Los Rodríguez hasta su monumental carrera solista, Calamaro escribió la banda sonora sentimental de varias generaciones. Su obra navega entre el rock, el pop, el tango y la crudeza emocional.",
     "image": "img/Calamaro/calamaro.jpg",
     "topSongs": [
@@ -5819,6 +6093,7 @@
     "discography": [
       {
         "title": "Hotel Calamaro",
+        "pagina": "hotel-calamaro",
         "cover": "img/Calamaro/hotel.jpg",
         "year": 1984,
         "songs": [
@@ -5837,6 +6112,7 @@
       },
       {
         "title": "Vida cruel",
+        "pagina": "vida-cruel",
         "cover": "img/Calamaro/vidacruel.jpg",
         "year": 1985,
         "songs": [
@@ -5854,6 +6130,7 @@
       },
       {
         "title": "Por mirarte",
+        "pagina": "por-mirarte",
         "cover": "img/Calamaro/pormirarte.jpg",
         "year": 1988,
         "songs": [
@@ -5876,6 +6153,7 @@
       },
       {
         "title": "Nadie sale vivo de aquí",
+        "pagina": "nadie-sale-vivo-de-aqui",
         "cover": "img/Calamaro/nadiesale.jpg",
         "year": 1989,
         "songs": [
@@ -5897,6 +6175,7 @@
       },
       {
         "title": "Grabaciones encontradas, Vol. 1",
+        "pagina": "grabaciones-encontradas-vol-1",
         "cover": "img/Calamaro/grabaciones1.jpg",
         "year": 1993,
         "songs": [
@@ -5923,6 +6202,7 @@
       },
       {
         "title": "Grabaciones encontradas, Vol. 2",
+        "pagina": "grabaciones-encontradas-vol-2",
         "cover": "img/Calamaro/grabaciones2.jpg",
         "year": 1996,
         "songs": [
@@ -5951,6 +6231,7 @@
       },
       {
         "title": "Alta Suciedad",
+        "pagina": "alta-suciedad",
         "cover": "img/Calamaro/altasuciedad.jpg",
         "year": 1997,
         "songs": [
@@ -5973,6 +6254,7 @@
       },
       {
         "title": "Las otras caras de Alta Suciedad",
+        "pagina": "las-otras-caras-de-alta-suciedad",
         "cover": "img/Calamaro/otrascaras.jpg",
         "year": 1998,
         "songs": [
@@ -5998,6 +6280,7 @@
       },
       {
         "title": "Honestidad Brutal",
+        "pagina": "honestidad-brutal",
         "cover": "img/Calamaro/honestidad.jpg",
         "year": 1999,
         "songs": [
@@ -6042,6 +6325,7 @@
       },
       {
         "title": "El Salmón",
+        "pagina": "el-salmon",
         "cover": "img/Calamaro/elsalmon.jpg",
         "year": 2000,
         "songs": [
@@ -6152,6 +6436,7 @@
       },
       {
         "title": "El Cantante",
+        "pagina": "el-cantante",
         "cover": "img/Calamaro/elcantante.jpg",
         "year": 2004,
         "songs": [
@@ -6171,6 +6456,7 @@
       },
       {
         "title": "El Regreso (En Vivo)",
+        "pagina": "el-regreso-en-vivo",
         "cover": "img/Calamaro/elregreso.jpg",
         "year": 2005,
         "songs": [
@@ -6199,6 +6485,7 @@
       },
       {
         "title": "Tinta roja",
+        "pagina": "tinta-roja",
         "cover": "img/Calamaro/tintaroja.jpg",
         "year": 2006,
         "songs": [
@@ -6216,6 +6503,7 @@
       },
       {
         "title": "El palacio de las flores",
+        "pagina": "el-palacio-de-las-flores",
         "cover": "img/Calamaro/elpalacio.jpg",
         "year": 2006,
         "songs": [
@@ -6240,6 +6528,7 @@
       },
       {
         "title": "Made in Argentina 2005 (En Vivo)",
+        "pagina": "made-in-argentina-2005-en-vivo",
         "cover": "img/Calamaro/madeinargentina.jpg",
         "year": 2006,
         "songs": [
@@ -6280,6 +6569,7 @@
       },
       {
         "title": "La lengua popular",
+        "pagina": "la-lengua-popular",
         "cover": "img/Calamaro/lalengua.jpg",
         "year": 2007,
         "songs": [
@@ -6299,6 +6589,7 @@
       },
       {
         "title": "Dos son multitud (con Fito & Fitipaldis, En Vivo)",
+        "pagina": "dos-son-multitud-con-fito-fitipaldis-en-vivo",
         "cover": "img/Calamaro/dossonmultitud.jpg",
         "year": 2008,
         "songs": [
@@ -6335,6 +6626,7 @@
       },
       {
         "title": "Andrés (Obras incompletas)",
+        "pagina": "andres-obras-incompletas",
         "cover": "img/Calamaro/obrasincompletas.jpg",
         "year": 2009,
         "songs": [
@@ -6450,6 +6742,7 @@
       },
       {
         "title": "On the Rock",
+        "pagina": "on-the-rock",
         "cover": "img/Calamaro/ontherock.jpg",
         "year": 2010,
         "songs": [
@@ -6469,6 +6762,7 @@
       },
       {
         "title": "On the Rock: Extras",
+        "pagina": "on-the-rock-extras",
         "cover": "img/Calamaro/ontherockextras.jpg",
         "year": 2010,
         "songs": [
@@ -6482,6 +6776,7 @@
       },
       {
         "title": "Salmonalipsis Now",
+        "pagina": "salmonalipsis-now",
         "cover": "img/Calamaro/salmonalipsis.jpg",
         "year": 2011,
         "songs": [
@@ -6543,6 +6838,7 @@
       },
       {
         "title": "Bohemio",
+        "pagina": "bohemio",
         "cover": "img/Calamaro/bohemio.jpg",
         "year": 2013,
         "songs": [
@@ -6560,6 +6856,7 @@
       },
       {
         "title": "Pura sangre (En Vivo)",
+        "pagina": "pura-sangre-en-vivo",
         "cover": "img/Calamaro/purasangre.jpg",
         "year": 2014,
         "songs": [
@@ -6605,6 +6902,7 @@
       },
       {
         "title": "Jamón del medio (En Vivo)",
+        "pagina": "jamon-del-medio-en-vivo",
         "cover": "img/Calamaro/jamondelmedio.jpg",
         "year": 2014,
         "songs": [
@@ -6628,6 +6926,7 @@
       },
       {
         "title": "Hijos del pueblo (con Bunbury, En Vivo)",
+        "pagina": "hijos-del-pueblo-con-bunbury-en-vivo",
         "cover": "img/Calamaro/hijosdelpueblo.jpg",
         "year": 2015,
         "songs": [
@@ -6645,6 +6944,7 @@
       },
       {
         "title": "Romaphonic Sessions",
+        "pagina": "romaphonic-sessions",
         "cover": "img/Calamaro/romaphonic.jpg",
         "year": 2016,
         "songs": [
@@ -6662,6 +6962,7 @@
       },
       {
         "title": "Volumen 11",
+        "pagina": "volumen-11",
         "cover": "img/Calamaro/volumen11.jpg",
         "year": 2016,
         "songs": [
@@ -6688,6 +6989,7 @@
       },
       {
         "title": "Cargar la suerte",
+        "pagina": "cargar-la-suerte",
         "cover": "img/Calamaro/cargar.jpg",
         "year": 2018,
         "songs": [
@@ -6707,6 +7009,7 @@
       },
       {
         "title": "Dios los cría",
+        "pagina": "dios-los-cria",
         "cover": "img/Calamaro/diosloscria.jpg",
         "year": 2021,
         "songs": [
@@ -6729,6 +7032,7 @@
       },
       {
         "title": "Honestidad Brutal Extra Brut",
+        "pagina": "honestidad-brutal-extra-brut",
         "cover": "img/Calamaro/extrabrut.jpg",
         "year": 2022,
         "songs": [
@@ -6835,6 +7139,7 @@
       },
       {
         "title": "Razzmatazz (En Vivo)",
+        "pagina": "razzmatazz-en-vivo",
         "cover": "img/Calamaro/razzmatazz.jpg",
         "year": 2023,
         "songs": [
@@ -6893,6 +7198,7 @@
   {
     "id": 20,
     "name": "Fito Páez",
+    "pagina": "fito-paez",
     "bio": "El trovador del rock argentino. Nacido en Rosario, Rodolfo Páez transformó la tragedia en arte. Hizo el disco más vendido de la historia del rock nacional ('El amor después del amor') y su obra, marcada por el piano, la sangre y la melancolía, es la banda sonora de millones de vidas.",
     "image": "img/Fito/fitopaez.jpg",
     "topSongs": [
@@ -6903,6 +7209,7 @@
     "discography": [
       {
         "title": "Del 63",
+        "pagina": "del-63",
         "cover": "img/Fito/del63.jpg",
         "year": 1984,
         "songs": [
@@ -6919,6 +7226,7 @@
       },
       {
         "title": "Giros",
+        "pagina": "giros",
         "cover": "img/Fito/giros.jpg",
         "year": 1985,
         "songs": [
@@ -6935,6 +7243,7 @@
       },
       {
         "title": "La la la (con Luis Alberto Spinetta)",
+        "pagina": "la-la-la-con-luis-alberto-spinetta",
         "cover": "img/Fito/lalala.jpg",
         "year": 1986,
         "songs": [
@@ -6962,6 +7271,7 @@
       },
       {
         "title": "Ciudad de pobres corazones",
+        "pagina": "ciudad-de-pobres-corazones",
         "cover": "img/Fito/ciudad.jpg",
         "year": 1987,
         "songs": [
@@ -6980,6 +7290,7 @@
       },
       {
         "title": "Ey!",
+        "pagina": "ey",
         "cover": "img/Fito/ey.jpg",
         "year": 1988,
         "songs": [
@@ -6996,6 +7307,7 @@
       },
       {
         "title": "Tercer mundo",
+        "pagina": "tercer-mundo",
         "cover": "img/Fito/tercermundo.jpg",
         "year": 1990,
         "songs": [
@@ -7013,6 +7325,7 @@
       },
       {
         "title": "Crónica",
+        "pagina": "cronica",
         "cover": "img/Fito/cronica.jpg",
         "year": 1990,
         "songs": [
@@ -7034,6 +7347,7 @@
       },
       {
         "title": "El amor después del amor",
+        "pagina": "el-amor-despues-del-amor",
         "cover": "img/Fito/elamor.jpg",
         "year": 1992,
         "songs": [
@@ -7055,6 +7369,7 @@
       },
       {
         "title": "Circo Beat",
+        "pagina": "circo-beat",
         "cover": "img/Fito/circobeat.jpg",
         "year": 1994,
         "songs": [
@@ -7075,6 +7390,7 @@
       },
       {
         "title": "Euforia (En Vivo)",
+        "pagina": "euforia-en-vivo",
         "cover": "img/Fito/euforia.jpg",
         "year": 1996,
         "songs": [
@@ -7098,6 +7414,7 @@
       },
       {
         "title": "Enemigos íntimos (con Joaquín Sabina)",
+        "pagina": "enemigos-intimos-con-joaquin-sabina",
         "cover": "img/Fito/enemigosintimos.jpg",
         "year": 1998,
         "songs": [
@@ -7119,6 +7436,7 @@
       },
       {
         "title": "Abre",
+        "pagina": "abre",
         "cover": "img/Fito/abre.jpg",
         "year": 1999,
         "songs": [
@@ -7138,6 +7456,7 @@
       },
       {
         "title": "Rey Sol",
+        "pagina": "rey-sol",
         "cover": "img/Fito/reysol.jpg",
         "year": 2000,
         "songs": [
@@ -7158,6 +7477,7 @@
       },
       {
         "title": "Naturaleza sangre",
+        "pagina": "naturaleza-sangre",
         "cover": "img/Fito/naturaleza.jpg",
         "year": 2003,
         "songs": [
@@ -7179,6 +7499,7 @@
       },
       {
         "title": "Mi vida con ellas (En Vivo)",
+        "pagina": "mi-vida-con-ellas-en-vivo",
         "cover": "img/Fito/mividaconellas.jpg",
         "year": 2004,
         "songs": [
@@ -7204,6 +7525,7 @@
       },
       {
         "title": "Moda y pueblo",
+        "pagina": "moda-y-pueblo",
         "cover": "img/Fito/modaypueblo.jpg",
         "year": 2005,
         "songs": [
@@ -7221,6 +7543,7 @@
       },
       {
         "title": "El mundo cabe en una canción",
+        "pagina": "el-mundo-cabe-en-una-cancion",
         "cover": "img/Fito/elmundocabe.jpg",
         "year": 2006,
         "songs": [
@@ -7240,6 +7563,7 @@
       },
       {
         "title": "Rodolfo",
+        "pagina": "rodolfo",
         "cover": "img/Fito/rodolfo.jpg",
         "year": 2007,
         "songs": [
@@ -7259,6 +7583,7 @@
       },
       {
         "title": "No sé si es Baires o Madrid (En Vivo)",
+        "pagina": "no-se-si-es-baires-o-madrid-en-vivo",
         "cover": "img/Fito/baires.jpg",
         "year": 2008,
         "songs": [
@@ -7282,6 +7607,7 @@
       },
       {
         "title": "Confiá",
+        "pagina": "confia",
         "cover": "img/Fito/confia.jpg",
         "year": 2010,
         "songs": [
@@ -7301,6 +7627,7 @@
       },
       {
         "title": "Canciones para aliens",
+        "pagina": "canciones-para-aliens",
         "cover": "img/Fito/aliens.jpg",
         "year": 2011,
         "songs": [
@@ -7322,6 +7649,7 @@
       },
       {
         "title": "El sacrificio",
+        "pagina": "el-sacrificio",
         "cover": "img/Fito/elsacrificio.jpg",
         "year": 2013,
         "songs": [
@@ -7339,6 +7667,7 @@
       },
       {
         "title": "Dreaming Rosario",
+        "pagina": "dreaming-rosario",
         "cover": "img/Fito/dreamingrosario.jpg",
         "year": 2013,
         "songs": [
@@ -7356,6 +7685,7 @@
       },
       {
         "title": "Yo te amo",
+        "pagina": "yo-te-amo",
         "cover": "img/Fito/yoteamo.jpg",
         "year": 2013,
         "songs": [
@@ -7374,6 +7704,7 @@
       },
       {
         "title": "Rock and Roll Revolution",
+        "pagina": "rock-and-roll-revolution",
         "cover": "img/Fito/rockandrollrevolution.jpg",
         "year": 2014,
         "songs": [
@@ -7392,6 +7723,7 @@
       },
       {
         "title": "Locura total (con Moska)",
+        "pagina": "locura-total-con-moska",
         "cover": "img/Fito/locuratotal.jpg",
         "year": 2015,
         "songs": [
@@ -7411,6 +7743,7 @@
       },
       {
         "title": "La ciudad liberada",
+        "pagina": "la-ciudad-liberada",
         "cover": "img/Fito/laciudadliberada.jpg",
         "year": 2017,
         "songs": [
@@ -7436,6 +7769,7 @@
       },
       {
         "title": "Camino sinuoso (Banda de sonido)",
+        "pagina": "camino-sinuoso-banda-de-sonido",
         "cover": "img/Fito/caminosinuoso.jpg",
         "year": 2018,
         "songs": [
@@ -7467,6 +7801,7 @@
       },
       {
         "title": "La conquista del espacio",
+        "pagina": "la-conquista-del-espacio",
         "cover": "img/Fito/laconquista.jpg",
         "year": 2020,
         "songs": [
@@ -7483,6 +7818,7 @@
       },
       {
         "title": "Los años salvajes",
+        "pagina": "los-anios-salvajes",
         "cover": "img/Fito/anossalvajes.jpg",
         "year": 2021,
         "songs": [
@@ -7500,6 +7836,7 @@
       },
       {
         "title": "Futurología Arlt",
+        "pagina": "futurologia-arlt",
         "cover": "img/Fito/futurologiaarlt.jpg",
         "year": 2022,
         "songs": [
@@ -7529,6 +7866,7 @@
       },
       {
         "title": "The Golden Light",
+        "pagina": "the-golden-light",
         "cover": "img/Fito/thegoldenlight.jpg",
         "year": 2022,
         "songs": [
@@ -7545,6 +7883,7 @@
       },
       {
         "title": "Novela",
+        "pagina": "novela",
         "cover": "img/Fito/novela.jpg",
         "year": 2025,
         "songs": [
@@ -7577,6 +7916,7 @@
       },
       {
         "title": "Shine",
+        "pagina": "shine",
         "cover": "img/Fito/shine.jpg",
         "year": 2026,
         "songs": [
@@ -7625,6 +7965,7 @@
   {
     "id": 21,
     "name": "La Vela Puerca",
+    "pagina": "la-vela-puerca",
     "bio": "Desde Uruguay con corazón argentino. Sebastián Teysera y Sebastián Cebreiro lideran esta banda que fusiona rock, ska y reggae con una identidad rioplatense única. Sus recitales son verdaderas fiestas de 'agite' y sus letras himnos de resistencia y amistad.",
     "image": "img/LaVela/lavelapuerca.jpg",
     "topSongs": [
@@ -7635,6 +7976,7 @@
     "discography": [
       {
         "title": "Deskarado",
+        "pagina": "deskarado",
         "cover": "img/LaVela/deskarado.jpg",
         "year": 1998,
         "songs": [
@@ -7655,6 +7997,7 @@
       },
       {
         "title": "De bichos y flores",
+        "pagina": "de-bichos-y-flores",
         "cover": "img/LaVela/debichos.jpg",
         "year": 2001,
         "songs": [
@@ -7675,6 +8018,7 @@
       },
       {
         "title": "A contraluz",
+        "pagina": "a-contraluz",
         "cover": "img/LaVela/acontraluz.jpg",
         "year": 2004,
         "songs": [
@@ -7696,6 +8040,7 @@
       },
       {
         "title": "El impulso",
+        "pagina": "el-impulso",
         "cover": "img/LaVela/elimpulso.jpg",
         "year": 2007,
         "songs": [
@@ -7716,6 +8061,7 @@
       },
       {
         "title": "Normalmente anormal (En Vivo)",
+        "pagina": "normalmente-anormal-en-vivo",
         "cover": "img/LaVela/normalmenteanormal.jpg",
         "year": 2009,
         "songs": [
@@ -7744,6 +8090,7 @@
       },
       {
         "title": "Piel y hueso",
+        "pagina": "piel-y-hueso",
         "cover": "img/LaVela/pielyhueso.jpg",
         "year": 2011,
         "songs": [
@@ -7769,6 +8116,7 @@
       },
       {
         "title": "Uno para todos (En Vivo)",
+        "pagina": "uno-para-todos-en-vivo",
         "cover": "img/LaVela/unoparatodos.jpg",
         "year": 2014,
         "songs": [
@@ -7802,6 +8150,7 @@
       },
       {
         "title": "Érase...",
+        "pagina": "erase",
         "cover": "img/LaVela/erase.jpg",
         "year": 2014,
         "songs": [
@@ -7825,6 +8174,7 @@
       },
       {
         "title": "Festejar para sobrevivir (En Vivo)",
+        "pagina": "festejar-para-sobrevivir-en-vivo",
         "cover": "img/LaVela/festejar.jpg",
         "year": 2017,
         "songs": [
@@ -7860,6 +8210,7 @@
       },
       {
         "title": "Destilar",
+        "pagina": "destilar",
         "cover": "img/LaVela/destilar.jpg",
         "year": 2018,
         "songs": [
@@ -7880,6 +8231,7 @@
       },
       {
         "title": "Discopático",
+        "pagina": "discopatico",
         "cover": "img/LaVela/discopatico.jpg",
         "year": 2022,
         "songs": [
@@ -7927,6 +8279,7 @@
   {
     "id": 22,
     "name": "Los Abuelos de la Nada",
+    "pagina": "los-abuelos-de-la-nada",
     "bio": "Pop, alegría y poesía sofisticada. Liderados por el mítico Miguel Abuelo, reunieron un 'dream team' (Calamaro, Melingo, Cachorro López) que inyectó funk, new wave y ritmo bailable al rock argentino de la primavera democrática. Sus canciones son clásicos absolutos de nuestra música.",
     "image": "img/Abuelos/losabuelosdelanada.jpg",
     "topSongs": [
@@ -7937,6 +8290,7 @@
     "discography": [
       {
         "title": "Los simples",
+        "pagina": "los-simples",
         "cover": "img/Abuelos/lossimples.jpg",
         "year": 1968,
         "songs": [
@@ -7948,6 +8302,7 @@
       },
       {
         "title": "Los Abuelos de la Nada",
+        "pagina": "los-abuelos-de-la-nada",
         "cover": "img/Abuelos/losabuelos1.jpg",
         "year": 1982,
         "songs": [
@@ -7966,6 +8321,7 @@
       },
       {
         "title": "Vasos y besos",
+        "pagina": "vasos-y-besos",
         "cover": "img/Abuelos/vasosybesos.jpg",
         "year": 1983,
         "songs": [
@@ -7984,6 +8340,7 @@
       },
       {
         "title": "Himno de mi corazón",
+        "pagina": "himno-de-mi-corazon",
         "cover": "img/Abuelos/himno.jpg",
         "year": 1984,
         "songs": [
@@ -8001,6 +8358,7 @@
       },
       {
         "title": "Los Abuelos en el Ópera (En Vivo)",
+        "pagina": "los-abuelos-en-el-opera-en-vivo",
         "cover": "img/Abuelos/opera.jpg",
         "year": 1985,
         "songs": [
@@ -8020,6 +8378,7 @@
       },
       {
         "title": "Cosas mías",
+        "pagina": "cosas-mias",
         "cover": "img/Abuelos/cosasmias.jpg",
         "year": 1986,
         "songs": [
@@ -8037,6 +8396,7 @@
       },
       {
         "title": "Los Abuelos de la Nada y amigos",
+        "pagina": "los-abuelos-de-la-nada-y-amigos",
         "cover": "img/Abuelos/yamigos.jpg",
         "year": 2021,
         "songs": [
@@ -8083,6 +8443,7 @@
   {
     "id": 23,
     "name": "Mancha de Rolando",
+    "pagina": "mancha-de-rolando",
     "bio": "Rock de ruta y canción. Nacidos en Avellaneda, supieron construir melodías simples pero contundentes que se metieron en el inconsciente colectivo argentino. Con 'Arde la ciudad' rompieron fronteras y se establecieron como una banda clásica de festivales y radios.",
     "image": "img/Mancha/manchaderolando.jpg",
     "topSongs": [
@@ -8093,6 +8454,7 @@
     "discography": [
       {
         "title": "El coctel del tío Pupi",
+        "pagina": "el-coctel-del-tio-pupi",
         "cover": "img/Mancha/eltiopupi.jpg",
         "year": 1994,
         "songs": [
@@ -8108,6 +8470,7 @@
       },
       {
         "title": "La ley del gomero",
+        "pagina": "la-ley-del-gomero",
         "cover": "img/Mancha/laleydelgomero.jpg",
         "year": 1996,
         "songs": [
@@ -8127,6 +8490,7 @@
       },
       {
         "title": "Cabaña Ederly",
+        "pagina": "cabana-ederly",
         "cover": "img/Mancha/cabana.jpg",
         "year": 1998,
         "songs": [
@@ -8148,6 +8512,7 @@
       },
       {
         "title": "Cintas mágicas",
+        "pagina": "cintas-magicas",
         "cover": "img/Mancha/cintasmagicas.jpg",
         "year": 1999,
         "songs": [
@@ -8162,6 +8527,7 @@
       },
       {
         "title": "Animal Humano",
+        "pagina": "animal-humano",
         "cover": "img/Mancha/animalhumano.jpg",
         "year": 2000,
         "songs": [
@@ -8179,6 +8545,7 @@
       },
       {
         "title": "Juego de locos",
+        "pagina": "juego-de-locos",
         "cover": "img/Mancha/juegodelocos.jpg",
         "year": 2002,
         "songs": [
@@ -8199,6 +8566,7 @@
       },
       {
         "title": "Cintas mágicas, Vol. II",
+        "pagina": "cintas-magicas-vol-ii",
         "cover": "img/Mancha/cintasmagicas2.jpg",
         "year": 2003,
         "songs": [
@@ -8216,6 +8584,7 @@
       },
       {
         "title": "Viaje",
+        "pagina": "viaje",
         "cover": "img/Mancha/viaje.jpg",
         "year": 2004,
         "songs": [
@@ -8234,6 +8603,7 @@
       },
       {
         "title": "Espíritu",
+        "pagina": "espiritu",
         "cover": "img/Mancha/espiritu.jpg",
         "year": 2006,
         "songs": [
@@ -8253,6 +8623,7 @@
       },
       {
         "title": "Viviré viajando (En Vivo)",
+        "pagina": "vivire-viajando-en-vivo",
         "cover": "img/Mancha/vivireviajando.jpg",
         "year": 2008,
         "songs": [
@@ -8278,6 +8649,7 @@
       },
       {
         "title": "A cielo abierto",
+        "pagina": "a-cielo-abierto",
         "cover": "img/Mancha/acieloabierto.jpg",
         "year": 2009,
         "songs": [
@@ -8298,6 +8670,7 @@
       },
       {
         "title": "Los Libres",
+        "pagina": "los-libres",
         "cover": "img/Mancha/loslibres.jpg",
         "year": 2012,
         "songs": [
@@ -8321,6 +8694,7 @@
       },
       {
         "title": "Hielofuego",
+        "pagina": "hielofuego",
         "cover": "img/Mancha/hielofuego.jpg",
         "year": 2014,
         "songs": [
@@ -8347,6 +8721,7 @@
       },
       {
         "title": "Venceremos",
+        "pagina": "venceremos",
         "cover": "img/Mancha/venceremos.jpg",
         "year": 2016,
         "songs": [
@@ -8367,6 +8742,7 @@
       },
       {
         "title": "Bala de plata",
+        "pagina": "bala-de-plata",
         "cover": "img/Mancha/baladeplata.jpg",
         "year": 2018,
         "songs": [
@@ -8390,6 +8766,7 @@
       },
       {
         "title": "La Revolución de la Alegría",
+        "pagina": "la-revolucion-de-la-alegria",
         "cover": "img/Mancha/revolucion.jpg",
         "year": 2020,
         "songs": [
@@ -8407,6 +8784,7 @@
       },
       {
         "title": "Cintas mágicas, Vol. III",
+        "pagina": "cintas-magicas-vol-iii",
         "cover": "img/Mancha/cintasmagicas3.jpg",
         "year": 2022,
         "songs": [
@@ -8418,6 +8796,7 @@
       },
       {
         "title": "Viaje 20 años",
+        "pagina": "viaje-20-anios",
         "cover": "img/Mancha/viaje20.jpg",
         "year": 2026,
         "songs": [
@@ -8464,6 +8843,7 @@
   {
     "id": 24,
     "name": "La Renga",
+    "pagina": "la-renga",
     "bio": "El banquete. Rock pesado, autogestión y la convocatoria más fiel del país. Chizzo, Tete y Tanque construyeron, sin publicidad y boca a boca, la banda de rock más grande de la actualidad. Sus recitales son peregrinaciones masivas de 'Los Mismos de Siempre'.",
     "image": "img/LaRenga/larenga.jpg",
     "topSongs": [
@@ -8474,6 +8854,7 @@
     "discography": [
       {
         "title": "Esquivando charcos",
+        "pagina": "esquivando-charcos",
         "cover": "img/LaRenga/esquivando.jpg",
         "year": 1991,
         "songs": [
@@ -8490,6 +8871,7 @@
       },
       {
         "title": "A donde me lleva la vida...",
+        "pagina": "a-donde-me-lleva-la-vida",
         "cover": "img/LaRenga/adonde.jpg",
         "year": 1994,
         "songs": [
@@ -8508,6 +8890,7 @@
       },
       {
         "title": "Bailando en una pata (En Vivo)",
+        "pagina": "bailando-en-una-pata-en-vivo",
         "cover": "img/LaRenga/bailando.jpg",
         "year": 1995,
         "songs": [
@@ -8529,6 +8912,7 @@
       },
       {
         "title": "Despedazado por mil partes",
+        "pagina": "despedazado-por-mil-partes",
         "cover": "img/LaRenga/despedazado.jpg",
         "year": 1996,
         "songs": [
@@ -8547,6 +8931,7 @@
       },
       {
         "title": "La Renga (La Estrella)",
+        "pagina": "la-renga-la-estrella",
         "cover": "img/LaRenga/laestrella.jpg",
         "year": 1998,
         "songs": [
@@ -8565,6 +8950,7 @@
       },
       {
         "title": "La esquina del infinito",
+        "pagina": "la-esquina-del-infinito",
         "cover": "img/LaRenga/laesquina.jpg",
         "year": 2000,
         "songs": [
@@ -8584,6 +8970,7 @@
       },
       {
         "title": "Insoportablemente vivo (En Vivo)",
+        "pagina": "insoportablemente-vivo-en-vivo",
         "cover": "img/LaRenga/insoportablemente.jpg",
         "year": 2001,
         "songs": [
@@ -8622,6 +9009,7 @@
       },
       {
         "title": "Detonador de sueños",
+        "pagina": "detonador-de-suenos",
         "cover": "img/LaRenga/detonador.jpg",
         "year": 2003,
         "songs": [
@@ -8641,6 +9029,7 @@
       },
       {
         "title": "Truenotierra",
+        "pagina": "truenotierra",
         "cover": "img/LaRenga/truenotierra.jpg",
         "year": 2006,
         "songs": [
@@ -8665,6 +9054,7 @@
       },
       {
         "title": "En el ojo del huracán (En Vivo)",
+        "pagina": "en-el-ojo-del-huracan-en-vivo",
         "cover": "img/LaRenga/enelojo.jpg",
         "year": 2006,
         "songs": [
@@ -8694,6 +9084,7 @@
       },
       {
         "title": "Ruta 40",
+        "pagina": "ruta-40",
         "cover": "img/LaRenga/ruta40.jpg",
         "year": 2007,
         "songs": [
@@ -8706,6 +9097,7 @@
       },
       {
         "title": "Algún rayo",
+        "pagina": "algun-rayo",
         "cover": "img/LaRenga/algunrayo.jpg",
         "year": 2010,
         "songs": [
@@ -8725,6 +9117,7 @@
       },
       {
         "title": "Pesados vestigios",
+        "pagina": "pesados-vestigios",
         "cover": "img/LaRenga/pesados.jpg",
         "year": 2014,
         "songs": [
@@ -8743,6 +9136,7 @@
       },
       {
         "title": "Alejado de la red",
+        "pagina": "alejado-de-la-red",
         "cover": "img/LaRenga/alejado.jpg",
         "year": 2022,
         "songs": [
@@ -8759,6 +9153,7 @@
       },
       {
         "title": "Totalmente poseídos (Banda de sonido)",
+        "pagina": "totalmente-poseidos-banda-de-sonido",
         "cover": "img/LaRenga/totalmenteposeidos.jpg",
         "year": 2024,
         "songs": [
@@ -8810,6 +9205,7 @@
   {
     "id": 25,
     "name": "Ratones Paranoicos",
+    "pagina": "ratones-paranoicos",
     "bio": "Los Stones argentinos. Juanse y compañía trajeron el rock and roll puro, sucio y vicioso a la escena nacional. Con una estética y sonido inconfundiblemente stoniano, crearon himnos de la noche porteña como 'Rock del Gato', 'Vicio' y 'Sigue Girando'.",
     "image": "img/Ratones/ratonesparanoicos.jpg",
     "topSongs": [
@@ -8820,6 +9216,7 @@
     "discography": [
       {
         "title": "Ratones Paranoicos",
+        "pagina": "ratones-paranoicos-1986",
         "cover": "img/Ratones/ratones1.jpg",
         "year": 1986,
         "songs": [
@@ -8837,6 +9234,7 @@
       },
       {
         "title": "Los chicos quieren rock",
+        "pagina": "los-chicos-quieren-rock",
         "cover": "img/Ratones/loschicos.jpg",
         "year": 1988,
         "songs": [
@@ -8855,6 +9253,7 @@
       },
       {
         "title": "Furtivos",
+        "pagina": "furtivos",
         "cover": "img/Ratones/furtivos.jpg",
         "year": 1989,
         "songs": [
@@ -8873,6 +9272,7 @@
       },
       {
         "title": "Tómalo o déjalo",
+        "pagina": "tomalo-o-dejalo",
         "cover": "img/Ratones/tomalo.jpg",
         "year": 1990,
         "songs": [
@@ -8890,6 +9290,7 @@
       },
       {
         "title": "Fieras lunáticas",
+        "pagina": "fieras-lunaticas",
         "cover": "img/Ratones/fieras.jpg",
         "year": 1991,
         "songs": [
@@ -8908,6 +9309,7 @@
       },
       {
         "title": "Hecho en Memphis",
+        "pagina": "hecho-en-memphis",
         "cover": "img/Ratones/memphis.jpg",
         "year": 1993,
         "songs": [
@@ -8925,6 +9327,7 @@
       },
       {
         "title": "Éxtasis vivo (En Vivo)",
+        "pagina": "extasis-vivo-en-vivo",
         "cover": "img/Ratones/extasisvivo.jpg",
         "year": 1994,
         "songs": [
@@ -8945,6 +9348,7 @@
       },
       {
         "title": "Raros Ratones",
+        "pagina": "raros-ratones",
         "cover": "img/Ratones/rarosratones.jpg",
         "year": 1995,
         "songs": [
@@ -8961,6 +9365,7 @@
       },
       {
         "title": "Planeta Paranoico",
+        "pagina": "planeta-paranoico",
         "cover": "img/Ratones/planeta.jpg",
         "year": 1996,
         "songs": [
@@ -8980,6 +9385,7 @@
       },
       {
         "title": "MTV Unplugged (En Vivo)",
+        "pagina": "mtv-unplugged-en-vivo",
         "cover": "img/Ratones/unplugged.jpg",
         "year": 1998,
         "songs": [
@@ -9001,6 +9407,7 @@
       },
       {
         "title": "Electroshock",
+        "pagina": "electroshock",
         "cover": "img/Ratones/electroshock.jpg",
         "year": 1999,
         "songs": [
@@ -9022,6 +9429,7 @@
       },
       {
         "title": "Vivo Paranoico (En Vivo)",
+        "pagina": "vivo-paranoico-en-vivo",
         "cover": "img/Ratones/vivoparanoico.jpg",
         "year": 2000,
         "songs": [
@@ -9045,6 +9453,7 @@
       },
       {
         "title": "X 16",
+        "pagina": "x-16",
         "cover": "img/Ratones/x16.jpg",
         "year": 2000,
         "songs": [
@@ -9068,6 +9477,7 @@
       },
       {
         "title": "Antología",
+        "pagina": "antologia",
         "cover": "img/Ratones/antologia.jpg",
         "year": 2000,
         "songs": [
@@ -9087,6 +9497,7 @@
       },
       {
         "title": "Los chicos quieren más...",
+        "pagina": "los-chicos-quieren-mas",
         "cover": "img/Ratones/loschicosmas.jpg",
         "year": 2001,
         "songs": [
@@ -9108,6 +9519,7 @@
       },
       {
         "title": "Luna Paranoico (En Vivo)",
+        "pagina": "luna-paranoico-en-vivo",
         "cover": "img/Ratones/lunaparanoico.jpg",
         "year": 2002,
         "songs": [
@@ -9131,6 +9543,7 @@
       },
       {
         "title": "Enigma",
+        "pagina": "enigma",
         "cover": "img/Ratones/enigma.jpg",
         "year": 2003,
         "songs": [
@@ -9143,6 +9556,7 @@
       },
       {
         "title": "Girando",
+        "pagina": "girando",
         "cover": "img/Ratones/girando.jpg",
         "year": 2004,
         "songs": [
@@ -9162,6 +9576,7 @@
       },
       {
         "title": "Inyectado de rocanrol",
+        "pagina": "inyectado-de-rocanrol",
         "cover": "img/Ratones/inyectado.jpg",
         "year": 2006,
         "songs": [
@@ -9187,6 +9602,7 @@
       },
       {
         "title": "Ratones Paranoicos",
+        "pagina": "ratones-paranoicos-2009",
         "cover": "img/Ratones/homonimo2009.jpg",
         "year": 2009,
         "songs": [
@@ -9205,6 +9621,7 @@
       },
       {
         "title": "Caballos de noche vivos en el Hipódromo (En Vivo)",
+        "pagina": "caballos-de-noche-vivos-en-el-hipodromo-en-vivo",
         "cover": "img/Ratones/hipodromo.jpg",
         "year": 2017,
         "songs": [
@@ -9231,6 +9648,7 @@
       },
       {
         "title": "Materia prima",
+        "pagina": "materia-prima",
         "cover": "img/Ratones/materiaprima.jpg",
         "year": 2021,
         "songs": [
@@ -9271,6 +9689,7 @@
   {
     "id": 26,
     "name": "Estelares",
+    "pagina": "estelares",
     "bio": "La perfección de la canción pop melancólica. Manuel Moretti escribe himnos al desamor, a la soledad y a la esperanza con una pluma tanguera y melodías irresistibles. Estelares es la banda que mejor supo unir la canción popular con el rock sofisticado.",
     "image": "img/Estelares/estelares.jpg",
     "topSongs": [
@@ -9281,6 +9700,7 @@
     "discography": [
       {
         "title": "Extraño lugar",
+        "pagina": "extranio-lugar",
         "cover": "img/Estelares/extranolugar.jpg",
         "year": 1996,
         "songs": [
@@ -9300,6 +9720,7 @@
       },
       {
         "title": "Amantes suicidas",
+        "pagina": "amantes-suicidas",
         "cover": "img/Estelares/amantessuicidas.jpg",
         "year": 1998,
         "songs": [
@@ -9319,6 +9740,7 @@
       },
       {
         "title": "Ardimos",
+        "pagina": "ardimos",
         "cover": "img/Estelares/ardimos.jpg",
         "year": 2003,
         "songs": [
@@ -9341,6 +9763,7 @@
       },
       {
         "title": "Sistema nervioso central",
+        "pagina": "sistema-nervioso-central",
         "cover": "img/Estelares/sistema.jpg",
         "year": 2006,
         "songs": [
@@ -9362,6 +9785,7 @@
       },
       {
         "title": "Una temporada en el amor",
+        "pagina": "una-temporada-en-el-amor",
         "cover": "img/Estelares/temporada.jpg",
         "year": 2009,
         "songs": [
@@ -9383,6 +9807,7 @@
       },
       {
         "title": "El costado izquierdo",
+        "pagina": "el-costado-izquierdo",
         "cover": "img/Estelares/costado.jpg",
         "year": 2012,
         "songs": [
@@ -9403,6 +9828,7 @@
       },
       {
         "title": "Vivo Gran Rex (En Vivo)",
+        "pagina": "vivo-gran-rex-en-vivo",
         "cover": "img/Estelares/granrex.jpg",
         "year": 2014,
         "songs": [
@@ -9427,6 +9853,7 @@
       },
       {
         "title": "Las antenas",
+        "pagina": "las-antenas",
         "cover": "img/Estelares/antenas.jpg",
         "year": 2016,
         "songs": [
@@ -9449,6 +9876,7 @@
       },
       {
         "title": "Lados B, Episodio 1",
+        "pagina": "lados-b-episodio-1",
         "cover": "img/Estelares/ladosb.jpg",
         "year": 2017,
         "songs": [
@@ -9467,6 +9895,7 @@
       },
       {
         "title": "Las lunas",
+        "pagina": "las-lunas",
         "cover": "img/Estelares/laslunas.jpg",
         "year": 2019,
         "songs": [
@@ -9484,6 +9913,7 @@
       },
       {
         "title": "Un mar de soles rojos",
+        "pagina": "un-mar-de-soles-rojos",
         "cover": "img/Estelares/unmar.jpg",
         "year": 2022,
         "songs": [
@@ -9502,6 +9932,7 @@
       },
       {
         "title": "Los lobos",
+        "pagina": "los-lobos",
         "cover": "img/Estelares/loslobos.jpg",
         "year": 2025,
         "songs": [
@@ -9549,6 +9980,7 @@
   {
     "id": 27,
     "name": "Árbol",
+    "pagina": "arbol",
     "bio": "Hardcore, folklore y violines. Una mezcla explosiva y divertida del oeste del Gran Buenos Aires. Árbol rompió estructuras en los 2000 con sus armonías vocales perfectas y su capacidad de pasar del pogo furioso a la balada emotiva en segundos.",
     "image": "img/Arbol/arbol.jpg",
     "topSongs": [
@@ -9559,6 +9991,7 @@
     "discography": [
       {
         "title": "Jardín frenético",
+        "pagina": "jardin-frenetico",
         "cover": "img/Arbol/jardinfrenetico.jpg",
         "year": 1996,
         "songs": [
@@ -9578,6 +10011,7 @@
       },
       {
         "title": "Árbol",
+        "pagina": "arbol",
         "cover": "img/Arbol/homonimo1999.jpg",
         "year": 1999,
         "songs": [
@@ -9599,6 +10033,7 @@
       },
       {
         "title": "Chapusongs",
+        "pagina": "chapusongs",
         "cover": "img/Arbol/chapusongs.jpg",
         "year": 2002,
         "songs": [
@@ -9620,6 +10055,7 @@
       },
       {
         "title": "Guau!",
+        "pagina": "guau",
         "cover": "img/Arbol/guau.jpg",
         "year": 2004,
         "songs": [
@@ -9639,6 +10075,7 @@
       },
       {
         "title": "Miau! (En Vivo)",
+        "pagina": "miau-en-vivo",
         "cover": "img/Arbol/miau.jpg",
         "year": 2006,
         "songs": [
@@ -9665,6 +10102,7 @@
       },
       {
         "title": "Hormigas",
+        "pagina": "hormigas",
         "cover": "img/Arbol/hormigas.jpg",
         "year": 2007,
         "songs": [
@@ -9686,6 +10124,7 @@
       },
       {
         "title": "No me etiquetes",
+        "pagina": "no-me-etiquetes",
         "cover": "img/Arbol/nomeetiquetes.jpg",
         "year": 2009,
         "songs": [
@@ -9704,6 +10143,7 @@
       },
       {
         "title": "Hongo",
+        "pagina": "hongo",
         "cover": "img/Arbol/hongo.jpg",
         "year": 2022,
         "songs": [
@@ -9720,6 +10160,7 @@
       },
       {
         "title": "Árbol en Obras (En Vivo)",
+        "pagina": "arbol-en-obras-en-vivo",
         "cover": "img/Arbol/arbolenobras.jpg",
         "year": 2022,
         "songs": [
@@ -9749,6 +10190,7 @@
       },
       {
         "title": "Atemporal",
+        "pagina": "atemporal",
         "cover": "img/Arbol/atemporal.jpg",
         "year": 2026,
         "songs": [
@@ -9801,6 +10243,7 @@
       "Los Fundamentalistas del Aire Acondicionado",
       "El Indio Solari"
     ],
+    "pagina": "los-fundamentalistas",
     "bio": "La banda del Indio Solari. Tras el final de Los Redondos, Carlos 'El Indio' Solari formó esta orquesta de rock para dar vida a un sonido más complejo, oscuro y masivo. Lideran el fenómeno popular más grande de la música argentina, conocido como 'El pogo más grande del mundo'.",
     "image": "img/Fundamentalistas/fundamentalistas.jpg",
     "topSongs": [
@@ -9811,6 +10254,7 @@
     "discography": [
       {
         "title": "El tesoro de los inocentes (Bingo Fuel)",
+        "pagina": "el-tesoro-de-los-inocentes-bingo-fuel",
         "cover": "img/Fundamentalistas/eltesoro.jpg",
         "year": 2004,
         "songs": [
@@ -9832,6 +10276,7 @@
       },
       {
         "title": "Porco Rex",
+        "pagina": "porco-rex",
         "cover": "img/Fundamentalistas/porcorex.jpg",
         "year": 2007,
         "songs": [
@@ -9852,6 +10297,7 @@
       },
       {
         "title": "El perfume de la tempestad",
+        "pagina": "el-perfume-de-la-tempestad",
         "cover": "img/Fundamentalistas/elperfume.jpg",
         "year": 2010,
         "songs": [
@@ -9871,6 +10317,7 @@
       },
       {
         "title": "Pajaritos, bravos muchachitos",
+        "pagina": "pajaritos-bravos-muchachitos",
         "cover": "img/Fundamentalistas/pajaritos.jpg",
         "year": 2013,
         "songs": [
@@ -9890,6 +10337,7 @@
       },
       {
         "title": "En Concierto (En Vivo)",
+        "pagina": "en-concierto-en-vivo",
         "cover": "img/Fundamentalistas/enconcierto.jpg",
         "year": 2015,
         "songs": [
@@ -9921,6 +10369,7 @@
       },
       {
         "title": "El ruiseñor, el amor y la muerte",
+        "pagina": "el-ruisenor-el-amor-y-la-muerte",
         "cover": "img/Fundamentalistas/elruisenor.jpg",
         "year": 2018,
         "songs": [
@@ -9943,6 +10392,7 @@
       },
       {
         "title": "Desde los satélites (En Vivo)",
+        "pagina": "desde-los-satelites-en-vivo",
         "cover": "img/Fundamentalistas/satelites.jpg",
         "year": 2020,
         "songs": [
@@ -9986,6 +10436,7 @@
       },
       {
         "title": "A los pájaros (En Vivo)",
+        "pagina": "a-los-pajaros-en-vivo",
         "cover": "img/Fundamentalistas/alospajaros.jpg",
         "year": 2021,
         "songs": [
@@ -10025,6 +10476,7 @@
       },
       {
         "title": "La vuelta al condenado paraíso (En Vivo)",
+        "pagina": "la-vuelta-al-condenado-paraiso-en-vivo",
         "cover": "img/Fundamentalistas/condenadoparaiso.jpg",
         "year": 2024,
         "songs": [
@@ -10072,6 +10524,7 @@
   {
     "id": 29,
     "name": "Turf",
+    "pagina": "turf",
     "bio": "Joaquín Levinton y el rock de fiesta. Con una mezcla explosiva de britpop, rock clásico y humor, Turf creó verdaderos himnos de estadio. Sus estribillos pegadizos y su carisma inagotable los convirtieron en la banda sonora de la diversión y la noche porteña.",
     "image": "img/Turf/turf.jpg",
     "topSongs": [
@@ -10082,6 +10535,7 @@
     "discography": [
       {
         "title": "Una pila de vida",
+        "pagina": "una-pila-de-vida",
         "cover": "img/Turf/unapila.jpg",
         "year": 1997,
         "songs": [
@@ -10101,6 +10555,7 @@
       },
       {
         "title": "Siempre libre",
+        "pagina": "siempre-libre",
         "cover": "img/Turf/siemprelibre.jpg",
         "year": 1999,
         "songs": [
@@ -10121,6 +10576,7 @@
       },
       {
         "title": "Turfshow",
+        "pagina": "turfshow",
         "cover": "img/Turf/turfshow.jpg",
         "year": 2001,
         "songs": [
@@ -10140,6 +10596,7 @@
       },
       {
         "title": "Para mí, para vos",
+        "pagina": "para-mi-para-vos",
         "cover": "img/Turf/paramiparavos.jpg",
         "year": 2004,
         "songs": [
@@ -10160,6 +10617,7 @@
       },
       {
         "title": "Odisea",
+        "pagina": "odisea",
         "cover": "img/Turf/odisea.jpg",
         "year": 2017,
         "songs": [
@@ -10179,6 +10637,7 @@
       },
       {
         "title": "En vivo en el Teatro Ópera (En Vivo)",
+        "pagina": "en-vivo-en-el-teatro-opera-en-vivo",
         "cover": "img/Turf/envivo.jpg",
         "year": 2020,
         "songs": [
@@ -10202,6 +10661,7 @@
       },
       {
         "title": "Renacimiento",
+        "pagina": "renacimiento",
         "cover": "img/Turf/renacimiento.jpg",
         "year": 2023,
         "songs": [
@@ -10248,6 +10708,7 @@
   {
     "id": 30,
     "name": "Skay Beilinson",
+    "pagina": "skay-beilinson",
     "bio": "El corazón de Patricio Rey. Eduardo 'Skay' Beilinson, la guitarra y el alma musical de los Redondos, construyó una carrera solista impecable junto a Los Fakires. Su sonido es inconfundible: místico, oriental y rockero, manteniendo la esencia ricotera pero viajando hacia nuevos horizontes.",
     "image": "img/Skay/skaybeilinson.jpg",
     "topSongs": [
@@ -10258,6 +10719,7 @@
     "discography": [
       {
         "title": "A través del mar de los sargazos",
+        "pagina": "a-traves-del-mar-de-los-sargazos",
         "cover": "img/Skay/sargazos.jpg",
         "year": 2002,
         "songs": [
@@ -10278,6 +10740,7 @@
       },
       {
         "title": "Talismán",
+        "pagina": "talisman",
         "cover": "img/Skay/talisman.jpg",
         "year": 2004,
         "songs": [
@@ -10297,6 +10760,7 @@
       },
       {
         "title": "La marca de Caín",
+        "pagina": "la-marca-de-cain",
         "cover": "img/Skay/lamarca.jpg",
         "year": 2007,
         "songs": [
@@ -10314,6 +10778,7 @@
       },
       {
         "title": "¿Dónde vas?",
+        "pagina": "donde-vas",
         "cover": "img/Skay/dondevas.jpg",
         "year": 2010,
         "songs": [
@@ -10332,6 +10797,7 @@
       },
       {
         "title": "La luna hueca",
+        "pagina": "la-luna-hueca",
         "cover": "img/Skay/lalunahueca.jpg",
         "year": 2013,
         "songs": [
@@ -10349,6 +10815,7 @@
       },
       {
         "title": "El engranaje de cristal",
+        "pagina": "el-engranaje-de-cristal",
         "cover": "img/Skay/engranaje.jpg",
         "year": 2016,
         "songs": [
@@ -10366,6 +10833,7 @@
       },
       {
         "title": "En el corazón del laberinto",
+        "pagina": "en-el-corazon-del-laberinto",
         "cover": "img/Skay/laberinto.jpg",
         "year": 2019,
         "songs": [
@@ -10383,6 +10851,7 @@
       },
       {
         "title": "Espejismos",
+        "pagina": "espejismos",
         "cover": "img/Skay/espejismos.jpg",
         "year": 2023,
         "songs": [
@@ -10428,6 +10897,7 @@
   {
     "id": 31,
     "name": "Pescado Rabioso",
+    "pagina": "pescado-rabioso",
     "bio": "La cumbre creativa de Spinetta. Tras la ruptura de Almendra, el 'Flaco' formó este cuarteto de hard rock, blues y psicodelia. Aunque duró poco, dejó una huella imborrable con su sonido visceral y poético. Su disco 'Artaud' es considerado unánimemente la obra maestra del rock argentino.",
     "image": "img/Pescado/pescadorabioso.jpg",
     "topSongs": [
@@ -10438,6 +10908,7 @@
     "discography": [
       {
         "title": "Desatormentándonos",
+        "pagina": "desatormentandonos",
         "cover": "img/Pescado/desatormentandonos.jpg",
         "year": 1972,
         "songs": [
@@ -10453,6 +10924,7 @@
       },
       {
         "title": "Pescado 2",
+        "pagina": "pescado-2",
         "cover": "img/Pescado/pescado2.jpg",
         "year": 1973,
         "songs": [
@@ -10479,6 +10951,7 @@
       },
       {
         "title": "Artaud",
+        "pagina": "artaud",
         "cover": "img/Pescado/artaud.jpg",
         "year": 1973,
         "songs": [
@@ -10523,6 +10996,7 @@
   {
     "id": 32,
     "name": "Sui Generis",
+    "pagina": "sui-generis",
     "bio": "El comienzo de todo. Charly García y Nito Mestre formaron el dúo folk que le puso voz y sentimiento a la adolescencia de un país entero. Sus letras, entre la ingenuidad y la crítica social, y sus melodías perfectas, son el ABC del rock nacional.",
     "image": "img/SuiGeneris/suigeneris.jpg",
     "topSongs": [
@@ -10533,6 +11007,7 @@
     "discography": [
       {
         "title": "Vida",
+        "pagina": "vida",
         "cover": "img/SuiGeneris/vida.jpg",
         "year": 1972,
         "songs": [
@@ -10551,6 +11026,7 @@
       },
       {
         "title": "Confesiones de invierno",
+        "pagina": "confesiones-de-invierno",
         "cover": "img/SuiGeneris/confesiones.jpg",
         "year": 1973,
         "songs": [
@@ -10567,6 +11043,7 @@
       },
       {
         "title": "Alto en la torre",
+        "pagina": "alto-en-la-torre",
         "cover": "img/SuiGeneris/altoenlatorre.jpg",
         "year": 1974,
         "songs": [
@@ -10578,6 +11055,7 @@
       },
       {
         "title": "Pequeñas anécdotas sobre las instituciones",
+        "pagina": "pequenas-anecdotas-sobre-las-instituciones",
         "cover": "img/SuiGeneris/instituciones.jpg",
         "year": 1974,
         "songs": [
@@ -10596,6 +11074,7 @@
       },
       {
         "title": "Adiós Sui Géneris (En Vivo)",
+        "pagina": "adios-sui-generis-en-vivo",
         "cover": "img/SuiGeneris/adios.jpg",
         "year": 1975,
         "songs": [
@@ -10622,6 +11101,7 @@
       },
       {
         "title": "Adiós Sui Géneris, Vol. III (En Vivo)",
+        "pagina": "adios-sui-generis-vol-iii-en-vivo",
         "cover": "img/SuiGeneris/adios3.jpg",
         "year": 1996,
         "songs": [
@@ -10635,6 +11115,7 @@
       },
       {
         "title": "Sinfonías para adolescentes",
+        "pagina": "sinfonias-para-adolescentes",
         "cover": "img/SuiGeneris/sinfonias.jpg",
         "year": 2000,
         "songs": [
@@ -10661,6 +11142,7 @@
       },
       {
         "title": "Si - Detrás de las paredes (En Vivo)",
+        "pagina": "si-detras-de-las-paredes-en-vivo",
         "cover": "img/SuiGeneris/si.jpg",
         "year": 2001,
         "songs": [
@@ -10718,6 +11200,7 @@
   {
     "id": 33,
     "name": "Pier",
+    "pagina": "pier",
     "bio": "Rock y heroísmo. Los hermanos Ramiro y Agustín Cerezo lideran esta banda que tomó la posta de la mística ricotera en el nuevo milenio. Con letras épicas, guitarras distorsionadas y un público fiel ('Los pibes atentos'), se convirtieron en referentes ineludibles del rock barrial.",
     "image": "img/Pier/pier.jpg",
     "topSongs": [
@@ -10728,6 +11211,7 @@
     "discography": [
       {
         "title": "La Codiciada",
+        "pagina": "la-codiciada",
         "cover": "img/Pier/lacodiciada.jpg",
         "year": 1999,
         "songs": [
@@ -10745,6 +11229,7 @@
       },
       {
         "title": "El Fuego Sagrado",
+        "pagina": "el-fuego-sagrado",
         "cover": "img/Pier/elfuegosagrado.jpg",
         "year": 2000,
         "songs": [
@@ -10762,6 +11247,7 @@
       },
       {
         "title": "Gladiadores del Rock",
+        "pagina": "gladiadores-del-rock",
         "cover": "img/Pier/gladiadores.jpg",
         "year": 2001,
         "songs": [
@@ -10779,6 +11265,7 @@
       },
       {
         "title": "Seguir Latiendo",
+        "pagina": "seguir-latiendo",
         "cover": "img/Pier/seguirlatiendo.jpg",
         "year": 2004,
         "songs": [
@@ -10797,6 +11284,7 @@
       },
       {
         "title": "Alucinados como la primera vez (En Vivo)",
+        "pagina": "alucinados-como-la-primera-vez-en-vivo",
         "cover": "img/Pier/alucinados.jpg",
         "year": 2006,
         "songs": [
@@ -10819,6 +11307,7 @@
       },
       {
         "title": "Rock en Monsterland",
+        "pagina": "rock-en-monsterland",
         "cover": "img/Pier/monsterland.jpg",
         "year": 2007,
         "songs": [
@@ -10836,6 +11325,7 @@
       },
       {
         "title": "Popular Mística",
+        "pagina": "popular-mistica",
         "cover": "img/Pier/popularmistica.jpg",
         "year": 2009,
         "songs": [
@@ -10854,6 +11344,7 @@
       },
       {
         "title": "Desde las sombras (En Vivo)",
+        "pagina": "desde-las-sombras-en-vivo",
         "cover": "img/Pier/desdelassombras.jpg",
         "year": 2011,
         "songs": [
@@ -10877,6 +11368,7 @@
       },
       {
         "title": "Brindaremos",
+        "pagina": "brindaremos",
         "cover": "img/Pier/brindaremos.jpg",
         "year": 2014,
         "songs": [
@@ -10894,6 +11386,7 @@
       },
       {
         "title": "La emoción de la oveja negra",
+        "pagina": "la-emocion-de-la-oveja-negra",
         "cover": "img/Pier/ovejanegra.jpg",
         "year": 2018,
         "songs": [
@@ -10909,6 +11402,7 @@
       },
       {
         "title": "Flores de rock & roll",
+        "pagina": "flores-de-rock-roll",
         "cover": "img/Pier/floresderock.jpg",
         "year": 2020,
         "songs": [
@@ -10931,6 +11425,7 @@
       },
       {
         "title": "Conexión",
+        "pagina": "conexion",
         "cover": "img/Pier/conexion.jpg",
         "year": 2023,
         "songs": [
@@ -10974,6 +11469,7 @@
   {
     "id": 34,
     "name": "Los Tipitos",
+    "pagina": "los-tipitos",
     "bio": "Canciones que llegan al corazón. Del under de la peatonal a los grandes escenarios, Los Tipitos construyeron una carrera sólida basada en melodías beatle, armonías vocales y letras emotivas. Son los autores de algunos de los clásicos más grandes del pop-rock argentino de los 2000.",
     "image": "img/Tipitos/tipitos.jpg",
     "topSongs": [
@@ -10984,6 +11480,7 @@
     "discography": [
       {
         "title": "Los Tipitos (Primera Grabación)",
+        "pagina": "los-tipitos-primera-grabacion",
         "cover": "img/Tipitos/primeragrabacion.jpg",
         "year": 1996,
         "songs": [
@@ -11001,6 +11498,7 @@
       },
       {
         "title": "¿Quién va a garpar todo esto? (Vol. 1, En Vivo)",
+        "pagina": "quien-va-a-garpar-todo-esto-vol-1-en-vivo",
         "cover": "img/Tipitos/garpar1.jpg",
         "year": 1998,
         "songs": [
@@ -11018,6 +11516,7 @@
       },
       {
         "title": "Cocrouchis",
+        "pagina": "cocrouchis",
         "cover": "img/Tipitos/cocrouchis.jpg",
         "year": 1999,
         "songs": [
@@ -11037,6 +11536,7 @@
       },
       {
         "title": "Vintage",
+        "pagina": "vintage",
         "cover": "img/Tipitos/vintage.jpg",
         "year": 2001,
         "songs": [
@@ -11057,6 +11557,7 @@
       },
       {
         "title": "Contra los molinos",
+        "pagina": "contra-los-molinos",
         "cover": "img/Tipitos/contralosmolinos.jpg",
         "year": 2002,
         "songs": [
@@ -11076,6 +11577,7 @@
       },
       {
         "title": "¿Quién va a garpar todo esto? (Vol. 2, En Vivo)",
+        "pagina": "quien-va-a-garpar-todo-esto-vol-2-en-vivo",
         "cover": "img/Tipitos/garpar2.jpg",
         "year": 2002,
         "songs": [
@@ -11094,6 +11596,7 @@
       },
       {
         "title": "Armando Camaleón",
+        "pagina": "armando-camaleon",
         "cover": "img/Tipitos/armandocamaleon.jpg",
         "year": 2004,
         "songs": [
@@ -11113,6 +11616,7 @@
       },
       {
         "title": "Tipitorex (En Vivo)",
+        "pagina": "tipitorex-en-vivo",
         "cover": "img/Tipitos/tiporex.jpg",
         "year": 2006,
         "songs": [
@@ -11138,6 +11642,7 @@
       },
       {
         "title": "Tan Real",
+        "pagina": "tan-real",
         "cover": "img/Tipitos/tanreal.jpg",
         "year": 2007,
         "songs": [
@@ -11159,6 +11664,7 @@
       },
       {
         "title": "El Club de los Martes",
+        "pagina": "el-club-de-los-martes",
         "cover": "img/Tipitos/elclub.jpg",
         "year": 2010,
         "songs": [
@@ -11179,6 +11685,7 @@
       },
       {
         "title": "Push",
+        "pagina": "push",
         "cover": "img/Tipitos/push.jpg",
         "year": 2013,
         "songs": [
@@ -11200,6 +11707,7 @@
       },
       {
         "title": "Ojos Tremendos",
+        "pagina": "ojos-tremendos",
         "cover": "img/Tipitos/ojostremendos.jpg",
         "year": 2016,
         "songs": [
@@ -11220,6 +11728,7 @@
       },
       {
         "title": "Rock nacional",
+        "pagina": "rock-nacional",
         "cover": "img/Tipitos/rocknacional.jpg",
         "year": 2017,
         "songs": [
@@ -11239,6 +11748,7 @@
       },
       {
         "title": "De mi flor",
+        "pagina": "de-mi-flor",
         "cover": "img/Tipitos/demiflor.jpg",
         "year": 2019,
         "songs": [
@@ -11258,6 +11768,7 @@
       },
       {
         "title": "Días por venir",
+        "pagina": "dias-por-venir",
         "cover": "img/Tipitos/diasporvenir.jpg",
         "year": 2022,
         "songs": [
@@ -11276,6 +11787,7 @@
       },
       {
         "title": "Boludo",
+        "pagina": "boludo",
         "cover": "img/Tipitos/boludo.jpg",
         "year": 2026,
         "songs": [
@@ -11325,6 +11837,7 @@
   {
     "id": 35,
     "name": "Jóvenes Pordioseros",
+    "pagina": "jovenes-pordioseros",
     "bio": "Descontrolado rock and roll. Liderados por el carismático Toti Iglesias, encarnan la esencia más fiestera y barrial del rock stone. Sus shows son un ritual de banderas, sudor y estribillos gancheros que celebran la noche, el barrio y el desamor.",
     "image": "img/Pordioseros/pordioseros.jpg",
     "topSongs": [
@@ -11335,6 +11848,7 @@
     "discography": [
       {
         "title": "Probame",
+        "pagina": "probame",
         "cover": "img/Pordioseros/probame.jpg",
         "year": 2001,
         "songs": [
@@ -11356,6 +11870,7 @@
       },
       {
         "title": "Vicio",
+        "pagina": "vicio",
         "cover": "img/Pordioseros/vicio.jpg",
         "year": 2004,
         "songs": [
@@ -11379,6 +11894,7 @@
       },
       {
         "title": "Sangre",
+        "pagina": "sangre",
         "cover": "img/Pordioseros/sangre.jpg",
         "year": 2006,
         "songs": [
@@ -11403,6 +11919,7 @@
       },
       {
         "title": "Abstinencia",
+        "pagina": "abstinencia",
         "cover": "img/Pordioseros/abstinencia.jpg",
         "year": 2011,
         "songs": [
@@ -11422,6 +11939,7 @@
       },
       {
         "title": "Pánico",
+        "pagina": "panico",
         "cover": "img/Pordioseros/panico.jpg",
         "year": 2014,
         "songs": [
@@ -11441,6 +11959,7 @@
       },
       {
         "title": "Late",
+        "pagina": "late",
         "cover": "img/Pordioseros/late.jpg",
         "year": 2017,
         "songs": [
@@ -11461,6 +11980,7 @@
       },
       {
         "title": "Viva el Rock and Roll (En Vivo)",
+        "pagina": "viva-el-rock-and-roll-en-vivo",
         "cover": "img/Pordioseros/vivaelrock.jpg",
         "year": 2019,
         "songs": [
@@ -11523,6 +12043,7 @@
       "Ataque 77",
       "A77aque"
     ],
+    "pagina": "attaque-77",
     "bio": "Punk rock con sentimiento obrero. Nacidos a finales de los 80, pasaron del punk adolescente a convertirse en una de las bandas más grandes de Latinoamérica. Con himnos como 'Hacelo por mí' y 'Arrancacorazones', sus canciones atravesaron generaciones y clases sociales.",
     "image": "img/Attaque/attaque77.jpg",
     "topSongs": [
@@ -11533,6 +12054,7 @@
     "discography": [
       {
         "title": "Dulce Navidad",
+        "pagina": "dulce-navidad",
         "cover": "img/Attaque/dulcenavidad.jpg",
         "year": 1989,
         "songs": [
@@ -11547,6 +12069,7 @@
       },
       {
         "title": "El cielo puede esperar",
+        "pagina": "el-cielo-puede-esperar",
         "cover": "img/Attaque/elcielo.jpg",
         "year": 1990,
         "songs": [
@@ -11564,6 +12087,7 @@
       },
       {
         "title": "Rabioso! La pesadilla recién comienza (En Vivo)",
+        "pagina": "rabioso-la-pesadilla-recien-comienza-en-vivo",
         "cover": "img/Attaque/rabioso.jpg",
         "year": 1991,
         "songs": [
@@ -11579,6 +12103,7 @@
       },
       {
         "title": "Ángeles caídos",
+        "pagina": "angeles-caidos",
         "cover": "img/Attaque/angelescaidos.jpg",
         "year": 1992,
         "songs": [
@@ -11597,6 +12122,7 @@
       },
       {
         "title": "89/92",
+        "pagina": "89-92",
         "cover": "img/Attaque/8992.jpg",
         "year": 1992,
         "songs": [
@@ -11617,6 +12143,7 @@
       },
       {
         "title": "Todo está al revés",
+        "pagina": "todo-esta-al-reves",
         "cover": "img/Attaque/todoestaalreves.jpg",
         "year": 1994,
         "songs": [
@@ -11637,6 +12164,7 @@
       },
       {
         "title": "Amén!",
+        "pagina": "amen",
         "cover": "img/Attaque/amen.jpg",
         "year": 1995,
         "songs": [
@@ -11660,6 +12188,7 @@
       },
       {
         "title": "Un día perfecto (U.D.P)",
+        "pagina": "un-dia-perfecto-u-d-p",
         "cover": "img/Attaque/undia.jpg",
         "year": 1997,
         "songs": [
@@ -11682,6 +12211,7 @@
       },
       {
         "title": "Otras Canciones",
+        "pagina": "otras-canciones",
         "cover": "img/Attaque/otrascanciones.jpg",
         "year": 1998,
         "songs": [
@@ -11706,6 +12236,7 @@
       },
       {
         "title": "Radio Insomnio",
+        "pagina": "radio-insomnio",
         "cover": "img/Attaque/radioinsomnio.jpg",
         "year": 2000,
         "songs": [
@@ -11729,6 +12260,7 @@
       },
       {
         "title": "Trapos (En Vivo)",
+        "pagina": "trapos-en-vivo",
         "cover": "img/Attaque/trapos.jpg",
         "year": 2001,
         "songs": [
@@ -11759,6 +12291,7 @@
       },
       {
         "title": "Amateur",
+        "pagina": "amateur",
         "cover": "img/Attaque/amateur.jpg",
         "year": 2002,
         "songs": [
@@ -11790,6 +12323,7 @@
       },
       {
         "title": "Antihumano",
+        "pagina": "antihumano",
         "cover": "img/Attaque/antihumano.jpg",
         "year": 2003,
         "songs": [
@@ -11815,6 +12349,7 @@
       },
       {
         "title": "Pirotecnia autorizada",
+        "pagina": "pirotecnia-autorizada",
         "cover": "img/Attaque/pirotecnia.jpg",
         "year": 2006,
         "songs": [
@@ -11825,6 +12360,7 @@
       },
       {
         "title": "Karmagedon",
+        "pagina": "karmagedon",
         "cover": "img/Attaque/karmagedon.jpg",
         "year": 2007,
         "songs": [
@@ -11849,6 +12385,7 @@
       },
       {
         "title": "Estallar",
+        "pagina": "estallar",
         "cover": "img/Attaque/estallar.jpg",
         "year": 2009,
         "songs": [
@@ -11872,6 +12409,7 @@
       },
       {
         "title": "Acústico en el Teatro Ópera (En Vivo)",
+        "pagina": "acustico-en-el-teatro-opera-en-vivo",
         "cover": "img/Attaque/acustico.jpg",
         "year": 2012,
         "songs": [
@@ -11897,6 +12435,7 @@
       },
       {
         "title": "Triángulo de Fuerza",
+        "pagina": "triangulo-de-fuerza",
         "cover": "img/Attaque/triangulo.jpg",
         "year": 2019,
         "songs": [
@@ -11944,6 +12483,7 @@
   {
     "id": 37,
     "name": "La Grecia",
+    "pagina": "la-grecia",
     "bio": "Rock and roll clásico en manos de una generación nueva. Cinco músicos de Buenos Aires con las guitarras al frente, raíces de blues, boogie y punk, y shows de puro pogo. Nacieron en 2022 y en 2026 agotaron el Teatro Vorterix.",
     "image": "img/LaGrecia/lagrecia.jpg",
     "topSongs": [
@@ -11954,6 +12494,7 @@
     "discography": [
       {
         "title": "La Grecia",
+        "pagina": "la-grecia",
         "cover": "img/LaGrecia/homonimo.jpg",
         "year": 2024,
         "songs": [
@@ -11968,6 +12509,7 @@
       },
       {
         "title": "Lady Garrón",
+        "pagina": "lady-garron",
         "cover": "img/LaGrecia/ladygarron.jpg",
         "year": 2025,
         "songs": [
@@ -11984,6 +12526,7 @@
       },
       {
         "title": "En Vivo Niceto Club",
+        "pagina": "en-vivo-niceto-club",
         "cover": "img/LaGrecia/niceto.jpg",
         "year": 2026,
         "songs": [
@@ -12045,6 +12588,7 @@
       "4teto de Nos",
       "CDN"
     ],
+    "pagina": "el-cuarteto-de-nos",
     "bio": "Canciones que son cuentos: personajes incómodos, humor negro y una lengua rapidísima. Nacieron en Montevideo como un juego entre hermanos, escandalizaron al Uruguay de los 90 y con «Raro» conquistaron el resto del continente.",
     "image": "img/CuartetoDeNos/cuartetodenos.jpg",
     "topSongs": [
@@ -12055,6 +12599,7 @@
     "discography": [
       {
         "title": "Alberto Wolf y el Cuarteto de Nos",
+        "pagina": "alberto-wolf-y-el-cuarteto-de-nos",
         "cover": "img/CuartetoDeNos/albertowolf.jpg",
         "year": 1984,
         "songs": [
@@ -12074,6 +12619,7 @@
       },
       {
         "title": "Soy una arveja",
+        "pagina": "soy-una-arveja",
         "cover": "img/CuartetoDeNos/arveja.jpg",
         "year": 1987,
         "songs": [
@@ -12095,6 +12641,7 @@
       },
       {
         "title": "Emilio García",
+        "pagina": "emilio-garcia",
         "cover": "img/CuartetoDeNos/emiliogarcia.jpg",
         "year": 1988,
         "songs": [
@@ -12114,6 +12661,7 @@
       },
       {
         "title": "Canciones del corazón",
+        "pagina": "canciones-del-corazon",
         "cover": "img/CuartetoDeNos/corazon.jpg",
         "year": 1991,
         "songs": [
@@ -12131,6 +12679,7 @@
       },
       {
         "title": "Otra Navidad en las trincheras",
+        "pagina": "otra-navidad-en-las-trincheras",
         "cover": "img/CuartetoDeNos/navidad.jpg",
         "year": 1994,
         "songs": [
@@ -12156,6 +12705,7 @@
       },
       {
         "title": "Barranca abajo",
+        "pagina": "barranca-abajo",
         "cover": "img/CuartetoDeNos/barranca.jpg",
         "year": 1995,
         "songs": [
@@ -12179,6 +12729,7 @@
       },
       {
         "title": "El tren bala",
+        "pagina": "el-tren-bala",
         "cover": "img/CuartetoDeNos/trenbala.jpg",
         "year": 1996,
         "songs": [
@@ -12204,6 +12755,7 @@
       },
       {
         "title": "Revista ¡¡Ésta!!",
+        "pagina": "revista-esta",
         "cover": "img/CuartetoDeNos/revistaesta.jpg",
         "year": 1998,
         "songs": [
@@ -12223,6 +12775,7 @@
       },
       {
         "title": "Cortamambo",
+        "pagina": "cortamambo",
         "cover": "img/CuartetoDeNos/cortamambo.jpg",
         "year": 2000,
         "songs": [
@@ -12244,6 +12797,7 @@
       },
       {
         "title": "El Cuarteto de Nos",
+        "pagina": "el-cuarteto-de-nos",
         "cover": "img/CuartetoDeNos/homonimo.jpg",
         "year": 2004,
         "songs": [
@@ -12269,6 +12823,7 @@
       },
       {
         "title": "Raro",
+        "pagina": "raro",
         "cover": "img/CuartetoDeNos/raro.jpg",
         "year": 2006,
         "songs": [
@@ -12288,6 +12843,7 @@
       },
       {
         "title": "Bipolar",
+        "pagina": "bipolar",
         "cover": "img/CuartetoDeNos/bipolar.jpg",
         "year": 2009,
         "songs": [
@@ -12307,6 +12863,7 @@
       },
       {
         "title": "Porfiado",
+        "pagina": "porfiado",
         "cover": "img/CuartetoDeNos/porfiado.jpg",
         "year": 2012,
         "songs": [
@@ -12326,6 +12883,7 @@
       },
       {
         "title": "Habla tu espejo",
+        "pagina": "habla-tu-espejo",
         "cover": "img/CuartetoDeNos/hablatuespejo.jpg",
         "year": 2014,
         "songs": [
@@ -12343,6 +12901,7 @@
       },
       {
         "title": "Apocalipsis zombi",
+        "pagina": "apocalipsis-zombi",
         "cover": "img/CuartetoDeNos/apocalipsis.jpg",
         "year": 2017,
         "songs": [
@@ -12360,6 +12919,7 @@
       },
       {
         "title": "Jueves",
+        "pagina": "jueves",
         "cover": "img/CuartetoDeNos/jueves.jpg",
         "year": 2019,
         "songs": [
@@ -12376,6 +12936,7 @@
       },
       {
         "title": "Lámina Once",
+        "pagina": "lamina-once",
         "cover": "img/CuartetoDeNos/laminaonce.jpg",
         "year": 2022,
         "songs": [
@@ -12391,6 +12952,7 @@
       },
       {
         "title": "Puertas",
+        "pagina": "puertas",
         "cover": "img/CuartetoDeNos/puertas.jpg",
         "year": 2025,
         "songs": [
@@ -12406,6 +12968,7 @@
       },
       {
         "title": "Sigo atravesando puertas (En Vivo)",
+        "pagina": "sigo-atravesando-puertas-en-vivo",
         "cover": "img/CuartetoDeNos/sigoatravesando.jpg",
         "year": 2026,
         "songs": [
@@ -12428,6 +12991,7 @@
       },
       {
         "title": "Raro (Live Session)",
+        "pagina": "raro-live-session",
         "cover": "img/CuartetoDeNos/rarosession.jpg",
         "year": 2026,
         "songs": [

@@ -269,12 +269,12 @@ const Buscador = (() => {
 
     function filaCancion({ cancion }, tokens) {
         const { disco, t, titulo } = cancion, { artist, i, album } = disco;
-        const pagina = `album.html?artistId=${artist.id}&albumIndex=${i}`;
+        const pagina = paginaDisco(artist, i);
         return `
         <li class="tema">
             <span class="tema-tapa"><img src="${escapar(mini(album.cover))}" data-tapa="${escapar(album.cover)}" alt="" width="52" height="52" loading="lazy" onerror="this.onerror = usarGenerica; this.src = this.dataset.tapa"></span>
             <button type="button" class="tema-titulo" data-tema="${artist.id}-${i}-${t}">${resaltar(titulo, tokens)}</button>
-            <span class="tema-datos"><a href="detalle.html?id=${artist.id}">${resaltar(artist.name, tokens)}</a><span class="tema-punto"> · </span><a href="${pagina}">${resaltar(album.title, tokens)}</a><span class="tema-anio"><span class="tema-punto"> · </span>${album.year || ''}</span></span>
+            <span class="tema-datos"><a href="${paginaBanda(artist)}">${resaltar(artist.name, tokens)}</a><span class="tema-punto"> · </span><a href="${pagina}">${resaltar(album.title, tokens)}</a><span class="tema-anio"><span class="tema-punto"> · </span>${album.year || ''}</span></span>
             <i class="fas fa-play"></i>
             <a class="tema-ir" href="${pagina}" aria-label="Ver el disco ${escapar(album.title)}"><i class="fas fa-chevron-right"></i></a>
         </li>`;
@@ -286,7 +286,7 @@ const Buscador = (() => {
         <article class="banda">
             <img src="${escapar(artist.image)}" alt="" loading="lazy" onerror="usarGenerica.call(this)">
             <div>
-                <h4><a href="detalle.html?id=${artist.id}">${conTildes(artist.name)}</a></h4>
+                <h4><a href="${paginaBanda(artist)}">${conTildes(artist.name)}</a></h4>
                 <p>${cuantas(artist.discography.length, 'discos')}${nota ? ` · ${escapar(nota)}` : ''}</p>
             </div>
         </article>`;
