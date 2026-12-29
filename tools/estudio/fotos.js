@@ -7,6 +7,7 @@ import { armarMesa, LUCES } from './mesa.js';
 import { platoDeArriba, brazoDeArriba } from './tocadiscos.js';
 import { CUARTOS } from './cuartos.js';
 import { tele } from './teles.js';
+import { compartir } from './compartir.js';
 
 // Las dos cámaras de la mesa. Son las mismas de VISTAS en sala.js: si se cambia
 // una, hay que cambiar la otra y volver a sacar las fotos.
@@ -46,10 +47,12 @@ const claro = c => '#' + new THREE.Color(c).lerp(new THREE.Color('#ffffff'), .68
 const ES_LA_TAPA = { ojo: [0, 0, 1500], centro: [158, 0, 0], u: [1, 0, 0], w: [0, -1, 0], n: [0, 0, 1], luces: [{ en: [-420, 900, 620], color: '#ffffff', k: .8 }, { en: [900, 260, 500], color: '#cfd8ff', k: .4 }] };
 function brilloDelVinilo(lugar) {
     const v = VISTAS.ancha, a = rad(v.pique), L = LUCES[lugar];
-    const { ojo, centro, u, w, n, luces } = L ? { ojo: [0, v.ojo * Math.cos(a) + v.D * Math.sin(a), v.D * Math.cos(a) - v.ojo * Math.sin(a)], centro: [-58, 64, 4], u: [1, 0, 0], w: [0, 0, 1], n: [0, 1, 0], luces: L.destellos } : ES_LA_TAPA;
-    const lado = 512, R = 148, azar = dado(33), banda = Array.from({ length: 72 }, () => azar(.66, 1.1)), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2], uni = p => { const l = Math.hypot(...p); return p.map(x => x / l); };
+    return { lienzo: brillo(L ? { ojo: [0, v.ojo * Math.cos(a) + v.D * Math.sin(a), v.D * Math.cos(a) - v.ojo * Math.sin(a)], centro: [-58, 64, 4], u: [1, 0, 0], w: [0, 0, 1], n: [0, 1, 0], luces: L.destellos } : ES_LA_TAPA).image, calidad: .68 };
+}
+function brillo({ ojo, centro, u, w, n, luces }, lado = 512) {
+    const R = 148, azar = dado(33), banda = Array.from({ length: 72 }, () => azar(.66, 1.1)), dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2], uni = p => { const l = Math.hypot(...p); return p.map(x => x / l); };
     const col = luces.map(l => { const c = new THREE.Color(l.color).convertLinearToSRGB(); return [c.r, c.g, c.b].map(x => x * l.k); });
-    const t = lienzo(lado, lado, c => {
+    return lienzo(lado, lado, c => {
         const im = c.createImageData(lado, lado);
         for (let y = 0; y < lado; y++) for (let x = 0; x < lado; x++) {
             const p = (x + .5) / lado * 2 - 1, q = (y + .5) / lado * 2 - 1, r = Math.hypot(p, q);
@@ -62,7 +65,6 @@ function brilloDelVinilo(lugar) {
         }
         c.putImageData(im, 0, 0);
     });
-    return { lienzo: t.image, calidad: .68 };
 }
 
 const TOMAS = { 'brillo-tapa': () => brilloDelVinilo('tapa') };
@@ -79,6 +81,7 @@ for (const lugar of Object.keys(LUCES)) {
         };
     }
 }
+TOMAS.compartir = (e, r) => compartir(e, r, brillo);
 TOMAS['tele-tapa'] = (e, r) => tele(e, r, 'tapa', 'ancha', VISTAS.ancha);
 for (const [lugar, cuarto] of Object.entries(CUARTOS)) {
     TOMAS[`tele-${lugar}`] = (e, r) => tele(e, r, lugar, 'ancha', VISTAS.ancha);
@@ -92,10 +95,12 @@ export async function sacarFoto(nombre, { escala, pases }) {
     if (!toma) throw new Error(`No hay ninguna foto que se llame ${nombre}. Hay: ${Object.keys(TOMAS).join(', ')}`);
     const r = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     const escena = new THREE.Scene();
-    const t = toma(escena, r);
+    const t = await toma(escena, r);
     if (t.lienzo) return { lienzo: t.lienzo, datos: { ancho: t.lienzo.width, alto: t.lienzo.height, pases: 1, lotes: 0, calidad: t.calidad } };
     const lotes = compactar(escena), k = escala || 1, v = t.ventana;
     const W = Math.round((v.r - v.l) * t.px * k), H = Math.round((v.t - v.b) * t.px * k), n = pases || t.pases || 256;
     await revelar({ r, escena, W, H, ...t, pases: n, luces: t.luz.luces });
-    return { lienzo: r.domElement, datos: { ancho: W, alto: H, pases: n, lotes, calidad: t.calidad } };
+    const achicar = t.reducida || 1; // se saca más grande y se achica: queda más nítida
+    const foto = achicar === 1 ? r.domElement : lienzo(W / achicar, H / achicar, (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(r.domElement, 0, 0, w, h); }).image;
+    return { lienzo: foto, datos: { ancho: foto.width, alto: foto.height, pases: n, lotes, calidad: t.calidad, tipo: t.tipo, carpeta: t.carpeta } };
 }

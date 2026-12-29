@@ -14,7 +14,7 @@ export const ALTO = 46;
 const E = 4; // puntos por milímetro en la chapa impresa
 
 // La chapa de arriba, con todo lo que en un equipo de verdad está serigrafiado
-function chapaImpresa({ chapa, tinta, brillo = 0 }) {
+function chapaImpresa({ chapa, tinta, brillo = 0, marca }) {
     return lienzo(456 * E, 346 * E, (c, w, h) => {
         c.fillStyle = chapa; c.fillRect(0, 0, w, h);
         c.save(); c.scale(E, E); c.translate(228, 173);
@@ -31,13 +31,16 @@ function chapaImpresa({ chapa, tinta, brillo = 0 }) {
         c.fillStyle = g; c.beginPath(); c.arc(PLATO.x, 0, 170, 0, 7); c.fill();
 
         // Marca
-        t('ROCKIFY', 118, 146, 19, { familia: 'Mundial86', peso: 400 });
-        t('TRACCIÓN DIRECTA · CONTROL DE CUARZO', 118, 159.5, 4.6, { peso: 700, maximo: 104 });
+        if (marca) marca(t);
+        else {
+            t('ROCKIFY', 118, 146, 19, { familia: 'Mundial86', peso: 400 });
+            t('TRACCIÓN DIRECTA · CONTROL DE CUARZO', 118, 159.5, 4.6, { peso: 700, maximo: 104 });
+        }
 
         // Marcha, velocidades y luz
         t('MARCHA · PARE', -197, 131, 4.6, { maximo: 40 });
         t('33', -157, 147.5, 6, { peso: 800 }); t('45', -134, 151, 6, { peso: 800 });
-        t('ESTROBO', -204, 91.5, 3.9, { peso: 700 });
+        t('ESTROBO', -208.4, 91.5, 3.9, { peso: 700, maximo: 17 });
 
         // Control de tono
         c.lineWidth = .8;
@@ -46,7 +49,7 @@ function chapaImpresa({ chapa, tinta, brillo = 0 }) {
             c.beginPath(); c.moveTo(196 - largo, z); c.lineTo(196, z); c.stroke();
             if (i % 4 === 0) t(i === 0 ? '0' : (i < 0 ? '−' : '+') + Math.abs(i), 181, z, 6, { peso: 700 });
         }
-        t('TONO %', 200, 131, 5, { peso: 700 });
+        t('TONO %', 200, 135.5, 5, { peso: 700 });
 
         // Alrededor del brazo
         for (let i = 0; i < 40; i++) {

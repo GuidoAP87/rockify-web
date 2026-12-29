@@ -21,6 +21,7 @@ YouTube.
 - `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
+- `img/compartir.jpg` — la imagen que sale al compartir el enlace por WhatsApp o en las redes
 - `img/muro/` — las tiras de tapas del fondo de la portada
 - `img/sala/` — las fotos de los lugares, del tocadiscos y de las teles, y la miniatura de cada lugar
 - `img/mini/` — la tapa chica y el color del lomo de cada disco, para el buscador
@@ -29,7 +30,7 @@ YouTube.
 - `index.js` — servidor Express que sirve el sitio y expone la API
 - `tools/logo.py` — dibuja el logo (`img/logo.svg` y `img/logo-grande.svg`) y los íconos de la pestaña y del celular (`img/icono*`) a partir del mapa del Instituto Geográfico Nacional (necesita Pillow y numpy)
 - `tools/malvinas.py` — genera `img/malvinas.png`, el logo anterior; ya no se usa
-- `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/`
+- `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/` y la de `img/compartir.jpg`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 - `tools/minis.py` — genera `img/mini/` (necesita Pillow)
 - `tools/audio.js` — revisa que los videos coincidan con los discos, y lista los temas que no suenan
@@ -145,10 +146,14 @@ Para volver a sacar las fotos después de tocar un modelo:
 ```bash
 node tools/estudio/revelar.js                  # todas: unos diez minutos
 node tools/estudio/revelar.js mesa-pieza       # solo esa
+node tools/estudio/revelar.js compartir        # la imagen del enlace, en img/compartir.jpg
 node tools/estudio/revelar.js --prueba mesa-pieza   # chica y rápida, en la carpeta temporal
 ```
 
 Usa el Edge o el Chrome instalado, con placa de video. No hace falta para correr el sitio.
+
+WhatsApp y las redes guardan la imagen del enlace. Si algún día se cambia, conviene
+publicarla con otro nombre y corregir `og:image` en los tres HTML: así no aparece la vieja.
 
 Para sumar un lugar:
 

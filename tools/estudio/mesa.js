@@ -24,9 +24,9 @@ function tablero(p, v, mat, canto, { alto = 28, r = 7 } = {}) {
     return f;
 }
 
-const laqueada = (m, op = {}) => pintura('#ffffff', { map: m.map, bump: m.bump, bf: 1.4, r: .58, laca: .18, lacaR: .42, env: .32, ...op });
+export const laqueada = (m, op = {}) => pintura('#ffffff', { map: m.map, bump: m.bump, bf: 1.4, r: .58, laca: .18, lacaR: .42, env: .32, ...op });
 
-const ESTILO = {
+export const ESTILO = {
     pieza: () => ({ cuerpo: pintura('#b32d27', { r: .32, laca: .9 }), borde: pintura('#e9dfc6', { r: .4, laca: .4 }), chapa: '#eadfc4', tinta: '#4a2118' }),
     ensayo: () => ({ cuerpo: pintura('#1b1a1f', { r: .5, bump: grano([5, 2], 1.1), bf: .8 }), borde: pintura('#46434c', { m: .8, r: .35 }), chapa: '#2c2a31', tinta: '#e6e2ec', brillo: .1, boton: pintura('#d5d1da', { m: .9, r: .3 }) }),
     terraza: () => ({ cuerpo: pintura('#5d97cd', { r: .32, laca: .9 }), borde: pintura('#f4f0e6', { r: .4, laca: .4 }), chapa: '#f3eee2', tinta: '#1f4672' }),

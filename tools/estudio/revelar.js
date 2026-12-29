@@ -18,7 +18,8 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 const args = process.argv.slice(2);
 const opcion = n => { const a = args.find(x => x.startsWith(`--${n}=`)); return a && a.split('=')[1]; };
 const prueba = args.includes('--prueba');
-const destino = opcion('en') || (prueba ? path.join(os.tmpdir(), 'rockify-estudio') : path.join(RAIZ, 'img', 'sala'));
+const SALA = path.join(RAIZ, 'img', 'sala');
+const destino = opcion('en') || (prueba ? path.join(os.tmpdir(), 'rockify-estudio') : SALA);
 const pedidas = args.filter(a => !a.startsWith('--'));
 
 const servidor = http.createServer((q, s) => {
@@ -60,8 +61,9 @@ const servidor = http.createServer((q, s) => {
         let e;
         do { await new Promise(r => setTimeout(r, 250)); e = JSON.parse(await evaluar('JSON.stringify(window.estado||{})') || '{}'); } while (!e.listo);
         if (e.error) { console.log(`${foto}: ${e.error}`); mal = 1; continue; }
-        const dato = await evaluar(`window.lienzo.toDataURL('image/webp', ${opcion('calidad') || e.calidad || .84})`);
-        const f = path.join(destino, `${foto}.webp`);
+        const tipo = e.tipo || 'webp';
+        const dato = await evaluar(`window.lienzo.toDataURL('image/${tipo}', ${opcion('calidad') || e.calidad || .84})`);
+        const f = path.join(e.carpeta && destino === SALA ? path.join(RAIZ, e.carpeta) : destino, `${foto}.${tipo === 'jpeg' ? 'jpg' : tipo}`);
         fs.writeFileSync(f, Buffer.from(dato.split(',')[1], 'base64'));
         console.log(`${foto}: ${e.ancho}x${e.alto}, ${Math.round(fs.statSync(f).size / 1024)} KB, ${e.pases} pasadas en ${e.segundos} s, ${e.lotes} lotes`);
     }
