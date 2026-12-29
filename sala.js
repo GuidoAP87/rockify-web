@@ -5,7 +5,9 @@
 // sale de la funda, vuela al tocadiscos y baja la púa. El lugar lo elige quien
 // escucha y queda guardado en el navegador. Los lugares están en escenas.js; los
 // surcos, la etiqueta y el ruido de la púa, en vinilo.js; la música y la pantalla donde
-// se ven los videos, en sonido.js.
+// se ven los videos, en sonido.js; qué tema sigue, en cola.js.
+//
+// Vive afuera de las páginas: al pasar de una a otra (ver rutas.js) la música no se corta.
 //
 // Tiene dos formas. Abierta ocupa toda la ventana: el video se ve en una tele chica apoyada en
 // la mesa, y los temas están escritos a mano en una hoja pegada en la pared, que se puede traer
@@ -21,7 +23,7 @@
 // [{ titulo, archivo }], con archivo en null si no hay mp3.
 
 const Sala = (() => {
-    const CLAVE = 'rockify.lugar';
+    const CLAVE = 'rockify.lugar', ULTIMO = 'rockify.ultimo';
     const POR_DEFECTO = 'pieza';
     const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -71,6 +73,12 @@ const Sala = (() => {
     let listado = null;        // el disco que muestran las listas
     let cartelPuesto = '';     // lo que dice la pantalla cuando no hay video
     let arrastra = false;      // están moviendo la barra de avance
+    let solo = false;          // el tema empezó solo, después del anterior
+    let volviendo = false;     // o tocaron "anterior"
+    let fallidos = 0;          // cuántos seguidos no se pudieron escuchar
+    let deAntes = null;        // lo que quedó de otra visita: { va, largo }, hasta que vuelve a sonar
+    let anotado = 0;           // cuándo se guardó por última vez por dónde va
+    let otras = null;          // las otras pestañas del sitio
     let giros = [];
     let velocidad = 0;
     let rampa = 0;
@@ -141,7 +149,7 @@ const Sala = (() => {
             <div class="sala-arriba">
                 <button type="button" class="sala-boton con-texto sala-cerrar" aria-label="Volver a la página" title="Volver a la página. La música sigue"><i class="fas fa-chevron-left"></i><span>Volver</span></button>
                 <div class="lugares" role="radiogroup" aria-label="Dónde lo escuchás"></div>
-                <button type="button" class="sala-boton con-texto sala-pua" data-hacer="pua" aria-pressed="true" title="El ruido de la púa sobre el vinilo"><i class="fas fa-volume-down"></i><span>Púa</span></button>
+                <button type="button" class="sala-boton con-texto sala-pua" data-hacer="pua" aria-pressed="true" title="El ruido de la púa sobre el vinilo"><i class="fas fa-record-vinyl"></i><span>Púa</span></button>
             </div>
 
             <span class="sala-girando" aria-hidden="true"><img alt=""></span>
@@ -153,11 +161,19 @@ const Sala = (() => {
             </div>
             <div class="sala-avance"><input type="range" min="0" max="1000" value="0" aria-label="Avance del tema"><time>0:00</time><time>0:00</time></div>
             <div class="sala-controles">
+                <button type="button" class="sala-boton sala-modo" data-hacer="aleatorio" aria-label="Aleatorio" title="Aleatorio"><i class="fas fa-random"></i></button>
                 <button type="button" class="sala-boton" data-hacer="anterior" aria-label="Tema anterior"><i class="fas fa-step-backward"></i></button>
                 <button type="button" class="sala-boton sala-play" data-hacer="alternar" aria-label="Pausar"><i class="fas fa-pause"></i></button>
-                <button type="button" class="sala-boton" data-hacer="siguiente" aria-label="Tema siguiente"><i class="fas fa-step-forward"></i></button>
+                <button type="button" class="sala-boton sala-siguiente" data-hacer="siguiente" aria-label="Tema siguiente"><i class="fas fa-step-forward"></i></button>
+                <button type="button" class="sala-boton sala-modo" data-hacer="repetir"><i class="fas fa-repeat"></i></button>
             </div>
-            <button type="button" class="sala-nota" data-hacer="lista" aria-label="Ver los temas y los otros discos" aria-expanded="false" aria-controls="sala-panel"><b>Temas</b><span></span></button>
+            <div class="sala-derecha">
+                <div class="sala-volumen">
+                    <button type="button" class="sala-boton" data-hacer="silenciar"><i class="fas fa-volume-up"></i></button>
+                    <span><input type="range" min="0" max="100" aria-label="Volumen"></span>
+                </div>
+                <button type="button" class="sala-nota" data-hacer="lista" aria-label="Ver los temas y los otros discos" aria-expanded="false" aria-controls="sala-panel"><b>Temas</b><span></span></button>
+            </div>
             </div>
 
             <div class="sala-panel" id="sala-panel" data-ver="temas">
@@ -165,6 +181,10 @@ const Sala = (() => {
                     <button type="button" role="tab" data-solapa="temas">Temas <small></small></button>
                     <button type="button" role="tab" data-solapa="discos">Otros discos <small></small></button>
                     <button type="button" class="panel-cerrar" data-hacer="lista" aria-label="Dejar la hoja en su lugar"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="sala-mezcla">
+                    <button type="button" data-hacer="aleatorio"><i class="fas fa-random"></i><span>Mezclar</span></button>
+                    <button type="button" data-hacer="repetir"><i class="fas fa-repeat"></i><span></span></button>
                 </div>
                 <ol class="sala-temas"></ol>
                 <div class="sala-discos"></div>
@@ -183,8 +203,10 @@ const Sala = (() => {
             reverso: q('.disco-reverso'), sombra: q('.disco-sombra'), plato: q('.plato-cara'), pua: q('.sala-pua'),
             lugares: q('.lugares'), nota: q('.sala-nota'), renglones: q('.sala-nota span'), panel: q('.sala-panel'), temas: q('.sala-temas'), discos: q('.sala-discos'), girando: q('.sala-girando img'),
             tema: q('.sala-tema'), titulo: q('.sala-tema span'), de: q('.sala-de span'), otra: q('.sala-de small'), aviso: q('.sala-aviso'), play: q('.sala-play'),
-            barra: q('.sala-avance input'), va: q('.sala-avance time'), largo: q('.sala-avance time + time'), volver: q('.sala-volver')
+            barra: q('.sala-avance input'), va: q('.sala-avance time'), largo: q('.sala-avance time + time'), volver: q('.sala-volver'),
+            aleatorio: caja.querySelectorAll('[data-hacer="aleatorio"]'), repetir: caja.querySelectorAll('[data-hacer="repetir"]'), repite: q('.sala-mezcla [data-hacer="repetir"] span'), siguiente: q('.sala-siguiente'), silenciar: q('[data-hacer="silenciar"]'), volumen: q('.sala-volumen input')
         });
+        caja.classList.toggle('sin-volumen', !Sonido.conVolumen);
 
         n.lugares.innerHTML = Object.entries(ESCENAS).map(([id, e]) =>
             `<button type="button" role="radio" data-lugar="${id}" aria-checked="false">${e.nombre}</button>`).join('');
@@ -199,6 +221,7 @@ const Sala = (() => {
 
         conectar();
         marcarPua();
+        pintarVolumen();
     }
 
     function conectar() {
@@ -211,13 +234,14 @@ const Sala = (() => {
             if (lug) elegirLugar(lug.dataset.lugar);
             else if (hacer) acciones[hacer.dataset.hacer]();
             else if (solapa) mostrarSolapa(solapa.dataset.solapa);
-            else if (fila) irA(Number(fila.dataset.tema));
+            else if (fila) elegirTema(Number(fila.dataset.tema));
             else if (otro) {
                 cerrarLista(); // el cambio de disco se tiene que ver
                 alElegirVecino(disco.artistId, Number(otro.dataset.vecino));
             } else if (e.target.closest('.sala-cerrar')) salir();
             else if (caja.classList.contains('con-lista') && !e.target.closest('.sala-panel, .sala-abajo, .sala-arriba')) cerrarLista(); // tocó el cuarto
             else if (!abierta && e.target.closest('.sala-datos, .sala-girando')) acciones.volver();
+            else if (e.detail && e.target.matches('input')) e.target.blur(); // movida con el mouse: las flechas vuelven a cambiar de tema
         });
 
         // Flechas dentro del selector de lugares, como en cualquier grupo de opciones
@@ -234,10 +258,16 @@ const Sala = (() => {
         document.addEventListener('keydown', e => {
             if (!abierta) return;
             if (e.key === 'Escape') { e.preventDefault(); if (!cerrarLista()) salir(); return; }
-            if (e.target.matches('input')) return;
             if (e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); alternar(); }
+            else if (e.ctrlKey || e.metaKey || e.altKey) return;
+            else if ((e.key === 'm' || e.key === 'M') && Sonido.conVolumen) Sonido.silenciar();
+            else if (e.target.matches('input')) return; // las flechas mueven esa barra
             else if (e.key === 'ArrowRight') siguiente();
             else if (e.key === 'ArrowLeft') anterior();
+            else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && Sonido.conVolumen && !e.target.closest('.sala-panel')) {
+                e.preventDefault();
+                Sonido.ponerVolumen(Sonido.nivel() + (e.key === 'ArrowUp' ? .05 : -.05));
+            }
         });
 
         window.addEventListener('popstate', () => { if (abierta) ocultar(); });
@@ -257,18 +287,47 @@ const Sala = (() => {
 
         Sonido.escuchar(suceso => { if (disco) sucesos[suceso](); });
         Sonido.cartel.addEventListener('click', e => { if (e.target.closest('button')) irA(tema); });
-        const correr = soltando => { arrastra = !soltando; Sonido.irA(Sonido.duracion() * n.barra.value / 1000, soltando); };
+        const correr = soltando => {
+            const parte = n.barra.value / 1000;
+            if (deAntes && !Sonido.duracion()) { deAntes.va = deAntes.largo * parte; pintarAvance(); return; }
+            arrastra = !soltando;
+            Sonido.irA(Sonido.duracion() * parte, soltando);
+        };
         n.barra.addEventListener('input', () => correr(false));
         n.barra.addEventListener('change', () => correr(true));
+        n.volumen.addEventListener('input', () => Sonido.ponerVolumen(n.volumen.value / 100));
+
+        // Las teclas del teclado, los auriculares y la pantalla de bloqueo
+        const frenar = () => { if (sonando) alternar(); }, saltar = s => Sonido.irA(entre(0, Sonido.tiempo() + s, Sonido.duracion()));
+        Sonido.obedecer({
+            play: () => { if (!sonando) alternar(); }, pause: frenar, stop: frenar, nexttrack: siguiente, previoustrack: anterior,
+            seekto: d => Sonido.irA(d.seekTime), seekbackward: d => saltar(-(d.seekOffset || 10)), seekforward: d => saltar(d.seekOffset || 10)
+        });
+        window.addEventListener('pagehide', anotarUltimo);
+
+        // Si empieza a sonar en otra pestaña, acá se frena
+        if ('BroadcastChannel' in window) {
+            otras = new BroadcastChannel('rockify');
+            otras.onmessage = frenar;
+        }
     }
 
     // Lo que va pasando con la música, también cuando la manejan desde el propio video
     const sucesos = {
         listo: () => { pintarSonido(); pintarEstado(); pintarAvance(); },
-        avanza: () => pintarAvance(),
-        suena: () => { avisarAudio(); pintarAvance(); },
-        tarda: () => avisar('Tocá play en el video'), // corto, para que entre en el celular
-        falla: () => { pintarEstado(); pintarAvance(); },
+        avanza: () => { pintarAvance(); if (sonando && performance.now() - anotado > 5000) anotarUltimo(); },
+        suena: () => {
+            fallidos = 0;
+            deAntes = null;
+            avisarAudio();
+            pintarAvance();
+            anotarUltimo();
+            if (otras) otras.postMessage('suena');
+        },
+        carga: () => pintarCarga(),
+        volumen: () => pintarVolumen(),
+        tarda: () => avisar('Tocá play en el video'), // los avisos, cortos: tienen que entrar en la esquina
+        falla: () => { pintarEstado(); pintarAvance(); pasarDeLargo(); },
         pausa: () => { if (sonando) alternar(); },
         sigue: () => { if (enPausa) alternar(); },
         termina: () => seguirSolo()
@@ -284,8 +343,8 @@ const Sala = (() => {
     }
 
     function anguloActual() {
-        const total = disco ? disco.temas.length : 1, largo = Sonido.duracion();
-        const avance = largo ? Math.min(.999, Sonido.tiempo() / largo) : 0.06;
+        const total = disco ? disco.temas.length : 1, { va, largo } = porDonde();
+        const avance = largo ? Math.min(.999, va / largo) : 0.06;
         return anguloPara(Vinilo.radioDelTema(total, tema + avance));
     }
 
@@ -463,7 +522,9 @@ const Sala = (() => {
     // --------------------------------------------------
     //  Animaciones
     // --------------------------------------------------
-    const esperar = ms => new Promise(r => setTimeout(r, movimientoReducido.matches ? 0 : ms));
+    // Afuera de la sala no hay nada para ver: ahí todo pasa en el acto
+    const quieto = () => movimientoReducido.matches || !abierta;
+    const esperar = ms => new Promise(r => setTimeout(r, quieto() ? 0 : ms));
 
     // El navegador congela las animaciones de una pestaña que no se ve, y el tema siguiente nunca
     // arrancaría: ahí se las da por terminadas
@@ -476,7 +537,7 @@ const Sala = (() => {
     async function mover(nodo, cuadros, duracion, opciones = {}) {
         const ultimo = cuadros[cuadros.length - 1];
         nodo.getAnimations().forEach(a => a.cancel());
-        if (movimientoReducido.matches) { nodo.style.transform = ultimo.transform; return; }
+        if (quieto()) { nodo.style.transform = ultimo.transform; return; }
         const a = nodo.animate(cuadros, { duration: duracion, fill: 'both', easing: 'linear', ...opciones });
         try { await terminar(a); } catch (e) { return; }
         nodo.style.transform = ultimo.transform;
@@ -738,19 +799,34 @@ const Sala = (() => {
     //  Sonido
     // --------------------------------------------------
     const tieneAudio = () => { const f = Sonido.fuente(); return Boolean(f && !f.falla); };
-    const conSonido = desde => disco.temas.findIndex((t, i) => i >= desde && Sonido.buscar(disco, i));
 
-    // Se llama dentro del clic: así el navegador deja que suene unos segundos después.
-    // Si pusieron el disco entero, arranca por el primer tema que se pueda escuchar.
-    function prepararAudio(entero) {
-        enPausa = terminado = guardada = arrastra = prendida = false;
-        Pua.preparar();
-        Sonido.preparar(disco, tema);
-        const puesta = disco;
-        if (entero) Sonido.deLaBanda(disco.artistId).then(() => {
-            const primero = disco === puesta && tema === 0 ? conSonido(0) : 0;
-            if (primero > 0) { tema = primero; Sonido.preparar(disco, tema); pintarTodo(); }
+    // Los temas que se pueden escuchar. Si no hay ninguno, el disco igual se puede recorrer
+    function queSuenan() {
+        const todos = disco.temas.map((_, i) => i), suenan = todos.filter(i => Sonido.buscar(disco, i));
+        return suenan.length ? suenan : todos;
+    }
+
+    // La lista es el disco, desde el tema elegido. Sin elegir (null) empieza por donde diga la cola.
+    // Mientras no llegan los videos de la banda no se sabe cuáles suenan, y cuentan todos.
+    function armarCola(indice) {
+        const puesta = disco, mio = turno, sinSaber = Sonido.buscar(disco, 0) === undefined;
+        tema = Cola.armar(queSuenan(), indice);
+        if (sinSaber) Sonido.deLaBanda(disco.artistId).then(() => {
+            if (disco !== puesta) return;
+            const primero = Cola.armar(queSuenan(), indice === null && mio === turno && !Sonido.buscar(disco, tema) ? null : tema);
+            if (primero !== tema) { tema = primero; Sonido.preparar(disco, tema); pintarTodo(); }
+            pintarModos();
         });
+    }
+
+    // Se llama dentro del clic: así el navegador deja que suene unos segundos después. Con ya
+    // no hay púa que esperar, y desde es el segundo en que arranca
+    function prepararAudio({ ya = false, desde = 0 } = {}) {
+        enPausa = terminado = guardada = arrastra = false;
+        if (!ya) prendida = false;
+        if (!desde) deAntes = null;
+        Pua.preparar();
+        Sonido.preparar(disco, tema, { ya, desde });
     }
 
     function sonar() {
@@ -761,13 +837,18 @@ const Sala = (() => {
         Sonido.tocar();
     }
 
-    // Cuando termina un tema sigue el próximo que se pueda escuchar. Después del último,
-    // el brazo vuelve solo y el plato se frena.
+    // Cuando termina un tema sigue el próximo de la cola. Si es el que viene en el mismo lado, la
+    // púa ni se levanta. Cuando no queda ninguno, el brazo vuelve solo y el plato se frena.
     async function seguirSolo() {
-        const proximo = conSonido(tema + 1);
-        if (proximo > 0) { irA(proximo); return; }
+        const antes = tema, proximo = Cola.siguiente();
+        if (proximo !== null) {
+            irA(proximo, { deCorrido: proximo === antes + 1 && Vinilo.ladoDe(disco.temas.length, proximo) === ladoPuesto });
+            solo = true;
+            return;
+        }
         const mio = ++turno;
         callar();
+        anotarUltimo();
         enPausa = terminado = guardada = true;
         prendida = false;
         pintarEstado();
@@ -777,14 +858,64 @@ const Sala = (() => {
         if (mio === turno) await moverBrazo(0, 0, 900);
     }
 
+    // Un tema que llegó solo y no se puede escuchar no deja todo en silencio: pasa al que sigue. Si
+    // lo eligieron queda el cartel que lo explica, y si fallan varios seguidos no se insiste.
+    function pasarDeLargo() {
+        if (!(solo || !abierta) || !sonando || Cola.repetir() === 'tema' || ++fallidos > 3) return;
+        const mio = turno, previo = volviendo ? Cola.anterior() : null;
+        avisar('No suena: va otro');
+        setTimeout(() => {
+            if (mio !== turno || !disco) return;
+            if (previo === null) { seguirSolo(); return; }
+            irA(previo);
+            solo = volviendo = true;
+        }, 2200);
+    }
+
     // La púa se levanta: para la música y para la fritura
     function callar() {
         sonando = false;
         Pua.levantar();
     }
 
-    function avisar(texto) { n.aviso.textContent = texto; }
+    let relojAviso = 0;
+    function avisar(texto) { clearTimeout(relojAviso); n.aviso.textContent = texto; }
     const avisarAudio = () => { avisar(''); n.otra.hidden = !(tieneAudio() && Sonido.fuente().otra); };
+    const avisarCarga = () => avisar(navigator.onLine ? 'Cargando…' : 'Esperando la conexión');
+    const cargando = () => sonando && Sonido.cargando();
+    function avisarUnRato(texto) { avisar(texto); relojAviso = setTimeout(() => { if (cargando()) avisarCarga(); else avisarAudio(); }, 1700); }
+
+    // Por dónde va el tema. Lo que quedó de otra visita todavía no se pidió, pero se sabe
+    function porDonde() {
+        const largo = Sonido.duracion();
+        return largo ? { va: Math.min(largo, Sonido.tiempo()), largo } : deAntes || { va: 0, largo: 0 };
+    }
+
+    // --------------------------------------------------
+    //  Lo último que se escuchó
+    // --------------------------------------------------
+    // Queda guardado en el navegador, y en la próxima visita está en la esquina, en pausa
+    function loUltimo() {
+        try { return JSON.parse(localStorage.getItem(ULTIMO)); } catch (e) { return null; }
+    }
+
+    function anotarUltimo() {
+        anotado = performance.now();
+        if (!disco || disco.albumIndex === null || deAntes) return; // "las más pedidas" no es un disco
+        const { va, largo } = porDonde();
+        const u = { banda: disco.artistId, disco: disco.titulo, anio: disco.anio, tema: disco.temas[tema].titulo, i: tema, va: Math.floor(va), largo: Math.floor(largo) };
+        try { localStorage.setItem(ULTIMO, JSON.stringify(u)); } catch (e) { /* sin permiso para guardar */ }
+    }
+
+    function recordar(nuevo, indice, { va = 0, largo = 0 }) {
+        if (disco) return; // ya puso otro
+        if (!caja) crear();
+        disco = nuevo;
+        deAntes = { va: largo - va < 10 ? 0 : va, largo };
+        puesto = enPausa = guardada = true;
+        armarCola(indice);
+        pintarTodo();
+    }
 
     // --------------------------------------------------
     //  Lo que puede hacer quien escucha
@@ -792,14 +923,17 @@ const Sala = (() => {
     // Sin indice se pone el disco entero
     async function poner(nuevo, indice = null, origen = null) {
         if (!caja) crear();
-        const mio = ++turno, entero = indice === null;
+        const mio = ++turno;
         const yaEstaba = abierta;
-        const mismo = disco && puesto && disco.clave === nuevo.clave;
+        const mismo = disco && puesto && !deAntes && disco.clave === nuevo.clave;
+        solo = volviendo = false;
+        fallidos = 0;
 
         if (mismo) {
-            tema = indice || 0;
+            if (indice === null) armarCola(null);
+            else Cola.elegir(tema = indice);
             callar();
-            prepararAudio(entero);
+            prepararAudio();
             pintarTodo();
             if (yaEstaba) acomodar(); else volver(); // el lugar pudo cambiar con la sala cerrada
             if (velocidad < 1) girar(1, 700);
@@ -812,9 +946,9 @@ const Sala = (() => {
         if (mio !== turno) return;
         callar();
         disco = nuevo;
-        tema = indice || 0;
         puesto = false;
-        prepararAudio(entero);
+        armarCola(indice);
+        prepararAudio();
         pintarTodo();
         const lista = yaEstaba ? prepararLugar() : null; // las tapas nuevas se cargan mientras el otro vuelve
         if (cambia) {
@@ -884,29 +1018,42 @@ const Sala = (() => {
         n.disco.style.visibility = 'hidden';
     }
 
-    async function irA(indice) {
+    // De un tema a otro la púa se levanta, salvo que venga de corrido. Afuera de la sala no se ve,
+    // y el cambio es en el acto.
+    async function irA(indice, { deCorrido = false, desde = 0 } = {}) {
         if (!disco) return;
-        const total = disco.temas.length;
-        const mio = ++turno;
-        tema = (indice + total) % total;
-        callar();
-        prepararAudio(false);
+        const mio = ++turno, ya = deCorrido || !abierta;
+        solo = volviendo = false;
+        tema = indice;
+        if (ya) sonando = prendida = true; else callar();
+        prepararAudio({ ya, desde });
         pintarTodo();
         if (!puesto) { dejarPuesto(); }
         if (velocidad < 1) girar(1, 700);
-        await bajarPua(mio);
+        if (!ya) await bajarPua(mio);
     }
 
-    const siguiente = () => irA(tema + 1);
-    const anterior = () => irA(tema - 1);
+    function elegirTema(indice) { fallidos = 0; Cola.elegir(indice); irA(indice); }
+    function siguiente() { fallidos = 0; if (disco) irA(Cola.siguiente(true)); }
+
+    // Si ya pasaron unos segundos, "anterior" es volver a empezar el tema
+    function anterior() {
+        if (!disco) return;
+        const cual = porDonde().va > 3 ? null : Cola.anterior();
+        fallidos = 0;
+        irA(cual === null ? tema : cual);
+        volviendo = cual !== null;
+    }
 
     async function alternar() {
         if (!disco) return;
-        if (terminado) { irA(0); return; }
+        if (terminado) { irA(Cola.armar(queSuenan())); return; }
+        if (deAntes && !Sonido.fuente()) { irA(tema, { desde: deAntes.va }); return; }
         const mio = ++turno;
         if (sonando) {
             callar();
             enPausa = true;
+            anotarUltimo();
             Sonido.frenar();
             pintarEstado();
             if (lugar !== 'tapa') await moverBrazo(pose.angulo, ALZADO, 260);
@@ -927,9 +1074,23 @@ const Sala = (() => {
         callar();
         Sonido.frenar();
         girar(0, 1);
-        disco = null;
+        disco = deAntes = null;
         puesto = prendida = false;
+        Sonido.presentar(null);
+        try { localStorage.removeItem(ULTIMO); } catch (e) { /* idem */ }
         pintarEstado();
+    }
+
+    function cambiarAleatorio() {
+        Cola.cambiarAleatorio();
+        pintarModos();
+        avisarUnRato(Cola.aleatorio() ? 'Los temas van mezclados' : 'Los temas van en orden');
+    }
+
+    function cambiarRepetir() {
+        Cola.cambiarRepetir();
+        pintarModos();
+        avisarUnRato({ no: 'Sin repetir', disco: 'Se repite el disco', tema: 'Se repite este tema' }[Cola.repetir()]);
     }
 
     const pua = () => { if (Pua.alternar() && sonando) { Pua.preparar(); Pua.apoyar(tieneAudio()); } marcarPua(); };
@@ -938,11 +1099,10 @@ const Sala = (() => {
         guardada = !abierta && sonando && (caja.clientWidth > window.innerWidth - 20 || caja.clientHeight > window.innerHeight * .6);
         alternar();
     };
-    const acciones = { alternar: alternarDesdeAfuera, siguiente, anterior, pua, sacar, lista: alternarLista, temas: () => verLista('temas'), discos: () => verLista('discos'), volver: () => { Pua.preparar(); volver(); } };
+    const acciones = { alternar: alternarDesdeAfuera, siguiente, anterior, aleatorio: cambiarAleatorio, repetir: cambiarRepetir, silenciar: Sonido.silenciar, pua, sacar, lista: alternarLista, temas: () => verLista('temas'), discos: () => verLista('discos'), volver: () => { Pua.preparar(); volver(); } };
 
     function marcarPua() {
         n.pua.setAttribute('aria-pressed', String(Pua.prendida()));
-        n.pua.firstElementChild.className = `fas ${Pua.prendida() ? 'fa-volume-down' : 'fa-volume-mute'}`;
     }
 
     // Si interrumpen el vuelo, el disco aparece directamente en su lugar
@@ -990,12 +1150,16 @@ const Sala = (() => {
     //  Abrir y cerrar
     // --------------------------------------------------
     // Vuelve a la sala con el disco que ya estaba puesto
-    function volver() {
+    async function volver() {
+        const primera = !ambiente; // quedó de otra visita: el cuarto todavía no se vio
         caja.dataset.lugar = lugar;
         mostrar();
         reacomodar();
         if (sonando) Pua.apoyar(tieneAudio());
-        ambientar().then(() => { if (abierta) reacomodar(); });
+        const listo = ambientar().then(() => { if (abierta) reacomodar(); });
+        if (!primera || movimientoReducido.matches) return;
+        await prepararSala(Promise.race([listo, new Promise(r => setTimeout(r, 12000))]));
+        if (abierta) prender();
     }
 
     // La sala tapa la página: lo de atrás no se puede tocar ni recorrer con el teclado
@@ -1010,7 +1174,7 @@ const Sala = (() => {
         pintarForma();
         aislar(true);
         document.documentElement.classList.add('en-la-sala');
-        history.pushState({ sala: true }, '');
+        Rutas.apilar({ sala: true });
         prender();
         n.play.focus({ preventScroll: true });
         ponerHora();
@@ -1033,6 +1197,7 @@ const Sala = (() => {
     function ocultar() {
         const conFoco = caja.contains(document.activeElement);
         abierta = false;
+        terminarTodas(); // lo que estaba en el aire llega ahora
         cerrarLista();
         aislar(false);
         Pua.levantar(); // afuera de la sala queda solo la música
@@ -1189,6 +1354,8 @@ const Sala = (() => {
     function pintarTodo() {
         if (listado !== disco.clave) pintarListas();
         n.titulo.textContent = n.tema.title = disco.temas[tema].titulo;
+        Sonido.presentar({ titulo: disco.temas[tema].titulo, artista: disco.artista, disco: disco.titulo, tapa: disco.tapa });
+        pintarModos();
         marcarTema();
         if (n.panel.dataset.ver === 'temas') marcarSolapa(true);
         pintarSonido();
@@ -1283,7 +1450,7 @@ const Sala = (() => {
         document.body.classList.toggle('con-mini', Boolean(disco) && !abierta);
         pintarPantalla();
         if (!disco) return;
-        n.de.textContent = abierta || Sonido.fuente() === undefined || tieneAudio()
+        n.de.textContent = abierta || deAntes || Sonido.fuente() === undefined || tieneAudio()
             ? [disco.artista, disco.titulo + (disco.anio ? ` (${disco.anio})` : '')].join(' · ') : 'Sin audio';
     }
 
@@ -1297,7 +1464,7 @@ const Sala = (() => {
         caja.classList.toggle('sin-pantalla', Boolean(fuente && fuente.mp3 && !fuente.falla));
         caja.classList.toggle('guardada', guardada);
         document.body.classList.toggle('con-pantalla', hay && !abierta && !guardada);
-        const html = hay || !disco || tieneAudio() ? '' : cartelDeLaPantalla(fuente);
+        const html = hay || !disco || deAntes || tieneAudio() ? '' : cartelDeLaPantalla(fuente);
         if (cartelPuesto === html) return;
         cartelPuesto = html;
         Sonido.cartel.innerHTML = html;
@@ -1317,14 +1484,48 @@ const Sala = (() => {
         caja.classList.toggle('sonando', sonando);
         n.play.setAttribute('aria-label', sonando ? 'Pausar' : 'Reproducir');
         n.play.firstElementChild.className = `fas ${sonando ? 'fa-pause' : 'fa-play'}`;
-        avisarAudio();
+        if (!cargando()) avisarAudio();
         pintarForma();
+        pintarCarga();
+    }
+
+    // Una vuelta de luz alrededor del play. Si sigue, además se dice qué pasa
+    let relojCarga = 0;
+    function pintarCarga() {
+        const carga = cargando(), antes = caja.classList.contains('cargando');
+        caja.classList.toggle('cargando', carga);
+        if (carga === antes) return;
+        clearTimeout(relojCarga);
+        if (carga) relojCarga = setTimeout(avisarCarga, 1500);
+        else avisarAudio();
+    }
+
+    function pintarModos() {
+        const repite = Cola.repetir(), proximo = disco && disco.temas[Cola.proximo()];
+        const dice = { no: 'Repetir', disco: 'Se repite el disco', tema: 'Se repite este tema' }[repite];
+        n.aleatorio.forEach(b => b.setAttribute('aria-pressed', String(Cola.aleatorio())));
+        n.repetir.forEach(b => {
+            b.dataset.modo = repite;
+            b.title = dice;
+            b.setAttribute('aria-label', repite === 'no' ? 'Repetir: no' : dice);
+        });
+        n.repite.textContent = { no: 'Repetir', disco: 'Repetir todo', tema: 'Repetir este' }[repite];
+        n.siguiente.title = proximo ? `Sigue: ${proximo.titulo}` : '';
+    }
+
+    function pintarVolumen() {
+        const v = Sonido.nivel();
+        n.volumen.value = Math.round(v * 100);
+        n.volumen.style.setProperty('--parte', `${v * 100}%`);
+        n.silenciar.title = v ? 'Silenciar' : 'Volver a escuchar';
+        n.silenciar.setAttribute('aria-label', n.silenciar.title);
+        n.silenciar.firstElementChild.className = `fas ${!v ? 'fa-volume-mute' : v < .5 ? 'fa-volume-down' : 'fa-volume-up'}`;
     }
 
     const minutos = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
     function pintarAvance() {
-        const largo = Sonido.duracion(), va = arrastra ? largo * n.barra.value / 1000 : Math.min(largo, Sonido.tiempo());
+        const { largo, va: ahora } = porDonde(), va = arrastra ? largo * n.barra.value / 1000 : ahora;
         const parte = largo ? va / largo : 0;
         n.barra.disabled = !largo;
         if (!arrastra) n.barra.value = Math.round(parte * 1000);
@@ -1345,6 +1546,9 @@ const Sala = (() => {
         poner,
         elegirLugar,
         lugar: () => lugar,
+        suena: () => sonando,
+        loUltimo,
+        recordar,
         // script.js conoce las discografías: le dice a la sala qué hay en la batea
         configurar(opciones) {
             vecinos = opciones.vecinos;

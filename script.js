@@ -24,22 +24,43 @@ document.addEventListener('DOMContentLoaded', async () => {
         alElegirVecino: (artistId, indice) => ponerDisco(artistId, indice)
     });
 
-    if (document.getElementById('detail-name')) {
-        renderDetailPage();
-    } else if (document.getElementById('album-title')) {
-        renderAlbumPage();
-    } else {
-        renderHomePage();
-    }
+    armarPagina();
+    irAlAncla(window.location.hash, 'instant');   // el navegador lo buscó antes de que existieran las tarjetas
+    Rutas.prender({ armar: armarPagina, retomar: Buscador.retomar, alSalir: Buscador.anotar, alAncla: irAlAncla, suena: Sala.suena });
 
     document.removeEventListener('click', anotar);
     if (pendiente) pendiente.click();
+    else ofrecerLoUltimo();
 
     // El desplazamiento suave empieza con la página ya en su lugar. Si no, al abrir index.html#artistas
     // el navegador todavía está bajando cuando llegan los datos, y los dos movimientos se suman.
     const suave = () => document.documentElement.classList.add('suave');
     if (document.readyState === 'complete') suave();
     else window.addEventListener('load', suave, { once: true });
+});
+
+// Arma lo que haya entre el menú y el reproductor: la ficha de una banda, un disco o la portada.
+// Al pasar de una página a otra la vuelve a llamar rutas.js, con el contenido ya cambiado.
+function armarPagina() {
+    if (document.getElementById('detail-name')) renderDetailPage();
+    else if (document.getElementById('album-title')) renderAlbumPage();
+    else renderHomePage();
+}
+
+// Sin comportamiento se mueve como diga el CSS: suave, o de una si se pidió menos movimiento
+function irAlAncla(ancla, behavior = 'auto') {
+    if (ancla === '#buscar') { Buscador.enfocar(behavior); return; }
+    const destino = ancla && document.getElementById(ancla.slice(1));
+    if (destino) destino.scrollIntoView({ behavior });
+}
+
+// La barra lleva al buscador desde cualquier página
+document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.documentElement.classList.contains('en-la-sala')) return;
+    e.preventDefault();
+    if (document.getElementById('buscar')) Buscador.enfocar();
+    else Rutas.ir('index.html#buscar');
 });
 
 // ======================================================
@@ -81,12 +102,9 @@ const paginaDisco = (artist, i) => artist.pagina && artist.discography[i].pagina
     : `album.html?artistId=${artist.id}&albumIndex=${i}`;
 
 // Los enlaces de antes (detalle.html?id=13) siguen andando y muestran la dirección nueva, que es
-// la que conviene compartir. Con <base> todo se sigue pidiendo desde la raíz del sitio.
+// la que conviene compartir
 function mostrarDireccion(pagina) {
     if (document.documentElement.dataset.banda || alFinal || !pagina.startsWith('bandas/')) return;
-    const base = document.createElement('base');
-    base.href = new URL('.', window.location.href).href;
-    document.head.prepend(base);
     history.replaceState(history.state, '', pagina);
 }
 
@@ -273,6 +291,17 @@ function ponerDisco(artistId, albumIndex, tema = null, origen = null) {
     if (artist && artist.discography[albumIndex]) Sala.poner(armarDisco(artist, albumIndex), tema, origen);
 }
 
+// Lo que se estaba escuchando en la visita anterior queda en la esquina, en pausa y donde estaba.
+// Se busca por nombre, por si desde entonces cambió el orden de los discos.
+function ofrecerLoUltimo() {
+    const u = Sala.loUltimo(), artist = u && artistsData.find(a => a.id === u.banda);
+    if (!artist) return;
+    const i = artist.discography.findIndex(d => d.title === u.disco && d.year === u.anio);
+    if (i < 0) return;
+    const temas = artist.discography[i].songs.map(getSongTitle), tema = temas[u.i] === u.tema ? u.i : temas.indexOf(u.tema);
+    if (tema >= 0) Sala.recordar(armarDisco(artist, i), tema, u);
+}
+
 const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 // Busca en qué disco está una canción destacada
@@ -328,10 +357,6 @@ function renderHomePage() {
         const artist = artistsData[Math.floor(Math.random() * artistsData.length)];
         ponerDisco(artist.id, Math.floor(Math.random() * artist.discography.length));
     });
-
-    // El navegador busca el ancla antes de que existan las tarjetas. De #buscar se ocupa el buscador.
-    const ancla = window.location.hash && window.location.hash !== '#buscar' && document.querySelector(window.location.hash);
-    if (ancla) ancla.scrollIntoView({ behavior: 'instant' });   // al llegar de otra página, sin recorrerla toda
 }
 
 function renderLugares() {
@@ -484,8 +509,8 @@ function renderAlbumPage() {
     tapa.onerror = usarGenerica;
     tapa.src = album.cover;
     tapa.alt = `Tapa de ${album.title}`;
-    Promise.all([Fotos.cargar(album.cover), Fotos.letras()]).then(([img]) =>
-        Vinilo.dibujar(document.getElementById('vinyl-disc'), armarDisco(artist, albumIndex), 'A', img));
+    const vinilo = document.getElementById('vinyl-disc');
+    Promise.all([Fotos.cargar(album.cover), Fotos.letras()]).then(([img]) => Vinilo.dibujar(vinilo, armarDisco(artist, albumIndex), 'A', img));
     document.getElementById('album-bg').style.backgroundImage = `url("${album.cover}")`;
 
     const volver = document.getElementById('album-volver');

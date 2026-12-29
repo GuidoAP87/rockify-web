@@ -177,7 +177,8 @@ const Vinilo = (() => {
 // La fritura de un vinilo, bien bajita. Se fabrica acá: no hay ningún archivo que bajar.
 const Pua = (() => {
     const CLAVE = 'rockify.pua', VUELTA = 1.8;
-    let ctx = null, salida = null, fritura = null, golpe = null, fuente = null;
+    let ctx = null, general = null, salida = null, fritura = null, golpe = null, fuente = null;
+    let volumenGeneral = 1; // el mismo de la música (ver sonido.js)
     let prendida = true;
     try { prendida = localStorage.getItem(CLAVE) !== 'no'; } catch (e) { /* sin permiso para guardar */ }
 
@@ -215,9 +216,12 @@ const Pua = (() => {
             const Audio = window.AudioContext || window.webkitAudioContext;
             if (!Audio) return;
             ctx = new Audio();
+            general = ctx.createGain();
+            general.gain.value = volumenGeneral;
+            general.connect(ctx.destination);
             salida = ctx.createGain();
             salida.gain.value = 0;
-            salida.connect(ctx.destination);
+            salida.connect(general);
             fabricar();
         }
         if (ctx.state === 'suspended') ctx.resume().catch(() => {});
@@ -236,7 +240,7 @@ const Pua = (() => {
         const toque = ctx.createBufferSource(), g = ctx.createGain();
         toque.buffer = golpe;
         g.gain.value = .3;
-        toque.connect(g).connect(ctx.destination);
+        toque.connect(g).connect(general);
         toque.start();
         if (!fuente) {
             fuente = ctx.createBufferSource();
@@ -256,6 +260,11 @@ const Pua = (() => {
         vieja.stop(ctx.currentTime + .15);
     }
 
+    function nivel(v) {
+        volumenGeneral = v;
+        if (general) general.gain.setTargetAtTime(v, ctx.currentTime, .03);
+    }
+
     function alternar() {
         prendida = !prendida;
         try { localStorage.setItem(CLAVE, prendida ? 'si' : 'no'); } catch (e) { /* idem */ }
@@ -263,5 +272,5 @@ const Pua = (() => {
         return prendida;
     }
 
-    return { preparar, apoyar, levantar, alternar, prendida: () => prendida };
+    return { preparar, apoyar, levantar, alternar, nivel, prendida: () => prendida };
 })();

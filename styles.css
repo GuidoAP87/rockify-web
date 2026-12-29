@@ -34,6 +34,7 @@ img:not([src]) { visibility: hidden; } /* todavía no se sabe cuál va */
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+h1:focus { outline: none; } /* al cambiar de página el foco va al título, que no se toca */
 
 ::-webkit-scrollbar { width: 11px; }
 ::-webkit-scrollbar-track { background: var(--noche); }
@@ -42,6 +43,9 @@ button { font: inherit; color: inherit; }
 /* --- Barra de arriba --- */
 .navbar { position: sticky; top: 0; z-index: 800; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 8px var(--margen) 11px; background: var(--noche); }
 .navbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--celeste) 33.3%, var(--papel) 33.3% 66.6%, var(--celeste) 66.6%); }
+/* La página que se pidió está tardando: la bandera corre (ver rutas.js) */
+.yendo .navbar::after { background-size: 50% 100%; animation: bandera .8s linear infinite; }
+@keyframes bandera { to { background-position: 100% 0; } }
 .logo-container { display: flex; align-items: center; gap: 13px; text-decoration: none; }
 .logo-text { font: 400 1.95rem/1 var(--fuente-86); letter-spacing: 1px; }
 .logo-disco { width: 52px; height: 52px; display: block; }

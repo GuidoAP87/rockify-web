@@ -164,8 +164,8 @@
 
 /* --- Botones --- */
 .sala :where(button) { font: inherit; color: inherit; cursor: pointer; }
-.sala-boton { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1rem; transition: background .2s, color .2s, transform .15s; }
-.sala-boton:hover { background: rgba(246, 241, 231, .12); }
+.sala-boton { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1rem; transition: background .2s, color .2s, transform .15s; }
+@media (hover: hover) { .sala-boton:hover { background: rgba(246, 241, 231, .12); } } /* con el dedo quedaría pegado */
 .sala-boton:active { transform: scale(.94); }
 .sala-boton.con-texto { display: flex; align-items: center; justify-content: center; gap: 9px; width: auto; height: 40px; padding: 0 14px; border-radius: 8px; font-size: .92rem; font-weight: 600; }
 .sala :focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
@@ -226,10 +226,10 @@
 .sala-aviso { color: #ffd766; font-size: .92rem; line-height: 1.45; text-overflow: ellipsis; }
 .sala-aviso:empty, .sala-aviso:not(:empty) + .sala-de { display: none; }
 
-.sala-avance input { appearance: none; width: 100%; height: 16px; margin: 0; border-radius: 3px; cursor: pointer; background: linear-gradient(90deg, var(--sol) var(--parte, 0%), rgba(246, 241, 231, .26) var(--parte, 0%)) center / 100% 4px no-repeat; }
+.sala-abajo input { appearance: none; width: 100%; height: 16px; margin: 0; border-radius: 3px; cursor: pointer; background: linear-gradient(90deg, var(--llena, var(--sol)) var(--parte, 0%), rgba(246, 241, 231, .26) var(--parte, 0%)) center / 100% 4px no-repeat; }
 .sala-avance input:disabled { cursor: default; }
-.sala-avance input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
-.sala-avance input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.sala-abajo input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.sala-abajo input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
 .sala-avance input:disabled::-webkit-slider-thumb { visibility: hidden; }
 .sala-avance input:disabled::-moz-range-thumb { visibility: hidden; }
 .sala-avance time { font-variant-numeric: tabular-nums; font-size: .8rem; line-height: 1.4; color: #cfc7b9; }
@@ -238,6 +238,30 @@
 .sala-boton.sala-play { width: 48px; height: 48px; background: var(--sol); color: #17120a; font-size: 1.08rem; }
 .sala-boton.sala-play:hover { background: #ffd75e; }
 .sala-play .fa-play { translate: 8%; } /* a ojo queda más al medio */
+/* Todavía no llegó: una luz da vueltas alrededor */
+.cargando .sala-play::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid rgba(246, 241, 231, .16); border-top-color: var(--sol); animation: gira .9s linear infinite; }
+
+/* Aleatorio y repetir: prendidos se ponen amarillos, con un punto abajo */
+.sala-modo { color: #b9b0a1; }
+.sala-modo:is([aria-pressed="true"], [data-modo="disco"], [data-modo="tema"]) { color: var(--sol); }
+.sala-modo:is([aria-pressed="true"], [data-modo="disco"], [data-modo="tema"])::after { content: ''; position: absolute; left: 50%; bottom: 5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+.sala-modo[data-modo="tema"]::before { content: '1'; position: absolute; top: 5px; right: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--sol); color: #17120a; font-size: .66rem; line-height: 14px; font-weight: 800; text-align: center; }
+
+/* El volumen: si hay lugar, la barra va al lado del parlante; si no, aparece arriba. En lo que se
+   maneja con el dedo no está: para eso son los botones del aparato. */
+.sala-derecha { display: flex; align-items: center; gap: 14px; }
+.sin-volumen .sala-volumen { display: none; }
+.sala-volumen { --llena: #f6f1e7; position: relative; }
+.sala-volumen span { position: absolute; z-index: 1; right: 0; bottom: calc(100% + 8px); display: none; padding: 9px 16px; border-radius: 10px; background: #1d1b22; box-shadow: 0 8px 26px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(246, 241, 231, .14); }
+.sala-volumen span::after { content: ''; position: absolute; inset: 100% 0 auto; height: 10px; } /* para llegar con el mouse sin que se vaya */
+.sala-volumen:is(:hover, :has(:focus-visible)) span { display: block; }
+.sala-volumen input { display: block; width: 116px; }
+@media (min-width: 1000px) {
+    .sala[data-forma="ancha"]:not(.mini) .sala-volumen { display: flex; align-items: center; gap: 4px; }
+    .sala[data-forma="ancha"]:not(.mini) .sala-volumen span { position: static; display: block; padding: 0 4px; background: none; box-shadow: none; }
+    .sala[data-forma="ancha"]:not(.mini) .sala-volumen span::after { display: none; }
+    .sala[data-forma="ancha"]:not(.mini).sin-volumen .sala-volumen { display: none; }
+}
 
 .sala:not(.mini) .sala-abajo {
     position: absolute; z-index: 3; inset: auto auto 0 0; width: 100%; height: var(--abajo); padding: 0 26px;
@@ -246,12 +270,13 @@
 }
 .sala:not(.mini) .sala-datos { grid-area: datos; }
 .sala:not(.mini) .sala-controles { grid-area: controles; }
+.sala:not(.mini) .sala-derecha { grid-area: nota; justify-self: end; }
 .sala:not(.mini) .sala-avance { grid-area: avance; min-width: 0; display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; gap: 10px; }
 .sala-avance time:last-child { order: 1; text-align: right; }
 .sala-avance time { order: -1; }
 
 /* La nota: donde no se llega a leer la hoja de la pared */
-.sala-nota { grid-area: nota; justify-self: end; position: relative; width: 78px; height: 62px; padding: 5px 9px; border: 0; overflow: hidden; background: linear-gradient(transparent 21px, var(--pauta) 21px 22px, transparent 22px), var(--papel); color: var(--tinta); font-family: var(--letra); font-weight: 600; text-align: left; transform: rotate(2.4deg); box-shadow: 0 5px 14px rgba(0, 0, 0, .5); transition: transform .2s; }
+.sala-nota { position: relative; width: 78px; height: 62px; padding: 5px 9px; border: 0; overflow: hidden; background: linear-gradient(transparent 21px, var(--pauta) 21px 22px, transparent 22px), var(--papel); color: var(--tinta); font-family: var(--letra); font-weight: 600; text-align: left; transform: rotate(2.4deg); box-shadow: 0 5px 14px rgba(0, 0, 0, .5); transition: transform .2s; }
 .sala-nota:hover { transform: rotate(0) translateY(-3px); }
 .sala-nota b { display: block; font-size: 1.28rem; line-height: 17px; color: var(--roja); }
 .sala-nota i { display: block; font-size: 9px; line-height: 8.4px; font-style: normal; white-space: nowrap; opacity: .82; }
@@ -259,7 +284,7 @@
 
 /* --- La hoja grande ---
    Se despega de la pared (o sale de la nota) y viene adelante. Nunca tapa la tele. */
-.sala-panel { display: none; position: absolute; z-index: 4; left: 12px; right: calc(100% - var(--tele-izq) + 10px); top: calc(var(--arriba) + 2px); bottom: var(--panel-abajo); max-width: 640px; margin-inline: auto; flex-direction: column; background: linear-gradient(90deg, transparent 46px, rgba(214, 70, 80, .42) 46px 47px, transparent 47px), var(--papel); color: var(--tinta); font: 600 1.42rem/1.2 var(--letra); box-shadow: 0 24px 70px rgba(0, 0, 0, .62), 0 2px 6px rgba(0, 0, 0, .5); transform: rotate(-.5deg); }
+.sala-panel { container: hoja / inline-size; display: none; position: absolute; z-index: 4; left: 12px; right: calc(100% - var(--tele-izq) + 10px); top: calc(var(--arriba) + 2px); bottom: var(--panel-abajo); max-width: 640px; margin-inline: auto; flex-direction: column; background: linear-gradient(90deg, transparent 46px, rgba(214, 70, 80, .42) 46px 47px, transparent 47px), var(--papel); color: var(--tinta); font: 600 1.42rem/1.2 var(--letra); box-shadow: 0 24px 70px rgba(0, 0, 0, .62), 0 2px 6px rgba(0, 0, 0, .5); transform: rotate(-.5deg); }
 .compacta .sala-panel .sala-solapas { height: 48px; }
 .con-lista .sala-panel { display: flex; animation: hoja-viene .5s cubic-bezier(.2, .75, .25, 1); }
 @keyframes hoja-viene { from { transform: translate(var(--de-x), var(--de-y)) rotate(1deg) scale(var(--de-k)); } }
@@ -273,9 +298,23 @@
 .sala-solapas button[aria-selected="true"] { opacity: 1; color: var(--roja); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.4Q26 .6 52 3.2T99 2.4' fill='none' stroke='%23b3262f' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 calc(100% - 4px) / 100% 6px no-repeat; }
 .sala-solapas small { font-size: .74em; }
 .sala-solapas .panel-cerrar { align-self: center; margin-left: auto; width: 44px; height: 44px; padding: 0; font: 1.05rem/1 var(--fuente-base); }
-@media (max-width: 345px) { /* el celular más angosto */
+/* Mezclar y repetir, escritos arriba de los temas: donde abajo no hay lugar para sus botones */
+.sala-mezcla { display: none; }
+.compacta .sala-panel[data-ver="temas"] .sala-mezcla { flex: none; display: flex; gap: 14px; padding: 3px 8px 3px 54px; border-bottom: 1px solid var(--pauta); }
+.sala-mezcla button { height: 40px; padding: 0 6px; border: 0; background: transparent; white-space: nowrap; }
+.sala-mezcla i { margin-right: 7px; font-size: .92rem; color: var(--roja); }
+.sala-mezcla :is([aria-pressed="true"], [data-modo="disco"], [data-modo="tema"]) span { padding: 1px 7px; margin-left: -3px; background: rgba(255, 214, 10, .55); border-radius: 12px 5px 14px 6px / 6px 14px 7px 12px; }
+@container hoja (max-width: 355px) { /* la hoja angosta */
     .sala-panel .sala-solapas { gap: 14px; padding: 0 0 0 48px; }
     .sala-panel .sala-solapas button:not(.panel-cerrar) { font-size: 1.32rem; }
+    .compacta .sala-panel[data-ver="temas"] .sala-mezcla { gap: 4px; padding-left: 46px; font-size: 1.3rem; }
+}
+@container hoja (max-width: 280px) { /* y la más angosta: el celular chico, acostado */
+    .sala-panel .sala-solapas { gap: 10px; padding-left: 42px; }
+    .sala-panel .sala-solapas button:not(.panel-cerrar) { padding-inline: 0; font-size: 1.2rem; }
+    .sala-solapas small, .sala-mezcla i { display: none; }
+    .sala-solapas .panel-cerrar { width: 36px; }
+    .compacta .sala-panel[data-ver="temas"] .sala-mezcla { padding-left: 36px; font-size: 1.2rem; }
 }
 .sala-temas, .sala-discos { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0 10px 0 52px; scrollbar-width: thin; scrollbar-color: rgba(90, 80, 70, .5) transparent; }
 .sala-panel[data-ver="temas"] .sala-discos, .sala-panel[data-ver="discos"] .sala-temas { display: none; }
@@ -309,7 +348,7 @@
 
 /* --- El celular parado: la tele arriba, y la hoja sube desde abajo ---*/
 .sala[data-forma="alta"]:not(.mini) .sala-abajo { padding: 0 18px; column-gap: 14px; grid-template: "datos nota" 56px "avance avance" 24px "controles controles" 58px / minmax(0, 1fr) auto; }
-.sala[data-forma="alta"]:not(.mini) .sala-controles { gap: 20px; }
+.sala[data-forma="alta"]:not(.mini):not(.compacta) .sala-controles { justify-content: space-between; width: 100%; max-width: 330px; margin-inline: auto; gap: 0; }
 .sala[data-forma="alta"]:not(.mini):not(.compacta) .sala-play { width: 56px; height: 56px; font-size: 1.2rem; }
 .sala[data-forma="alta"] .sala-nota { width: 72px; height: 54px; }
 .sala[data-forma="alta"] .sala-panel { left: 8px; right: 8px; top: calc(var(--tele-pie) + 6px); }
@@ -319,6 +358,8 @@
 /* --- El celular acostado: la tele de arriba abajo, y lo demás a su izquierda --- */
 .sala[data-forma="baja"]:not(.mini) :is(.sala-arriba, .sala-abajo) { width: calc(var(--tele-izq) - 4px); container-type: inline-size; }
 @container (max-width: 270px) { .sala-controles [data-hacer="anterior"] { display: none; } }
+@container (max-width: 430px) { .compacta .sala-controles .sala-modo { display: none; } }
+@media (max-width: 460px) { .compacta .sala-controles .sala-modo { display: none; } }
 .sala[data-forma="baja"] .sala-panel { left: 8px; top: 6px; }
 
 /* --- Con poco lugar abajo, todo en un renglón y el avance arriba --- */
@@ -327,6 +368,7 @@
 .sala.compacta:not(.mini) .sala-avance input { display: block; }
 .sala.compacta:not(.mini) .sala-avance time { display: none; }
 .sala.compacta:not(.mini) .sala-controles { gap: 0; }
+.sala.compacta:not(.mini) .sala-derecha { gap: 4px; }
 .sala.compacta:not(.mini) .sala-controles .sala-boton:not(.sala-play) { width: 38px; }
 .sala.compacta:not(.mini) .sala-play { width: 44px; height: 44px; font-size: 1rem; }
 .sala.compacta:not(.mini) .sala-tema { font-size: 1rem; }
@@ -336,15 +378,15 @@
 .sala.compacta .sala-nota { background: linear-gradient(transparent 17px, var(--pauta) 17px 18px, transparent 18px), var(--papel); }
 
 /* --- El reproductor solo, al salir de la sala: una ventanita, con sus botones arriba --- */
-.sala:not(.mini) > :is(.sala-girando, .sala-volver, .sala-sacar), .sala.mini :is(.sala-arriba, .sala-vista, .sala-nota, .sala-panel) { display: none; }
+.sala:not(.mini) > :is(.sala-girando, .sala-volver, .sala-sacar), .sala.mini :is(.sala-arriba, .sala-vista, .sala-nota, .sala-panel, .sala-modo) { display: none; }
 .mini .sala-abajo { display: contents; }
 .sala.mini {
     z-index: 900; inset: auto 18px 18px auto; width: 400px; display: grid; padding: 0 8px 8px; border-radius: 14px; background: #1d1b22;
     box-shadow: 0 18px 50px rgba(0, 0, 0, .62), inset 0 0 0 1px rgba(246, 241, 231, .12);
     grid-template:
-        "girando datos controles volver sacar" 58px
-        "avance avance avance avance avance" auto
-        "video video video video video" auto / auto minmax(0, 1fr) auto auto auto;
+        "girando datos controles volumen volver sacar" 58px
+        "avance avance avance avance avance avance" auto
+        "video video video video video video" auto / auto minmax(0, 1fr) auto auto auto auto;
     align-items: center; animation: mini .35s cubic-bezier(.2, .8, .3, 1) both;
 }
 .sala.mini[hidden] { display: none; }
@@ -352,10 +394,10 @@
 .sala.mini:is(.guardada, :not(.con-video)) { /* sin video queda un renglón */
     padding: 8px 8px 0;
     grid-template:
-        "avance avance avance avance avance" auto
-        "girando datos controles volver sacar" 62px / auto minmax(0, 1fr) auto auto auto;
+        "avance avance avance avance avance avance" auto
+        "girando datos controles volumen volver sacar" 62px / auto minmax(0, 1fr) auto auto auto auto;
 }
-.mini:is(.guardada, :not(.con-video)) .pantalla, .mini.con-video:not(.guardada) .sala-girando { display: none; }
+.mini:is(.guardada, :not(.con-video)) :is(.pantalla, .sala-volumen), .mini.con-video:not(.guardada) .sala-girando { display: none; }
 .mini .pantalla { grid-area: video; position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; overflow: hidden; background: #08080b; }
 .mini .pantalla::before { content: ''; position: absolute; inset: -30px; background: var(--tapa) center / cover; filter: blur(22px) brightness(.38) saturate(1.2); }
 .sala-girando { grid-area: girando; width: 46px; height: 46px; margin-left: 4px; border-radius: 50%; background: url('img/sala/vinilo.webp') center / 100% 100%; display: grid; place-items: center; cursor: pointer; animation: gira 1.8s linear infinite; animation-play-state: paused; }
@@ -369,7 +411,8 @@
 .mini .sala-avance { grid-area: avance; display: block; }
 .mini .sala-avance input { display: block; height: 10px; background-size: 100% 3px; border-radius: 0; }
 .mini .sala-avance input::-webkit-slider-thumb { width: 10px; height: 10px; }
-.mini .sala-avance time, .mini [data-hacer="anterior"] { display: none; }
+.mini .sala-avance time { display: none; }
+.mini .sala-derecha { grid-area: volumen; }
 .mini .sala-controles { grid-area: controles; gap: 0; }
 .mini .sala-boton { width: 40px; height: 40px; }
 .mini .sala-boton.sala-play { width: 42px; height: 42px; font-size: .95rem; }
@@ -386,6 +429,13 @@
 }
 @media (max-width: 559px) {
     .sala.mini { inset: auto 0 0; width: auto; padding: 0; border-radius: 16px 16px 0 0; }
+    .mini [data-hacer="anterior"] { display: none; }
+}
+@media (hover: hover) {
+    .sala.mini.con-video:not(.guardada) { overflow: visible; } /* la barra del volumen asoma por arriba, nunca sobre el video */
+}
+@media (hover: hover) and (min-width: 560px) {
+    .mini .sala-boton { width: 36px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

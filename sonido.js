@@ -8,10 +8,14 @@
 // El video se ve en la pantalla del reproductor. YouTube pide que, mientras suena, se vea
 // entero, sin nada encima y de 200 x 200 píxeles como mínimo: no hay que esconderlo, taparlo
 // ni achicarlo más. Y no hay que cambiar la pantalla de lugar en el documento: se corta.
+//
+// Acá están también el volumen, lo que se hace si falla la conexión y las teclas multimedia.
 
 const Sonido = (() => {
     const API = 'https://www.youtube.com/iframe_api';
-    const PACIENCIA = 7000;     // cuánto se espera a que arranque un video antes de avisar
+    const PACIENCIA = 7000;     // cuánto se espera a que arranque un tema antes de avisar
+    const CORTE = 16000;        // y cuánto a que termine de cargar, antes de pedirlo otra vez
+    const INTENTOS = 2;         // cuántas veces se lo vuelve a pedir sin que haga falta tocar nada
 
     const mp3 = new Audio();
     const pedidas = new Map();  // id de la banda → la promesa con sus videos
@@ -21,12 +25,17 @@ const Sonido = (() => {
     let prendida = null;        // la promesa del reproductor listo
     let yt = null;              // el reproductor
     let puesto = null;          // el video que tiene puesto
-    let recien = false;         // se lo está cambiando: lo que diga todavía es del anterior
+    let cambio = '';            // se lo está cambiando, y lo que diga es todavía del anterior: 'ya' si arranca solo, 'quieto' si espera la púa
+    let arrancando = false;     // se le pidió que suene y todavía no empezó
     let fuente = null;          // lo que suena: { mp3 }, { video, otra } o null si no hay nada
+    let segundo = 0;            // por dónde va: ahí se retoma si hay que pedirlo de nuevo
     let pedido = 0;             // cada tema nuevo deja sin efecto al anterior
     let quiere = false;         // la púa está apoyada: tiene que sonar
     let frenado = 0;            // cuándo se lo frenó desde la sala
-    let espera = 0, corte = 0, reloj = 0;
+    let intentos = 0;
+    let cargando = false;       // tiene que sonar y todavía no llegó
+    let cebando = false;        // el mp3 arranca mudo dentro del clic, para que el navegador después lo deje sonar
+    let espera = 0, lento = 0, corte = 0, reloj = 0;
     let avisar = () => {};
 
     // La pantalla: el video, o un cartel si no hay nada para ver
@@ -91,7 +100,7 @@ const Sonido = (() => {
                     videoId: video,
                     playerVars: { playsinline: 1, rel: 0, hl: 'es', origin: window.location.origin },
                     events: {
-                        onReady: e => { clearTimeout(tarde); yt = e.target; listo(yt); },
+                        onReady: e => { clearTimeout(tarde); yt = e.target; aplicarVolumen(); listo(yt); },
                         onStateChange: alCambiar,
                         // El 5 es un tropiezo del reproductor; los demás, que ese video no se deja ver acá
                         onError: e => { if (fuente && fuente.video === puesto) fallo(e.data === 5 ? 'conexion' : 'bloqueado'); }
@@ -108,85 +117,306 @@ const Sonido = (() => {
 
     // YouTube avisa todo lo que pasa, también lo que se toca en el propio video
     function alCambiar({ data }) {
-        const { ENDED, PLAYING, PAUSED, CUED } = window.YT.PlayerState;
-        if (data === CUED) recien = false;
+        const { UNSTARTED, ENDED, PLAYING, PAUSED, BUFFERING, CUED } = window.YT.PlayerState;
+        if (cambio === 'quieto' ? data === CUED : data === UNSTARTED || (fuente && (yt.getVideoUrl() || '').includes(fuente.video))) cambio = '';
         clearTimeout(corte);
         clearInterval(reloj);
-        if (recien || !fuente || fuente.video !== puesto) return;
+        if (cambio || !fuente || fuente.video !== puesto) return;
         if (data === CUED && quiere) yt.playVideo(); // la púa bajó mientras lo cambiaba
         if (data === PLAYING) {
-            clearTimeout(espera);
-            reloj = setInterval(() => avisar('avanza'), 400);
-            if (!quiere && performance.now() - frenado < 700) return; // venía de antes de frenarlo
+            const pedida = arrancando;
+            arrancando = false;
+            calmar();
+            // Lo frenaron cuando todavía estaba por arrancar
+            if (!quiere && (pedida || performance.now() - frenado < 700)) { yt.pauseVideo(); return; }
             const desdeElVideo = !quiere;
             quiere = true;
+            intentos = 0;
+            reloj = setInterval(seguir, 400);
+            acompañar(true);
             avisar(desdeElVideo ? 'sigue' : 'suena');
         } else if (data === PAUSED) {
             // Al mover la barra del video hay una pausa de un instante: esa no cuenta
-            corte = setTimeout(() => { if (quiere) { quiere = false; avisar('pausa'); } }, 450);
+            corte = setTimeout(() => { if (quiere) { quiere = false; calmar(); descansar(); avisar('pausa'); } }, 450);
         } else if (data === ENDED) {
             quiere = false;
+            calmar();
+            descansar();
             avisar('termina');
-        } else avisar('avanza');
+        } else {
+            if (data === BUFFERING && quiere) vigilar();
+            avisar('avanza');
+        }
     }
 
-    function fallo(motivo) {
-        clearTimeout(espera);
-        fuente = { ...fuente, falla: motivo };
-        avisar('falla');
+    let vueltas = 0;
+    function seguir() {
+        segundo = yt.getCurrentTime() || segundo;
+        mirarVolumen();
+        if (++vueltas % 12 === 0) marcarPosicion();
+        avisar('avanza');
     }
 
     function arrancar() {
-        clearTimeout(espera);
-        if (!recien) {
-            if (yt.getPlayerState() === window.YT.PlayerState.PLAYING) return; // ya le dieron play en el video
+        if (cambio !== 'quieto') { // si lo está preparando, arranca solo cuando avise que lo tiene
+            if (yt.getPlayerState() === window.YT.PlayerState.PLAYING && !cambio) return; // ya le dieron play en el video
+            arrancando = true;
             yt.playVideo();
-        } // si lo está cambiando, arranca solo cuando avise que lo tiene
-        espera = setTimeout(() => { if (recien) { recien = false; yt.playVideo(); } avisar('tarda'); }, PACIENCIA);
+        }
+        vigilar();
     }
+
+    // --------------------------------------------------
+    //  Cuando tarda o falla
+    // --------------------------------------------------
+    function ponerCarga(si) {
+        if (cargando === si) return;
+        cargando = si;
+        avisar('carga');
+    }
+
+    // Tiene que sonar y todavía no suena. Enseguida se avisa que está cargando, y si pasa mucho
+    // tiempo se hace algo
+    function vigilar() {
+        clearTimeout(lento);
+        clearTimeout(espera);
+        lento = setTimeout(() => ponerCarga(true), 700);
+        espera = setTimeout(impacientarse, PACIENCIA);
+    }
+
+    function calmar() {
+        clearTimeout(lento);
+        clearTimeout(espera);
+        ponerCarga(false);
+    }
+
+    // Puede ser la conexión. Si no, es que YouTube está pasando un aviso o que el navegador pide
+    // que se toque el video
+    function impacientarse() {
+        if (cambio) { cambio = ''; yt.playVideo(); }
+        const leyendo = fuente.mp3 ? mp3.readyState < 3 : !yt || yt.getPlayerState() === window.YT.PlayerState.BUFFERING;
+        if (leyendo || !navigator.onLine) { espera = setTimeout(() => fallo('conexion'), CORTE - PACIENCIA); return; }
+        ponerCarga(false);
+        avisar('tarda');
+    }
+
+    // Si fue la conexión se vuelve a pedir desde donde iba. Sin internet no tiene sentido insistir:
+    // se espera a que vuelva
+    function fallo(motivo) {
+        const mio = pedido;
+        clearTimeout(lento);
+        clearTimeout(espera);
+        puesto = null; // la próxima vez se carga de nuevo
+        if (motivo === 'conexion' && !navigator.onLine) { ponerCarga(true); return; }
+        if (motivo === 'conexion' && intentos < INTENTOS) {
+            intentos++;
+            ponerCarga(true);
+            espera = setTimeout(() => { if (mio === pedido) cargar(segundo); }, 1200 * intentos);
+            return;
+        }
+        ponerCarga(false);
+        fuente = { ...fuente, falla: motivo };
+        descansar();
+        avisar('falla');
+    }
+
+    window.addEventListener('online', () => {
+        if (!fuente || !(cargando || fuente.falla === 'conexion')) return;
+        intentos = 0;
+        const { falla, ...entera } = fuente;
+        fuente = entera;
+        cargar(segundo);
+    });
 
     // --------------------------------------------------
     //  El mp3
     // --------------------------------------------------
-    mp3.addEventListener('ended', () => { quiere = false; avisar('termina'); });
-    ['timeupdate', 'loadedmetadata'].forEach(e => mp3.addEventListener(e, () => avisar('avanza')));
-    mp3.addEventListener('error', () => { if (fuente && fuente.mp3) fallo('archivo'); });
+    const suenaElMp3 = () => Boolean(fuente && fuente.mp3 && !cebando);
+    mp3.addEventListener('playing', () => { if (suenaElMp3() && quiere) { calmar(); intentos = 0; acompañar(true); avisar('suena'); } });
+    mp3.addEventListener('waiting', () => { if (suenaElMp3() && quiere) vigilar(); });
+    // Lo frenó el sistema: una llamada, o que se desenchufaron los auriculares
+    mp3.addEventListener('pause', () => { if (suenaElMp3() && quiere && mp3.paused && !mp3.ended) { quiere = false; calmar(); descansar(); avisar('pausa'); } });
+    mp3.addEventListener('ended', () => { quiere = false; calmar(); descansar(); avisar('termina'); });
+    ['timeupdate', 'loadedmetadata'].forEach(e => mp3.addEventListener(e, () => { if (suenaElMp3()) { segundo = mp3.currentTime; avisar('avanza'); } }));
+    mp3.addEventListener('error', () => { if (fuente && fuente.mp3) fallo(mp3.error && mp3.error.code === 2 ? 'conexion' : 'archivo'); });
+
+    function sonarMp3() {
+        const mio = pedido;
+        cebando = false;
+        mp3.muted = mudo;
+        vigilar();
+        mp3.play().catch(() => { if (mio === pedido && quiere && !fuente.falla) { calmar(); avisar('tarda'); } });
+    }
+
+    // --------------------------------------------------
+    //  El volumen
+    // --------------------------------------------------
+    // Vale para la música y para el ruido de la púa, y queda guardado. En el celular no se toca:
+    // para eso están los botones del aparato, y el iPhone ni siquiera deja cambiarlo desde acá.
+    const prueba = new Audio();
+    prueba.volume = .5;
+    const esIphone = prueba.volume !== .5;
+    const conVolumen = !esIphone && window.matchMedia('(hover: hover)').matches;
+    let nivel = 1, mudo = false, tocado = 0;
+    try {
+        const v = localStorage.getItem('rockify.volumen');
+        if (conVolumen && v !== null && v >= 0 && v <= 1) nivel = Number(v);
+        mudo = conVolumen && localStorage.getItem('rockify.mudo') === 'si';
+    } catch (e) { /* sin permiso para guardar */ }
+
+    function aplicarVolumen() {
+        if (!conVolumen) return;
+        tocado = performance.now();
+        mp3.volume = nivel;
+        mp3.muted = mudo || cebando;
+        Pua.nivel(mudo ? 0 : nivel);
+        if (!yt) return;
+        yt.setVolume(Math.round(nivel * 100));
+        if (mudo) yt.mute(); else yt.unMute();
+    }
+    aplicarVolumen();
+
+    function ponerVolumen(v, callado = false) {
+        nivel = Math.max(0, Math.min(1, v));
+        mudo = callado;
+        try {
+            localStorage.setItem('rockify.volumen', nivel);
+            localStorage.setItem('rockify.mudo', mudo ? 'si' : 'no');
+        } catch (e) { /* idem */ }
+        aplicarVolumen();
+        avisar('volumen');
+    }
+
+    // También se lo puede cambiar en el propio video
+    function mirarVolumen() {
+        if (!conVolumen || performance.now() - tocado < 1500) return;
+        const v = yt.getVolume() / 100, callado = Boolean(yt.isMuted());
+        if (v >= 0 && (Math.abs(v - nivel) > .015 || callado !== mudo)) ponerVolumen(v, callado); // recién puesto, todavía no lo dice
+    }
+
+    // --------------------------------------------------
+    //  Las teclas multimedia y la pantalla de bloqueo
+    // --------------------------------------------------
+    // El sistema muestra el tema y obedece a sus teclas según quién está sonando, y acá suena el
+    // recuadro de YouTube, que no sabe de discos. Por eso la página acompaña con un audio en
+    // silencio: así se ven el tema, la banda y la tapa, y andan "siguiente" y "anterior".
+    // En el celular, con la página escondida, no: YouTube no permite escuchar un video que no se ve.
+    const sesion = 'mediaSession' in navigator && !esIphone ? navigator.mediaSession : null;
+    const conDedo = window.matchMedia('(pointer: coarse)');
+    const fondo = new Audio();
+    fondo.loop = true;
+    let ficha = null, teclas = {};
+
+    // Diez segundos de nada: en un wav de 8 bits, el silencio es 128
+    function silencio() {
+        const f = 8000, largo = f * 10, b = new ArrayBuffer(44 + largo), v = new DataView(b);
+        const texto = (donde, t) => [...t].forEach((c, i) => v.setUint8(donde + i, c.charCodeAt(0)));
+        texto(0, 'RIFF'); v.setUint32(4, 36 + largo, true); texto(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+        [[20, 1], [22, 1], [32, 1], [34, 8]].forEach(([donde, x]) => v.setUint16(donde, x, true));
+        v.setUint32(24, f, true); v.setUint32(28, f, true); texto(36, 'data'); v.setUint32(40, largo, true);
+        new Uint8Array(b, 44).fill(128);
+        return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+    }
+
+    const apartado = () => document.hidden && conDedo.matches && conVideo();
+
+    function acompañar(si) {
+        if (!sesion) return;
+        if (si && fuente && fuente.video && !apartado()) {
+            if (!fondo.src) fondo.src = silencio();
+            fondo.play().catch(() => {});
+        } else fondo.pause();
+        sesion.playbackState = si ? 'playing' : 'paused';
+        marcarPosicion();
+    }
+
+    // Recién después de que frena el video: si no, el sistema se queda mostrando a YouTube
+    const descansar = () => setTimeout(() => { if (!quiere) acompañar(false); }, 700);
+
+    function marcarPosicion() {
+        const largo = duracion();
+        if (!sesion || !sesion.setPositionState || !largo || !isFinite(largo)) return;
+        sesion.setPositionState({ duration: largo, playbackRate: 1, position: Math.min(largo, tiempo()) });
+    }
+
+    function presentar() {
+        if (!sesion) return;
+        const fuera = apartado();
+        sesion.metadata = ficha && !fuera ? new MediaMetadata({
+            title: ficha.titulo, artist: ficha.artista, album: ficha.disco,
+            artwork: [{ src: new URL(ficha.tapa, document.baseURI).href }]
+        }) : null;
+        Object.entries(teclas).forEach(([tecla, f]) => {
+            try { sesion.setActionHandler(tecla, fuera ? null : f); } catch (e) { /* este navegador no la conoce */ }
+        });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!sesion || !conDedo.matches || !fuente) return;
+        if (document.hidden && conVideo()) { fondo.removeAttribute('src'); fondo.load(); } else if (quiere) acompañar(true);
+        presentar();
+    });
 
     // --------------------------------------------------
     //  Lo que usa la sala
     // --------------------------------------------------
     // Deja listo un tema. Hay que llamarla dentro del clic: así el navegador deja que suene
-    // unos segundos después, cuando baja la púa.
-    async function preparar(disco, i) {
+    // unos segundos después, cuando baja la púa. Con ya no hay púa que esperar: suena apenas llega.
+    async function preparar(disco, i, { ya = false, desde = 0 } = {}) {
         const mio = ++pedido;
-        frenar();
+        intentos = 0;
+        segundo = desde;
+        if (sesion && !fondo.src) { // para que después lo dejen acompañar
+            fondo.src = silencio();
+            fondo.play().then(() => { if (!quiere) fondo.pause(); }).catch(() => {});
+        }
         fuente = buscar(disco, i);
+        // De un video a otro no se frena: se cambia, y así no queda silencio en el medio
+        if (ya && fuente && fuente.video) { calmar(); mp3.pause(); } else frenar();
+        quiere = ya;
         if (fuente === undefined) {
             await deLaBanda(disco.artistId);
             if (mio !== pedido) return;
             fuente = buscar(disco, i) || null;
             avisar('listo'); // ya se sabe qué va en la pantalla, aunque el video tarde
         }
-        if (fuente && fuente.mp3) {
+        if (fuente) await cargar(desde); else avisar('listo');
+    }
+
+    // Pone el video o el mp3 desde un segundo. Si la púa ya bajó, además lo hace sonar
+    async function cargar(desde) {
+        const mio = pedido, { video } = fuente;
+        if (quiere) vigilar();
+        if (!video) {
             mp3.src = fuente.mp3;
-            mp3.muted = true;
-            mp3.play().then(() => { if (!quiere) { mp3.pause(); mp3.currentTime = 0; } mp3.muted = false; })
-                .catch(() => { mp3.muted = false; });
-        } else if (fuente) {
-            const { video } = fuente;
-            try {
-                await prender(video);
-            } catch (e) {
-                if (mio === pedido) fallo('conexion');
-                return;
+            if (desde) mp3.currentTime = desde;
+            if (quiere) sonarMp3();
+            else {
+                cebando = mp3.muted = true;
+                const listo = () => { if (mio !== pedido || !cebando) return; cebando = false; mp3.pause(); mp3.currentTime = desde; mp3.muted = mudo; };
+                mp3.play().then(listo, listo);
             }
-            if (mio !== pedido) return;
-            if (puesto !== video || yt.getCurrentTime() > 0) {
-                puesto = video;
-                recien = true;
-                yt.cueVideoById(video);
-            }
-            if (quiere) arrancar(); // la púa bajó antes de que estuviera listo
+            avisar('listo');
+            return;
+        }
+        try {
+            await prender(video);
+        } catch (e) {
+            if (mio === pedido) fallo('conexion');
+            return;
+        }
+        if (mio !== pedido) return;
+        const mismo = puesto === video, moverlo = desde || yt.getCurrentTime() > 0;
+        if (quiere && mismo) {
+            if (moverlo) yt.seekTo(desde, true);
+            arrancando = true;
+            yt.playVideo();
+        } else if (quiere) {
+            [puesto, cambio, arrancando] = [video, 'ya', true];
+            yt.loadVideoById({ videoId: video, startSeconds: desde });
+        } else if (!mismo || moverlo) {
+            [puesto, cambio] = [video, 'quieto'];
+            yt.cueVideoById({ videoId: video, startSeconds: desde });
         }
         avisar('listo');
     }
@@ -195,33 +425,46 @@ const Sonido = (() => {
     function tocar() {
         quiere = true;
         if (!fuente || fuente.falla) return;
-        if (fuente.mp3) {
-            mp3.muted = false;
-            mp3.play().catch(() => avisar('tarda'));
-        } else if (yt && puesto === fuente.video) arrancar();
+        if (fuente.mp3) sonarMp3();
+        else if (yt && puesto === fuente.video) arrancar();
+        else vigilar();
     }
 
     function frenar() {
         quiere = false;
         frenado = performance.now();
-        clearTimeout(espera);
+        calmar();
         mp3.pause();
-        if (yt && [1, 3].includes(yt.getPlayerState())) yt.pauseVideo();
+        if (yt && (arrancando || [1, 3].includes(yt.getPlayerState()))) yt.pauseVideo();
+        descansar();
     }
 
     const conVideo = () => Boolean(fuente && fuente.video && !fuente.falla);
-    const alDia = () => conVideo() && yt && puesto === fuente.video && !recien;
+    const alDia = () => conVideo() && yt && puesto === fuente.video && !cambio;
+    const tiempo = () => (fuente && fuente.mp3 ? mp3.currentTime : alDia() ? yt.getCurrentTime() : 0) || 0;
+    const duracion = () => (fuente && fuente.mp3 ? mp3.duration : alDia() ? yt.getDuration() : 0) || 0;
 
     return {
-        pantalla, cartel, deLaBanda, buscar, preparar, tocar, frenar, conVideo,
+        pantalla, cartel, deLaBanda, buscar, preparar, tocar, frenar, conVideo, tiempo, duracion,
         fuente: () => fuente,
-        tiempo: () => (fuente && fuente.mp3 ? mp3.currentTime : alDia() ? yt.getCurrentTime() : 0) || 0,
-        duracion: () => (fuente && fuente.mp3 ? mp3.duration : alDia() ? yt.getDuration() : 0) || 0,
+        cargando: () => cargando,
         // soltando es false mientras se arrastra la barra
-        irA(segundos, soltando = true) {
-            if (fuente && fuente.mp3) mp3.currentTime = segundos;
-            else if (conVideo() && yt) yt.seekTo(segundos, soltando);
+        irA(s, soltando = true) {
+            if (fuente && fuente.mp3) mp3.currentTime = s;
+            else if (alDia()) yt.seekTo(s, soltando);
+            else return;
+            segundo = s;
+            if (soltando) setTimeout(marcarPosicion, 300);
         },
+
+        conVolumen, ponerVolumen,
+        nivel: () => (mudo ? 0 : nivel),
+        // El silencio guarda el volumen que había. Si estaba en cero, vuelve a la mitad
+        silenciar() { ponerVolumen(mudo || nivel ? nivel : .5, !mudo && nivel > 0); },
+
+        // Lo que se ve en el sistema, y qué hacen sus teclas: { play, pause, nexttrack… }
+        presentar(nueva) { ficha = nueva; presentar(); },
+        obedecer(nuevas) { teclas = nuevas; },
         escuchar(f) { avisar = f; }
     };
 })();

@@ -16,10 +16,12 @@ YouTube.
 - `detalle.html` — el modelo de las páginas de las bandas: la ficha y la discografía
 - `album.html` — el modelo de las páginas de los discos: la tapa y los temas
 - `script.js` — render de las tres páginas
+- `rutas.js` — pasa de una página a otra sin recargar, así la música no se corta
 - `buscador.js` — la búsqueda en bandas, discos y canciones
 - `styles.css` — estilos de las páginas
 - `sala.js` y `sala.css` — la sala de escucha: las animaciones del vinilo en 3D y el reproductor
-- `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios
+- `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios; el volumen, los reintentos y las teclas multimedia
+- `cola.js` — qué tema sigue: en orden, mezclados o repitiendo
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
 - `img/compartir.jpg` — la imagen que sale al compartir la portada por WhatsApp o en las redes
@@ -161,6 +163,40 @@ El cuarto, la mesa y la tele son fotos de modelos en 3D. Lo que cambia con cada 
 (las tapas en la pared, el nombre en el neón o en el trapo, los temas, la hora) se
 dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D visto con
 la misma cámara de las fotos.
+
+## El reproductor
+
+Vive afuera de las páginas. Al tocar un enlace del sitio, `rutas.js` pide esa página, cambia lo que
+hay entre el menú y los scripts, y la música sigue. Cada dirección es igual una página de verdad: se
+puede recargar, compartir o abrir en otra pestaña. Lo que se agregue a una página tiene que ir ahí,
+entre el menú y los scripts, y armarse desde `armarPagina`, en `script.js`, que se llama en cada
+cambio. La portada se arma una sola vez y se guarda al salir.
+
+- **Anterior** vuelve a empezar el tema si ya pasaron más de tres segundos; si no, va al de atrás.
+- **Aleatorio** mezcla los temas del disco y no repite ninguno hasta que sonaron todos.
+- **Repetir** tiene tres estados: no, el disco, y el tema.
+- **De un tema al que sigue** en el mismo lado la púa ni se levanta: queda cerca de medio segundo de
+  silencio, lo que tarda YouTube en cambiar de video. También afuera de la sala, donde no hay nada
+  para ver, el cambio es en el acto.
+- **Si algo falla**: a los 0,7 segundos aparece la rueda. Si es la conexión, el tema se pide de nuevo
+  desde donde iba, o cuando vuelve internet. Un video que no se puede ver se saltea, hasta tres
+  seguidos; si lo eligieron a mano, la tele explica qué pasó.
+- **Las teclas multimedia** y el sistema muestran el tema, la banda y la tapa.
+- **En otra pestaña**: si empieza a sonar ahí, acá se pausa.
+
+Quedan guardados en el navegador el volumen, el silencio, los modos y lo último que se escuchó
+(`rockify.volumen`, `rockify.mudo`, `rockify.aleatorio`, `rockify.repetir` y `rockify.ultimo`): en la
+próxima visita está en la esquina, en pausa y donde iba. En lo que se maneja con el dedo no hay barra
+de volumen, para eso están los botones del aparato.
+
+Teclas en la sala: espacio pausa, izquierda y derecha cambian de tema, arriba y abajo mueven el
+volumen, y M silencia.
+
+Con YouTube no se puede emparejar el volumen de los temas, mezclar el final de uno con el principio
+del otro ni seguir con la pantalla del celular bloqueada: el sonido no pasa por la página, no puede
+haber dos videos sonando a la vez y el video se tiene que ver.
+
+## Adentro de la sala
 
 Adentro de la sala no hay paneles. El video se ve en el vidrio de una tele chica, y los
 temas están escritos a mano en una hoja pegada en la pared. Se eligen ahí mismo; para

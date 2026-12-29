@@ -314,7 +314,7 @@ const Buscador = (() => {
         if (tanda.van >= items.length) tanda = null;
         n.fin.hidden = !tanda;
         // En una pantalla muy alta una tanda puede no alcanzar para llenarla
-        if (tanda) requestAnimationFrame(() => { if (n.fin.getBoundingClientRect().top < innerHeight + MARGEN) seguirTanda(); });
+        if (tanda) requestAnimationFrame(() => { if (n.fin.isConnected && n.fin.getBoundingClientRect().top < innerHeight + MARGEN) seguirTanda(); });
     }
 
     const grupo = (tipo, titulo, verTodo, html) => `
@@ -495,6 +495,7 @@ const Buscador = (() => {
 
     function anotarUrlYa() {
         clearTimeout(relojUrl);
+        if (!n.campo || !n.campo.isConnected) return; // la dirección ya es la de otra página
         if (history.state && history.state.sala) return; // la sala está abierta y tiene su propia entrada
         const p = new URLSearchParams();
         if (estado.q.trim()) p.set('q', estado.q.trim());
@@ -576,13 +577,6 @@ const Buscador = (() => {
         });
 
         document.querySelector('.artistas').addEventListener('keydown', conFlechas);
-        document.addEventListener('keydown', e => {
-            if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
-            if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return;
-            e.preventDefault();
-            enfocar();
-        });
-        document.querySelectorAll('a[href="#buscar"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); enfocar('auto'); }));
 
         new IntersectionObserver(entradas => { if (entradas.some(x => x.isIntersecting)) seguirTanda(); }, { rootMargin: `${MARGEN}px 0px` }).observe(n.fin);
 
@@ -612,12 +606,19 @@ const Buscador = (() => {
         if (escrito) { estado.q = escrito; n.campo.value = escrito; }
         conectar();
         pintar();
-        if (location.hash === '#buscar') enfocar();
-        else if (vieneBuscando && !location.hash) subir();
+        if (vieneBuscando && !location.hash) subir();
         // Lo que no se ve al entrar se prepara cuando el navegador está libre
         (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { armarIndice(); armarLomos(); });
         ANCHA.addEventListener('change', armarLomos);
     }
 
-    return { armar };
+    // La portada vuelve a verse, o cambió la dirección: si pide otra búsqueda, se la muestra
+    function retomar() {
+        if (!n.campo || !n.campo.isConnected || !datos.length) return;
+        const { q, ver, de } = estado;
+        leerUrl();
+        if (q.trim() !== estado.q || ver !== estado.ver || de !== estado.de) pintar();
+    }
+
+    return { armar, retomar, enfocar, anotar: anotarUrlYa };
 })();
