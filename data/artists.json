@@ -128,15 +128,42 @@
         "cover": "img/Charly/clics.jpg",
         "year": 1983,
         "songs": [
-          "Nos siguen pegando abajo",
-          "No soy un extraño",
-          "Dos cero uno",
-          "Nuevos trapos",
-          "Bancate ese defecto",
-          "No me dejan salir",
-          "Los dinosaurios",
-          "Plateado sobre plateado (Huellas en el mar)",
-          "Ojos de video tape"
+          {
+            "title": "Nos siguen pegando abajo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/nos-siguen-pegando-abajo.mp3"
+          },
+          {
+            "title": "No soy un extraño",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/no-soy-un-extranio.mp3"
+          },
+          {
+            "title": "Dos cero uno",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/dos-cero-uno.mp3"
+          },
+          {
+            "title": "Nuevos trapos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/nuevos-trapos.mp3"
+          },
+          {
+            "title": "Bancate ese defecto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/bancate-ese-defecto.mp3"
+          },
+          {
+            "title": "No me dejan salir",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/no-me-dejan-salir.mp3"
+          },
+          {
+            "title": "Los dinosaurios",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/los-dinosaurios.mp3"
+          },
+          {
+            "title": "Plateado sobre plateado (Huellas en el mar)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/plateado-sobre-plateado-huellas-en-el-mar.mp3"
+          },
+          {
+            "title": "Ojos de video tape",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/charly-garcia/clics-modernos/ojos-de-video-tape.mp3"
+          }
         ]
       },
       {
@@ -891,17 +918,50 @@
         "cover": "img/Redondos/gulp.jpg",
         "year": 1985,
         "songs": [
-          "Barbazul versus el amor letal",
-          "La bestia pop",
-          "Roto y mal parado",
-          "Pierre, el vitricida",
-          "Unos pocos peligros sensatos",
-          "Yo no me caí del cielo",
-          "Te voy a atornillar",
-          "Superlógico",
-          "Ñam fri fruli fali fru",
-          "El infierno está encantador esta noche",
-          "Criminal mambo"
+          {
+            "title": "Barbazul versus el amor letal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/barbazul-versus-el-amor-letal.mp3"
+          },
+          {
+            "title": "La bestia pop",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/la-bestia-pop.mp3"
+          },
+          {
+            "title": "Roto y mal parado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/roto-y-mal-parado.mp3"
+          },
+          {
+            "title": "Pierre, el vitricida",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/pierre-el-vitricida.mp3"
+          },
+          {
+            "title": "Unos pocos peligros sensatos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/unos-pocos-peligros-sensatos.mp3"
+          },
+          {
+            "title": "Yo no me caí del cielo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/yo-no-me-cai-del-cielo.mp3"
+          },
+          {
+            "title": "Te voy a atornillar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/te-voy-a-atornillar.mp3"
+          },
+          {
+            "title": "Superlógico",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/superlogico.mp3"
+          },
+          {
+            "title": "Ñam fri fruli fali fru",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/nam-fri-fruli-fali-fru.mp3"
+          },
+          {
+            "title": "El infierno está encantador esta noche",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/el-infierno-esta-encantador-esta-noche.mp3"
+          },
+          {
+            "title": "Criminal mambo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/gulp/criminal-mambo.mp3"
+          }
         ]
       },
       {
@@ -927,14 +987,38 @@
         "cover": "img/Redondos/ubaion.jpg",
         "year": 1988,
         "songs": [
-          "Masacre en el puticlub",
-          "Noticias de ayer",
-          "Aquella solitaria vaca cubana",
-          "Todo preso es político",
-          "Vencedores vencidos",
-          "Vamos las bandas",
-          "Ella debe estar tan linda",
-          "Todo un palo"
+          {
+            "title": "Masacre en el puticlub",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/masacre-en-el-puticlub.mp3"
+          },
+          {
+            "title": "Noticias de ayer",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/noticias-de-ayer.mp3"
+          },
+          {
+            "title": "Aquella solitaria vaca cubana",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/aquella-solitaria-vaca-cubana.mp3"
+          },
+          {
+            "title": "Todo preso es político",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/todo-preso-es-politico.mp3"
+          },
+          {
+            "title": "Vencedores vencidos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/vencedores-vencidos.mp3"
+          },
+          {
+            "title": "Vamos las bandas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/vamos-las-bandas.mp3"
+          },
+          {
+            "title": "Ella debe estar tan linda",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/ella-debe-estar-tan-linda.mp3"
+          },
+          {
+            "title": "Todo un palo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/un-baion-para-el-ojo-idiota/todo-un-palo.mp3"
+          }
         ]
       },
       {
@@ -943,15 +1027,42 @@
         "cover": "img/Redondos/bangbang.jpg",
         "year": 1989,
         "songs": [
-          "Héroe del whisky",
-          "Rock para los dientes",
-          "La parabellum del buen psicópata",
-          "Un pacman en el savoy",
-          "Nadie es perfecto",
-          "Esa estrella era mi lujo",
-          "Maldición, va a ser un día hermoso",
-          "Ropa sucia",
-          "Nuestro amo juega al esclavo"
+          {
+            "title": "Héroe del whisky",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/heroe-del-whisky.mp3"
+          },
+          {
+            "title": "Rock para los dientes",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/rock-para-los-dientes.mp3"
+          },
+          {
+            "title": "La parabellum del buen psicópata",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/la-parabellum-del-buen-psicopata.mp3"
+          },
+          {
+            "title": "Un pacman en el savoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/un-pacman-en-el-savoy.mp3"
+          },
+          {
+            "title": "Nadie es perfecto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/nadie-es-perfecto.mp3"
+          },
+          {
+            "title": "Esa estrella era mi lujo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/esa-estrella-era-mi-lujo.mp3"
+          },
+          {
+            "title": "Maldición, va a ser un día hermoso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/maldicion-va-a-ser-un-dia-hermoso.mp3"
+          },
+          {
+            "title": "Ropa sucia",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/ropa-sucia.mp3"
+          },
+          {
+            "title": "Nuestro amo juega al esclavo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/bang-bang-estas-liquidado/nuestro-amo-juega-al-esclavo.mp3"
+          }
         ]
       },
       {
@@ -960,16 +1071,43 @@
         "cover": "img/Redondos/lamosca.jpg",
         "year": 1991,
         "songs": [
-          "Toxi-taxi",
-          "Fusilados por la cruz roja",
-          "Un poco de amor francés",
-          "Mi perro dinamita",
-          "Blues de la artillería",
+          {
+            "title": "Toxi-taxi",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/toxi-taxi.mp3"
+          },
+          {
+            "title": "Fusilados por la cruz roja",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/fusilados-por-la-cruz-roja.mp3"
+          },
+          {
+            "title": "Un poco de amor francés",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/un-poco-de-amor-frances.mp3"
+          },
+          {
+            "title": "Mi perro dinamita",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/mi-perro-dinamita.mp3"
+          },
+          {
+            "title": "Blues de la artillería",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/blues-de-la-artilleria.mp3"
+          },
           "Tarea fina",
-          "El pibe de los astilleros",
-          "Nueva Roma",
-          "Salando las heridas",
-          "Queso ruso"
+          {
+            "title": "El pibe de los astilleros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/el-pibe-de-los-astilleros.mp3"
+          },
+          {
+            "title": "Nueva Roma",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/nueva-roma.mp3"
+          },
+          {
+            "title": "Salando las heridas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/salando-las-heridas.mp3"
+          },
+          {
+            "title": "Queso ruso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/la-mosca-y-la-sopa/queso-ruso.mp3"
+          }
         ]
       },
       {
@@ -1019,18 +1157,54 @@
         "cover": "img/Redondos/corderoatado.jpg",
         "year": 1993,
         "songs": [
-          "Yo caníbal",
-          "Ladrón de mi cerebro",
-          "¡Es hora de levantarse querido! (¿Dormiste bien?)",
-          "Perdiendo el tiempo",
-          "Caña seca y un membrillo",
-          "Soga de Caín",
-          "Lavi-rap",
-          "El arte del buen comer",
-          "¡Lobo, ¿estás?!",
-          "Botija rapado",
-          "San Telmo",
-          "Etiqueta negra"
+          {
+            "title": "Yo caníbal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/yo-canibal.mp3"
+          },
+          {
+            "title": "Ladrón de mi cerebro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/ladron-de-mi-cerebro.mp3"
+          },
+          {
+            "title": "¡Es hora de levantarse querido! (¿Dormiste bien?)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/es-hora-de-levantarse-querido-dormiste-bien.mp3"
+          },
+          {
+            "title": "Perdiendo el tiempo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/perdiendo-el-tiempo.mp3"
+          },
+          {
+            "title": "Caña seca y un membrillo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/cana-seca-y-un-membrillo.mp3"
+          },
+          {
+            "title": "Soga de Caín",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/soga-de-cain.mp3"
+          },
+          {
+            "title": "Lavi-rap",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/lavi-rap.mp3"
+          },
+          {
+            "title": "El arte del buen comer",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/el-arte-del-buen-comer.mp3"
+          },
+          {
+            "title": "¡Lobo, ¿estás?!",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/lobo-estas.mp3"
+          },
+          {
+            "title": "Botija rapado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/botija-rapado.mp3"
+          },
+          {
+            "title": "San Telmo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/san-telmo.mp3"
+          },
+          {
+            "title": "Etiqueta negra",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/cordero-atado-vol-2/etiqueta-negra.mp3"
+          }
         ]
       },
       {
@@ -1039,17 +1213,50 @@
         "cover": "img/Redondos/luzbelito.jpg",
         "year": 1996,
         "songs": [
-          "Luzbelito y las sirenas",
-          "¡Cruz diablo!",
-          "Ella baila con todos",
-          "Fanfarria del cabrío",
-          "Nuotatori professionisti",
-          "Blues de la libertad",
-          "La dicha no es una cosa alegre",
-          "¡Me matan, limón!",
-          "Rock yugular",
-          "Mariposa Pontiac - Rock del país",
-          "Juguetes perdidos"
+          {
+            "title": "Luzbelito y las sirenas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/luzbelito-y-las-sirenas.mp3"
+          },
+          {
+            "title": "¡Cruz diablo!",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/cruz-diablo.mp3"
+          },
+          {
+            "title": "Ella baila con todos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/ella-baila-con-todos.mp3"
+          },
+          {
+            "title": "Fanfarria del cabrío",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/fanfarria-del-cabrio.mp3"
+          },
+          {
+            "title": "Nuotatori professionisti",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/nuotatori-professionisti.mp3"
+          },
+          {
+            "title": "Blues de la libertad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/blues-de-la-libertad.mp3"
+          },
+          {
+            "title": "La dicha no es una cosa alegre",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/la-dicha-no-es-una-cosa-alegre.mp3"
+          },
+          {
+            "title": "¡Me matan, limón!",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/me-matan-limon.mp3"
+          },
+          {
+            "title": "Rock yugular",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/rock-yugular.mp3"
+          },
+          {
+            "title": "Mariposa Pontiac - Rock del país",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/mariposa-pontiac-rock-del-pais.mp3"
+          },
+          {
+            "title": "Juguetes perdidos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/luzbelito/juguetes-perdidos.mp3"
+          }
         ]
       },
       {
@@ -1058,16 +1265,46 @@
         "cover": "img/Redondos/ultimobondi.jpg",
         "year": 1998,
         "songs": [
-          "Las increíbles andanzas del Capitán Buscapina en Cybersiberia",
-          "Estás frito angelito",
-          "El árbol del gran bonete",
-          "Gualicho",
-          "Pogo",
-          "Alien duce",
-          "La pequeña novia del carioca",
-          "Drogocop",
-          "Scaramanzia",
-          "¡Esto es to-to-todo, amigos!"
+          {
+            "title": "Las increíbles andanzas del Capitán Buscapina en Cybersiberia",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/las-increibles-andanzas-del-capitan-buscapina-en-cybersiberia.mp3"
+          },
+          {
+            "title": "Estás frito angelito",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/estas-frito-angelito.mp3"
+          },
+          {
+            "title": "El árbol del gran bonete",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/el-arbol-del-gran-bonete.mp3"
+          },
+          {
+            "title": "Gualicho",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/gualicho.mp3"
+          },
+          {
+            "title": "Pogo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/pogo.mp3"
+          },
+          {
+            "title": "Alien duce",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/alien-duce.mp3"
+          },
+          {
+            "title": "La pequeña novia del carioca",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/la-pequena-novia-del-carioca.mp3"
+          },
+          {
+            "title": "Drogocop",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/drogocop.mp3"
+          },
+          {
+            "title": "Scaramanzia",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/scaramanzia.mp3"
+          },
+          {
+            "title": "¡Esto es to-to-todo, amigos!",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/patricio-rey-y-sus-redonditos-de-ricota/ultimo-bondi-a-finisterre/esto-es-to-to-todo-amigos.mp3"
+          }
         ]
       },
       {
@@ -2063,19 +2300,58 @@
         "cover": "img/LosPiojos/ayayay.jpg",
         "year": 1994,
         "songs": [
-          "Arco",
-          "Babilonia",
-          "Ay ay ay",
-          "Pistolas",
-          "Angelito",
-          "Manise",
-          "Ximenita",
-          "Ando ganas (Llora llora)",
-          "Fumigator",
-          "Muy despacito",
-          "Es sentir",
-          "Te diría",
-          "Arco II"
+          {
+            "title": "Arco",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/arco.mp3"
+          },
+          {
+            "title": "Babilonia",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/babilonia.mp3"
+          },
+          {
+            "title": "Ay ay ay",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/ay-ay-ay.mp3"
+          },
+          {
+            "title": "Pistolas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/pistolas.mp3"
+          },
+          {
+            "title": "Angelito",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/angelito.mp3"
+          },
+          {
+            "title": "Manise",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/manise.mp3"
+          },
+          {
+            "title": "Ximenita",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/ximenita.mp3"
+          },
+          {
+            "title": "Ando ganas (Llora llora)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/ando-ganas-llora-llora.mp3"
+          },
+          {
+            "title": "Fumigator",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/fumigator.mp3"
+          },
+          {
+            "title": "Muy despacito",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/muy-despacito.mp3"
+          },
+          {
+            "title": "Es sentir",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/es-sentir.mp3"
+          },
+          {
+            "title": "Te diría",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/te-diria.mp3"
+          },
+          {
+            "title": "Arco II",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/ay-ay-ay/arco-ii.mp3"
+          }
         ]
       },
       {
@@ -2152,20 +2428,62 @@
         "cover": "img/LosPiojos/verdepaisaje.jpg",
         "year": 2000,
         "songs": [
-          "María y José",
-          "Labios de seda",
-          "Luz de marfil",
-          "Vine hasta aquí",
-          "Globalización",
-          "Fijate",
-          "Reggae rojo y negro",
-          "Ruleta",
-          "Morella",
-          "La luna y la cabra",
-          "Media caña",
-          "Mi babe",
-          "Merecido",
-          "San Jauretche"
+          {
+            "title": "María y José",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/maria-y-jose.mp3"
+          },
+          {
+            "title": "Labios de seda",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/labios-de-seda.mp3"
+          },
+          {
+            "title": "Luz de marfil",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/luz-de-marfil.mp3"
+          },
+          {
+            "title": "Vine hasta aquí",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/vine-hasta-aqui.mp3"
+          },
+          {
+            "title": "Globalización",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/globalizacion.mp3"
+          },
+          {
+            "title": "Fijate",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/fijate.mp3"
+          },
+          {
+            "title": "Reggae rojo y negro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/reggae-rojo-y-negro.mp3"
+          },
+          {
+            "title": "Ruleta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/ruleta.mp3"
+          },
+          {
+            "title": "Morella",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/morella.mp3"
+          },
+          {
+            "title": "La luna y la cabra",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/la-luna-y-la-cabra.mp3"
+          },
+          {
+            "title": "Media caña",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/media-cana.mp3"
+          },
+          {
+            "title": "Mi babe",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/mi-babe.mp3"
+          },
+          {
+            "title": "Merecido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/merecido.mp3"
+          },
+          {
+            "title": "San Jauretche",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/verde-paisaje-del-infierno/san-jauretche.mp3"
+          }
         ]
       },
       {
@@ -2202,19 +2520,58 @@
         "cover": "img/LosPiojos/maquina.jpg",
         "year": 2003,
         "songs": [
-          "Fantasma",
-          "Guadalupe",
-          "Como Alí",
-          "Langostas",
-          "Sudestada",
-          "Motumbo",
-          "Entrando en tu ciudad",
-          "Amor de perros",
-          "Solo y en paz",
-          "Dientes de cordero",
-          "Al desierto",
-          "Canción de cuna",
-          "No parés"
+          {
+            "title": "Fantasma",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/fantasma.mp3"
+          },
+          {
+            "title": "Guadalupe",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/guadalupe.mp3"
+          },
+          {
+            "title": "Como Alí",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/como-ali.mp3"
+          },
+          {
+            "title": "Langostas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/langostas.mp3"
+          },
+          {
+            "title": "Sudestada",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/sudestada.mp3"
+          },
+          {
+            "title": "Motumbo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/motumbo.mp3"
+          },
+          {
+            "title": "Entrando en tu ciudad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/entrando-en-tu-ciudad.mp3"
+          },
+          {
+            "title": "Amor de perros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/amor-de-perros.mp3"
+          },
+          {
+            "title": "Solo y en paz",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/solo-y-en-paz.mp3"
+          },
+          {
+            "title": "Dientes de cordero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/dientes-de-cordero.mp3"
+          },
+          {
+            "title": "Al desierto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/al-desierto.mp3"
+          },
+          {
+            "title": "Canción de cuna",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/cancion-de-cuna.mp3"
+          },
+          {
+            "title": "No parés",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-piojos/maquina-de-sangre/no-pares.mp3"
+          }
         ]
       },
       {
@@ -2306,18 +2663,54 @@
         "cover": "img/Intoxicados/buendia.jpg",
         "year": 2001,
         "songs": [
-          "Mi inteligencia intrapersonal",
-          "Canta",
-          "Raptado",
-          "Se fue al cielo",
-          "Quieren rock",
-          "Viviendo con él",
-          "Yo no fui",
-          "Un gran camping",
-          "Religión",
-          "La hija del diablo",
-          "Como ganado",
-          "El rey"
+          {
+            "title": "Mi inteligencia intrapersonal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/mi-inteligencia-intrapersonal.mp3"
+          },
+          {
+            "title": "Canta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/canta.mp3"
+          },
+          {
+            "title": "Raptado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/raptado.mp3"
+          },
+          {
+            "title": "Se fue al cielo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/se-fue-al-cielo.mp3"
+          },
+          {
+            "title": "Quieren rock",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/quieren-rock.mp3"
+          },
+          {
+            "title": "Viviendo con él",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/viviendo-con-el.mp3"
+          },
+          {
+            "title": "Yo no fui",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/yo-no-fui.mp3"
+          },
+          {
+            "title": "Un gran camping",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/un-gran-camping.mp3"
+          },
+          {
+            "title": "Religión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/religion.mp3"
+          },
+          {
+            "title": "La hija del diablo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/la-hija-del-diablo.mp3"
+          },
+          {
+            "title": "Como ganado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/como-ganado.mp3"
+          },
+          {
+            "title": "El rey",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/buen-dia/el-rey.mp3"
+          }
         ]
       },
       {
@@ -2348,24 +2741,74 @@
         "cover": "img/Intoxicados/otrodia.jpg",
         "year": 2005,
         "songs": [
-          "Prólogo",
-          "Niña de Tilcara",
-          "Nunca quise",
-          "Las cosas que no se tocan",
-          "Fuiste lo mejor",
-          "Una señal",
-          "Te la vamos a dar",
+          {
+            "title": "Prólogo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/prologo.mp3"
+          },
+          {
+            "title": "Niña de Tilcara",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/nina-de-tilcara.mp3"
+          },
+          {
+            "title": "Nunca quise",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/nunca-quise.mp3"
+          },
+          {
+            "title": "Las cosas que no se tocan",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/las-cosas-que-no-se-tocan.mp3"
+          },
+          {
+            "title": "Fuiste lo mejor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/fuiste-lo-mejor.mp3"
+          },
+          {
+            "title": "Una señal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/una-senal.mp3"
+          },
+          {
+            "title": "Te la vamos a dar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/te-la-vamos-a-dar.mp3"
+          },
           {
             "title": "Fuego",
-            "file": "fuego.mp3"
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/fuego.mp3"
           },
-          "Necesito",
-          "Señor kioskero",
-          "Reggae para Mirtha",
-          "Transan",
-          "Hermano tolueno",
-          "Espero que la vida",
-          "Duérmete niño"
+          {
+            "title": "Necesito",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/necesito.mp3"
+          },
+          {
+            "title": "Señor kioskero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/senor-kioskero.mp3"
+          },
+          {
+            "title": "Reggae para Mirtha",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/reggae-para-mirtha.mp3"
+          },
+          {
+            "title": "Transan",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/transan.mp3"
+          },
+          {
+            "title": "Hermano tolueno",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/hermano-tolueno.mp3"
+          },
+          {
+            "title": "Espero que la vida",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/espero-que-la-vida.mp3"
+          },
+          {
+            "title": "Duérmete niño",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/duermete-nino.mp3"
+          },
+          {
+            "title": "Fuego (En vivo)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/fuego-en-vivo.mp3"
+          },
+          {
+            "title": "Nunca quise (En vivo)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otro-dia-en-el-planeta-tierra/nunca-quise-en-vivo.mp3"
+          }
         ]
       },
       {
@@ -5116,19 +5559,58 @@
         "cover": "img/La25/asies.jpg",
         "year": 2002,
         "songs": [
-          "Hasta el 66",
-          "Chico común",
-          "Quiero 25",
-          "Mil canciones",
-          "Así es el rock and roll",
-          "Dando vueltas",
-          "Que algo vuelva a suceder",
-          "Canción de barrios bajos",
-          "Desde el cielo",
-          "Galopando",
-          "Astillas",
-          "Varias emociones",
-          "Volver a casa"
+          {
+            "title": "Hasta el 66",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/hasta-el-66.mp3"
+          },
+          {
+            "title": "Chico común",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/chico-comun.mp3"
+          },
+          {
+            "title": "Quiero 25",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/quiero-25.mp3"
+          },
+          {
+            "title": "Mil canciones",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/mil-canciones.mp3"
+          },
+          {
+            "title": "Así es el rock and roll",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/asi-es-el-rock-and-roll.mp3"
+          },
+          {
+            "title": "Dando vueltas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/dando-vueltas.mp3"
+          },
+          {
+            "title": "Que algo vuelva a suceder",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/que-algo-vuelva-a-suceder.mp3"
+          },
+          {
+            "title": "Canción de barrios bajos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/cancion-de-barrios-bajos.mp3"
+          },
+          {
+            "title": "Desde el cielo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/desde-el-cielo.mp3"
+          },
+          {
+            "title": "Galopando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/galopando.mp3"
+          },
+          {
+            "title": "Astillas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/astillas.mp3"
+          },
+          {
+            "title": "Varias emociones",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/varias-emociones.mp3"
+          },
+          {
+            "title": "Volver a casa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/asi-es-el-rock-and-roll/volver-a-casa.mp3"
+          }
         ]
       },
       {
@@ -5774,21 +6256,67 @@
         "cover": "img/ViejasLocas/especial.jpg",
         "year": 1999,
         "songs": [
-          "Estamos llegando",
-          "Todo sigue igual",
-          "Me gustas mucho",
-          "Una espina en el ojo",
-          "Homero",
-          "¿Qué vas a hacer tan sola hoy?",
-          "Una vez más",
-          "Legalícenla",
-          "Excusas",
-          "Sé que lo atraparé",
-          "638...",
-          "Niños",
+          {
+            "title": "Estamos llegando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/estamos-llegando.mp3"
+          },
+          {
+            "title": "Todo sigue igual",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/todo-sigue-igual.mp3"
+          },
+          {
+            "title": "Me gustas mucho",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/me-gustas-mucho.mp3"
+          },
+          {
+            "title": "Una espina en el ojo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/una-espina-en-el-ojo.mp3"
+          },
+          {
+            "title": "Homero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/homero.mp3"
+          },
+          {
+            "title": "¿Qué vas a hacer tan sola hoy?",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/que-vas-a-hacer-tan-sola-hoy.mp3"
+          },
+          {
+            "title": "Una vez más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/una-vez-mas.mp3"
+          },
+          {
+            "title": "Legalícenla",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/legalicenla.mp3"
+          },
+          {
+            "title": "Excusas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/excusas.mp3"
+          },
+          {
+            "title": "Sé que lo atraparé",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/se-que-lo-atrapare.mp3"
+          },
+          {
+            "title": "638...",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/638.mp3"
+          },
+          {
+            "title": "Niños",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/ninos.mp3"
+          },
           "Descansar en paz",
-          "Una piba como vos",
-          "El árbol de la vida / Voy a dejarte"
+          {
+            "title": "Una piba como vos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/una-piba-como-vos.mp3"
+          },
+          {
+            "title": "El árbol de la vida / Voy a dejarte",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/el-arbol-de-la-vida-voy-a-dejarte.mp3"
+          },
+          {
+            "title": "Descansar en paz (Remix)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/viejas-locas/especial/descansar-en-paz-remix.mp3"
+          }
         ]
       },
       {
@@ -10301,18 +10829,54 @@
         "cover": "img/Fundamentalistas/elperfume.jpg",
         "year": 2010,
         "songs": [
-          "¡Todos a los botes!",
-          "No es Dios todo lo que reluce",
-          "Ceremonia durante la tormenta",
-          "Torito es muerto",
-          "Satelital",
-          "Chante noire",
-          "Vino Mariani",
-          "Zzzzzzz...",
-          "El tábano en la oreja",
-          "Submarino soluble",
-          "Black Russian",
-          "Una rata muerta entre los geranios"
+          {
+            "title": "¡Todos a los botes!",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/todos-a-los-botes.mp3"
+          },
+          {
+            "title": "No es Dios todo lo que reluce",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/no-es-dios-todo-lo-que-reluce.mp3"
+          },
+          {
+            "title": "Ceremonia durante la tormenta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/ceremonia-durante-la-tormenta.mp3"
+          },
+          {
+            "title": "Torito es muerto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/torito-es-muerto.mp3"
+          },
+          {
+            "title": "Satelital",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/satelital.mp3"
+          },
+          {
+            "title": "Chante noire",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/chante-noire.mp3"
+          },
+          {
+            "title": "Vino Mariani",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/vino-mariani.mp3"
+          },
+          {
+            "title": "Zzzzzzz...",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/zzzzzzz.mp3"
+          },
+          {
+            "title": "El tábano en la oreja",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/el-tabano-en-la-oreja.mp3"
+          },
+          {
+            "title": "Submarino soluble",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/submarino-soluble.mp3"
+          },
+          {
+            "title": "Black Russian",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/black-russian.mp3"
+          },
+          {
+            "title": "Una rata muerta entre los geranios",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-fundamentalistas/el-perfume-de-la-tempestad/una-rata-muerta-entre-los-geranios.mp3"
+          }
         ]
       },
       {
@@ -13053,5 +13617,87 @@
         "epigrafe": "Puertas (2025)"
       }
     ]
+  },
+  {
+    "id": 404219905,
+    "name": "Mano & Los Auténticos Decadentes",
+    "image": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/mano-los-autenticos-decadentes/fosforo/fosforo.webp",
+    "topSongs": [
+      "Fósforo"
+    ],
+    "discography": [
+      {
+        "title": "Fósforo",
+        "year": 2026,
+        "cover": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/mano-los-autenticos-decadentes/fosforo/fosforo.webp",
+        "songs": [
+          {
+            "title": "Fósforo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/mano-los-autenticos-decadentes/fosforo/fosforo.mp3"
+          }
+        ]
+      }
+    ],
+    "bio": "Parte del catálogo de Rockify."
+  },
+  {
+    "id": 9054227,
+    "name": "Sumo",
+    "image": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/la-rubia-tarada.webp",
+    "topSongs": [
+      "La rubia tarada",
+      "Mula plateada",
+      "No acabes"
+    ],
+    "discography": [
+      {
+        "title": "Divididos por la felicidad",
+        "year": 1985,
+        "cover": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/la-rubia-tarada.webp",
+        "songs": [
+          {
+            "title": "La rubia tarada",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/la-rubia-tarada.mp3"
+          },
+          {
+            "title": "Mula plateada",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/mula-plateada.mp3"
+          },
+          {
+            "title": "No acabes",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/no-acabes.mp3"
+          },
+          {
+            "title": "Regtest",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/regtest.mp3"
+          },
+          {
+            "title": "El reggae de paz y amor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/el-reggae-de-paz-y-amor.mp3"
+          },
+          {
+            "title": "Debede",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/debede.mp3"
+          },
+          {
+            "title": "Mejor no hablar de ciertas cosas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/mejor-no-hablar-de-ciertas-cosas.mp3"
+          },
+          {
+            "title": "Divididos por la felicidad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/divididos-por-la-felicidad.mp3"
+          },
+          {
+            "title": "No duermas más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/no-duermas-mas.mp3"
+          },
+          {
+            "title": "Kaya",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/kaya.mp3"
+          }
+        ]
+      }
+    ],
+    "bio": "Parte del catálogo de Rockify."
   }
 ]

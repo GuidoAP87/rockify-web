@@ -265,7 +265,7 @@ const Buscador = (() => {
         return html + escapar(texto.slice(desde));
     }
 
-    const mini = tapa => `img/mini/${tapa.replace(/^img\//, '').replace(/\.\w+$/, '.webp')}`;
+    const mini = tapa => tapa.replace(/^img\/(.*)\.\w+$/, 'img/mini/$1.webp'); // las de la música propia no tienen
 
     function filaCancion({ cancion }, tokens) {
         const { disco, t, titulo } = cancion, { artist, i, album } = disco;
@@ -358,7 +358,7 @@ const Buscador = (() => {
     }
 
     const ROTULOS = {
-        discos: ['Todos', d => `Los ${d < 2000 ? d.slice(2) : d}`, 'Década'],
+        discos: ['Todos', d => d === '0' ? 'Sin año' : `Los ${d < 2000 ? d.slice(2) : d}`, 'Década'],
         canciones: ['Todas', l => l, 'Letra con la que empieza']
     };
 
@@ -587,6 +587,7 @@ const Buscador = (() => {
 
     function armar(artistas) {
         datos = artistas;
+        indice = null;
         const albumes = datos.flatMap(a => a.discography);
         totales = { bandas: datos.length, discos: albumes.length, canciones: albumes.reduce((suma, d) => suma + d.songs.length, 0) };
         const $ = id => document.getElementById(id);

@@ -74,11 +74,14 @@ document.addEventListener('keydown', e => {
 const FUENTES_DE_DATOS = [`data/artists.json${new URL(document.currentScript.src).search}`, 'http://localhost:3000/api/artists'];
 
 async function fetchArtistsData() {
+    const propios = Propios.leer();
     for (const url of FUENTES_DE_DATOS) {
         try {
             const response = await fetch(url);
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             artistsData = await response.json();
+            await propios;
+            Propios.sumar(artistsData);
             return;
         } catch (error) {
             console.warn(`⚠️ No pude leer ${url}:`, error.message);
@@ -113,7 +116,10 @@ function prepararCompartir(titulo, pagina) {
     const boton = document.getElementById('compartir');
     if (!boton) return; // una copia vieja de la página, guardada por el navegador
     const rotulo = boton.querySelector('span'), icono = boton.querySelector('i');
-    const url = new URL(pagina, document.baseURI).href, conMenu = navigator.share && window.matchMedia('(pointer: coarse)').matches;
+    const publicada = document.querySelector('link[rel="canonical"]');
+    const url = publicada ? publicada.href : new URL(pagina, document.baseURI).href, conMenu = navigator.share && window.matchMedia('(pointer: coarse)').matches;
+    // Lo que solo está en la música propia no le andaría a nadie más
+    if (pagina.includes('?') || (!publicada && window.location.hostname === 'localhost')) { boton.remove(); return; }
     let vuelve;
     boton.addEventListener('click', async () => {
         if (conMenu) {
@@ -350,6 +356,7 @@ function usarGenerica() {
 
 function renderHomePage() {
     renderLugares();
+    renderPropios();
     Buscador.armar(artistsData);
 
     document.getElementById('disco-al-azar').addEventListener('click', () => {
@@ -390,6 +397,95 @@ function renderLugares() {
     });
     document.addEventListener('lugar-elegido', marcar);
     marcar();
+}
+
+// Con la carpeta propia cambian los datos: se arman de nuevo, y también la página, sin cortar lo que suena
+async function alCambiarLaMusica() {
+    await fetchArtistsData();
+    Sala.renovar(d => {
+        const artist = d.albumIndex === null ? null : artistsData.find(a => a.id === d.artistId);
+        return artist && artist.discography[d.albumIndex] ? armarDisco(artist, d.albumIndex) : null;
+    });
+    await Rutas.rehacer();
+}
+Propios.cuandoCambie(() => alCambiarLaMusica().catch(e => console.warn('⚠️ La página no se pudo actualizar:', e.message)));
+
+// Los discos que quien escucha tiene en su compu (ver propios.js). Hasta que elige la carpeta se le
+// ofrece; después queda la batea con los suyos.
+function renderPropios() {
+    const $ = id => document.getElementById(id), seccion = $('propios'), aviso = $('propios-aviso'), batea = $('propios-discos');
+    if (!seccion) return;
+    const elegir = $('propios-elegir'), rotulo = elegir.querySelector('span'), todos = $('propios-todos');
+    const discos = artistsData.flatMap(a => a.discography.map((d, i) => ({ a, i, cuantos: Propios.cuantos(d) }))).filter(d => d.cuantos);
+    const carpeta = Propios.nombre(); // null si no eligió ninguna; también con tools/abrir.js, que ya trae los temas puestos
+
+    if (discos.length) {
+        const temas = discos.reduce((suma, d) => suma + d.cuantos, 0);
+        const [sobran, enteros] = carpeta === null ? [0, 0] : [Propios.sinLugar(), Propios.enteros()];
+        const mas = (sobran ? ` Hay ${contar(sobran, 'archivo que no dice', 'archivos que no dicen')} qué tema ${sobran === 1 ? 'es' : 'son'}.` : '')
+            + (enteros ? ` También hay ${contar(enteros, 'disco entero', 'discos enteros')} en un solo archivo: ${enteros === 1 ? 'ese no se puede usar' : 'esos no se pueden usar'}, los temas tienen que estar separados.` : '')
+            + (carpeta === null ? '' : !Propios.conLlave ? ' Al cerrar la página hay que elegirla otra vez.'
+                : Propios.faltaPermiso() ? ' Si el navegador te pide permiso para abrirla, elegí «Permitir en cada visita».' : '');
+        $('propios-titulo').textContent = 'Tus discos';
+        $('propios-bajada').textContent = `${contar(temas, 'tema', 'temas')} de ${contar(discos.length, 'disco', 'discos')} ${temas === 1 ? 'suena' : 'suenan'} desde ${carpeta ? `tu carpeta «${carpeta}»` : 'tus archivos'}, sin video. No se subió nada: solo los escuchás vos.${mas}`;
+        rotulo.textContent = 'Cambiar de carpeta';
+        elegir.classList.remove('boton-sol');
+        elegir.hidden = carpeta === null;
+        $('propios-dejar').hidden = carpeta === null;
+        const FILA = 6, dibujar = lista => { batea.innerHTML = lista.map(d => tarjetaDisco(d.a, d.i, true)).join(''); };
+        dibujar(discos.slice(0, FILA));
+        batea.hidden = false;
+        todos.hidden = discos.length <= FILA;
+        todos.textContent = `Ver los ${discos.length}`;
+        todos.addEventListener('click', () => { batea.classList.remove('batea-corta'); dibujar(discos); todos.hidden = true; });
+        batea.addEventListener('click', e => {
+            const b = e.target.closest('[data-disco]');
+            if (b) ponerDisco(Number(b.dataset.banda), Number(b.dataset.disco), null, b.querySelector('.edicion-foto'));
+        });
+    }
+
+    async function cambiar(hacer) {
+        const antes = rotulo.textContent;
+        aviso.textContent = '';
+        try {
+            const hallado = await hacer((van, total) => { elegir.disabled = true; rotulo.textContent = `Leyendo tu música… ${van} de ${total}`; });
+            if (hallado && !hallado.temas) aviso.textContent = 'En esa carpeta no hay música. Probá con otra.';
+            else if (hallado) {
+                await alCambiarLaMusica();
+                if (!document.getElementById('propios')) return; // ya se fue a otra página
+                document.getElementById('propios').scrollIntoView({ behavior: 'instant' });
+                const cartel = document.getElementById('propios-titulo');
+                cartel.tabIndex = -1;
+                cartel.focus({ preventScroll: true });
+                if (Propios.nombre() !== null && !document.querySelector('#propios-discos .edicion')) {
+                    document.getElementById('propios-aviso').textContent = Propios.enteros() ? 'Ahí hay discos enteros en un solo archivo. Elegí la carpeta que tiene los temas separados.'
+                        : 'No reconocí ningún tema de esa carpeta. Los nombres de los archivos tienen que decir la banda y la canción.';
+                }
+                return;
+            }
+        } catch (e) {
+            console.warn('⚠️ No pude leer la carpeta:', e.message);
+            aviso.textContent = 'No se pudo leer esa carpeta. Probá otra vez.';
+        }
+        elegir.disabled = false;
+        rotulo.textContent = antes;
+    }
+
+    elegir.addEventListener('click', () => cambiar(Propios.elegir));
+    $('propios-dejar').addEventListener('click', () => cambiar(async () => { await Propios.olvidar(); return { temas: 1 }; }));
+
+    // También se puede arrastrar la carpeta hasta acá
+    if (!Propios.conLlave) return;
+    const encima = si => seccion.classList.toggle('soltar', si);
+    seccion.addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); encima(true); } });
+    seccion.addEventListener('dragleave', e => { if (!seccion.contains(e.relatedTarget)) encima(false); });
+    seccion.addEventListener('drop', async e => {
+        e.preventDefault();
+        encima(false);
+        const [cosa] = e.dataTransfer.items, llave = cosa && cosa.kind === 'file' && await cosa.getAsFileSystemHandle();
+        if (llave && llave.kind === 'directory') cambiar(avance => Propios.usar(llave, avance));
+        else aviso.textContent = 'Arrastrá la carpeta entera, no los archivos.';
+    });
 }
 
 // La tarjeta de una banda. nota aclara por qué salió en el buscador: «con Pity Álvarez»
@@ -505,7 +601,9 @@ function renderAlbumPage() {
     document.getElementById('review-artist').href = ficha;
     document.getElementById('review-year').textContent = album.year ? `, editado en ${album.year}` : '';
     document.getElementById('album-tracks-count').textContent = contar(album.songs.length, 'tema', 'temas');
-    document.querySelector('.album-description').hidden = false;   // recién ahora está completo
+    const descripcion = document.querySelector('.album-description'), propios = Propios.cuantos(album);
+    if (propios) descripcion.append(propios === album.songs.length ? ' Suena desde tu carpeta.' : ` ${propios} ${propios === 1 ? 'suena' : 'suenan'} desde tu carpeta.`);
+    descripcion.hidden = false;   // recién ahora está completo
     tapa.onerror = usarGenerica;
     tapa.src = album.cover;
     tapa.alt = `Tapa de ${album.title}`;

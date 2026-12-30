@@ -65,6 +65,21 @@
         <div id="lugares-grid" class="lugares-grid" role="radiogroup" aria-label="Dónde lo escuchás"></div>
     </section>
 
+    <section id="propios" class="container propios">
+        <div class="propios-funda" aria-hidden="true"><span class="propios-vinilo"></span><span class="propios-tapa">mis<br>discos</span></div>
+        <div>
+            <h2 id="propios-titulo">¿Tenés los discos?</h2>
+            <p id="propios-bajada" class="bajada">Elegí la carpeta donde guardás la música. Los temas que reconozca van a sonar desde tus archivos, sin video. No se sube nada: solo los escuchás vos.</p>
+            <div class="propios-botones">
+                <button type="button" id="propios-elegir" class="boton boton-sol"><i class="fas fa-folder-open"></i> <span>Elegir mi carpeta</span></button>
+                <button type="button" id="propios-dejar" class="grupo-ver" hidden>Dejar de usarla</button>
+            </div>
+            <p id="propios-aviso" class="propios-aviso" role="status"></p>
+        </div>
+        <div id="propios-discos" class="batea batea-corta" hidden></div>
+        <button type="button" id="propios-todos" class="grupo-ver" hidden></button>
+    </section>
+
     <main id="artistas" class="container artistas">
         <h2>¿Qué ponemos?</h2>
         <p class="bajada">Buscá una banda, un disco o cualquier canción. Si tocás un tema, el disco sale de la funda y va al tocadiscos.</p>
@@ -103,6 +118,7 @@
 
     <script src="escenas.js?v=2026-12-29b"></script>
     <script src="vinilo.js?v=2026-12-29b"></script>
+    <script src="propios.js?v=2026-12-29b"></script>
     <script src="sonido.js?v=2026-12-29b"></script>
     <script src="cola.js?v=2026-12-29b"></script>
     <script src="rutas.js?v=2026-12-29b"></script>

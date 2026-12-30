@@ -21,6 +21,7 @@ YouTube.
 - `styles.css` — estilos de las páginas
 - `sala.js` y `sala.css` — la sala de escucha: las animaciones del vinilo en 3D y el reproductor
 - `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios; el volumen, los reintentos y las teclas multimedia
+- `propios.js` — la carpeta de música de quien escucha: reconoce los temas y los toca desde su compu, sin subirlos
 - `cola.js` — qué tema sigue: en orden, mezclados o repitiendo
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
@@ -37,6 +38,8 @@ YouTube.
 - `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/`, la de `img/compartir.jpg` y las mesas de `tools/enlaces/`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 - `tools/minis.py` — genera `img/mini/` (necesita Pillow)
+- `tools/preparar_musica.py` — deja listos los temas que ya están en archivos: nombre limpio, volumen parejo, tapa y `data/catalog.json` (necesita ffmpeg)
+- `tools/abrir.js` — abre Rockify en esta PC, con esos temas puestos en sus discos. Lo mismo hace `Abrir Rockify.bat` con doble clic
 - `tools/audio.js` — revisa que los videos coincidan con los discos, y lista los temas que no suenan
 
 Los HTML piden los estilos y los scripts con `?v=fecha`. Al publicar cambios en esos
@@ -56,7 +59,8 @@ npm install
 node index.js
 ```
 
-Y abrir http://localhost:3000.
+Y abrir http://localhost:3000. También se puede con `node tools/abrir.js`, que no necesita instalar
+nada y le suma los temas propios que haya en esa PC. Con `--como-publicado` no los suma.
 
 ## API
 
@@ -151,6 +155,87 @@ video. Se deja en `audio/` y en `data/artists.json` se reemplaza el string por u
 "songs": ["Necesito", { "title": "Fuego", "file": "fuego.mp3" }]
 ```
 
+### Preparar temas propios
+
+`tools/preparar_musica.py` deja listos los temas que ya están en archivos. En `lista.txt` va
+un archivo o una carpeta por línea y, si el archivo no dice bien de quién es, se aclara al lado:
+
+```
+C:\Musica\Mi banda
+C:\Musica\ensayo 3.wav | Mi banda - Mi tema
+```
+
+Si un disco entero está en un solo archivo, van la banda, el disco y dónde empieza cada tema (y,
+si hace falta, dónde termina el último). Los nombres, el orden y la tapa salen de Rockify:
+
+```
+C:\Musica\disco.mp3 | Mi banda - Mi disco | 0:00 4:38.2 8:48.5 12:10
+```
+
+Con `4:38.2-8:40` el tema termina ahí, para saltear lo que hay hasta el siguiente. Si el archivo
+trae otros temas que el disco de Rockify van también los nombres. Y si el disco no está en
+Rockify, además, el año al lado; su tapa es `assets/music/{banda}/{disco}/cover.jpg`:
+
+```
+C:\Musica\disco.mp3 | Mi banda - Mi disco (1985) | 0:00 Mi tema / 4:38.2 Mi otro tema / 8:48.5
+```
+
+También sirve para recortar un solo tema, si el archivo trae algo más, como el comienzo de un videoclip:
+
+```
+C:\Musica\video.mp3 | Mi banda - Mi disco | 0:34-4:10 Mi tema
+```
+
+```bash
+python tools/preparar_musica.py --revisar   # muestra con qué nombre quedaría cada uno
+python tools/preparar_musica.py             # hace los que faltan o cambiaron
+```
+
+Cada tema queda en `assets/music/{banda}/{disco}/{tema}.mp3` (si no se sabe de qué disco es, en
+`assets/music/{banda}/`), a 192 kbps y en -14 LUFS, con su tapa de 600 × 600 al lado. El
+volumen se sube o se baja igual en todo el tema, y un limitador frena solo los golpes que se pasan. El
+archivo lleva escrito de qué banda, disco y año es, que es lo que después lee la página. La
+tapa es la del disco en Rockify; si el tema no está en el sitio, la que trae el archivo. Todo lo
+que hay en esa carpeta se anota en `data/catalog.json`.
+
+Nada de esto se sube: la lista, la música y el catálogo son de cada PC y están en `.gitignore`.
+
+### La carpeta de cada uno
+
+En la portada, «¿Tenés los discos?» deja elegir la carpeta de la compu donde está la música (o arrastrarla
+hasta ahí). Los temas que Rockify reconoce suenan desde esos archivos, también en el sitio publicado, y
+los demás siguen con YouTube. No se sube nada: los archivos los lee el navegador, y cada uno escucha los
+suyos. Es lo que hace `propios.js`:
+
+- Reconoce cada tema por los datos que lleva el mp3 adentro (banda, disco, título y año). Si no los
+  tiene, por el nombre: `Banda/Disco/03 - Tema.mp3`, `Banda - Tema.mp3` y otras formas parecidas.
+  También valen los otros nombres de una banda, los que están en `alias` en `data/artists.json`.
+- Los discos y las bandas que no están en Rockify aparecen al final, solo para quien los tiene.
+- Un disco entero en un solo archivo no sirve: lo avisa. Antes hay que separar los temas, como explica
+  «Preparar temas propios».
+- En Chrome y en Edge la carpeta queda guardada en ese navegador. En la visita siguiente pregunta si la
+  puede abrir: con «Permitir en cada visita» no vuelve a preguntar. Si aparecen discos nuevos en la
+  carpeta, los suma solo al abrir la página. En Firefox y en Safari hay que elegirla cada vez.
+- Si no le dan permiso o falta un archivo, suena el video; si el tema no tiene video, lo explica un cartel.
+
+Para los temas de `assets/music/` alcanza con elegir esa carpeta.
+
+### Escucharlos sin elegir la carpeta
+
+Con doble clic en `Abrir Rockify.bat`, o con `node tools/abrir.js`, Rockify se abre en el navegador
+con esos temas en su lugar: suenan desde el archivo, sin video, y los demás siguen con YouTube. La
+ventana negra que aparece tiene que quedar abierta mientras se escucha.
+
+Es el mismo sitio, servido en `http://localhost:8787/`. Lo único que cambia en el camino es
+`data/artists.json`: cada tema de `data/catalog.json` sale con su archivo, y se suman los que el disco
+no tenía, los discos y las bandas que no están en Rockify. El archivo no se toca y el sitio publicado
+no se entera. Como se arma cada vez, después de preparar más temas alcanza con recargar la página.
+
+La carpeta de los temas está escrita una sola vez: es `AUDIO_BASE_URL`, al principio de
+`tools/abrir.js`. El catálogo guarda la ruta de cada archivo desde ahí, tal como está en el disco, y
+`getAudioUrl()` arma la dirección. El servidor contesta solo a esta PC y entrega cada tema por partes
+(`Range`), así se puede saltar a cualquier momento.
+
 ## La sala de escucha
 
 Al poner un disco se abre el lugar que eligió quien escucha: el vinilo sale de
@@ -177,7 +262,8 @@ cambio. La portada se arma una sola vez y se guarda al salir.
 - **Repetir** tiene tres estados: no, el disco, y el tema.
 - **De un tema al que sigue** en el mismo lado la púa ni se levanta: queda cerca de medio segundo de
   silencio, lo que tarda YouTube en cambiar de video. También afuera de la sala, donde no hay nada
-  para ver, el cambio es en el acto.
+  para ver, el cambio es en el acto. Entre dos mp3 propios no queda ninguno: mientras suena uno se
+  carga el otro, y arranca justo cuando termina. Así los temas pegados suenan como en el disco.
 - **Si algo falla**: a los 0,7 segundos aparece la rueda. Si es la conexión, el tema se pide de nuevo
   desde donde iba, o cuando vuelve internet. Un video que no se puede ver se saltea, hasta tres
   seguidos; si lo eligieron a mano, la tele explica qué pasó.

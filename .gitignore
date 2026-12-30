@@ -3,3 +3,12 @@ npm-debug.log*
 .env
 .DS_Store
 Thumbs.db
+
+# De tools/preparar_musica.py: son de esta PC y no se publican
+lista.txt
+procesados.txt
+assets/music/
+data/catalog.json
+
+# Las autorizaciones para los dueños de la música: tienen datos personales
+permisos/

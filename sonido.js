@@ -4,6 +4,7 @@
 // De dónde sale la música de la sala. Un tema puede tener:
 //   - su video oficial de YouTube, anotado en data/audio/<id de la banda>.json
 //   - un mp3 propio en audio/ (con "file" en data/artists.json), que le gana al video
+//   - un archivo en la carpeta de quien escucha (ver propios.js), que les gana a los dos
 //
 // El video se ve en la pantalla del reproductor. YouTube pide que, mientras suena, se vea
 // entero, sin nada encima y de 200 x 200 píxeles como mínimo: no hay que esconderlo, taparlo
@@ -16,8 +17,9 @@ const Sonido = (() => {
     const PACIENCIA = 7000;     // cuánto se espera a que arranque un tema antes de avisar
     const CORTE = 16000;        // y cuánto a que termine de cargar, antes de pedirlo otra vez
     const INTENTOS = 2;         // cuántas veces se lo vuelve a pedir sin que haga falta tocar nada
+    const RELEVO = 15;          // segundos antes del final en que se carga el mp3 que sigue
 
-    const mp3 = new Audio();
+    let mp3 = new Audio(), otro = new Audio(); // suena uno, y en el otro se carga el que sigue
     const pedidas = new Map();  // id de la banda → la promesa con sus videos
     const leidas = new Map();   // id de la banda → sus videos, cuando ya llegaron
 
@@ -27,6 +29,8 @@ const Sonido = (() => {
     let puesto = null;          // el video que tiene puesto
     let cambio = '';            // se lo está cambiando, y lo que diga es todavía del anterior: 'ya' si arranca solo, 'quieto' si espera la púa
     let arrancando = false;     // se le pidió que suene y todavía no empezó
+    let enCurso = null;         // [disco, i] del tema que se pidió
+    let abriendo = false;       // se está abriendo un archivo de la carpeta propia: puede que el navegador pregunte
     let fuente = null;          // lo que suena: { mp3 }, { video, otra } o null si no hay nada
     let segundo = 0;            // por dónde va: ahí se retoma si hay que pedirlo de nuevo
     let pedido = 0;             // cada tema nuevo deja sin efecto al anterior
@@ -35,6 +39,12 @@ const Sonido = (() => {
     let intentos = 0;
     let cargando = false;       // tiene que sonar y todavía no llegó
     let cebando = false;        // el mp3 arranca mudo dentro del clic, para que el navegador después lo deje sonar
+    let alistado = null;        // el mp3 que ya está cargado en el otro
+    let deAUno = false;         // el navegador solo deja sonar al que se tocó: no se pueden turnar
+    let largada = 0;            // el reloj que lo hace arrancar
+    let demora = 0;             // segundos que pasan desde que se pide un mp3 listo hasta que se lo escucha
+    let medida = null;          // para medirla: cuándo se lo pidió, desde qué segundo y a cuál de los dos
+    let queSigue = () => null;  // [disco, i] del tema que va a seguir de corrido; lo sabe sala.js
     let espera = 0, lento = 0, corte = 0, reloj = 0;
     let avisar = () => {};
 
@@ -53,8 +63,8 @@ const Sonido = (() => {
     // vez se vuelven a pedir.
     function deLaBanda(id) {
         if (!pedidas.has(id)) {
-            pedidas.set(id, fetch(`data/audio/${id}.json`)
-                .then(r => r.ok ? r.json() : {})
+            // De 1000 para arriba son las bandas que solo están en la música propia (ver propios.js): no tienen videos
+            pedidas.set(id, (id < 1000 ? fetch(`data/audio/${id}.json`).then(r => r.ok ? r.json() : {}) : Promise.resolve({}))
                 .then(d => { leidas.set(id, d); return d; })
                 .catch(() => { pedidas.delete(id); return {}; }));
         }
@@ -66,7 +76,7 @@ const Sonido = (() => {
     // Devuelve undefined si los videos de la banda todavía no llegaron.
     function buscar(disco, i) {
         const { titulo, archivo } = disco.temas[i];
-        if (archivo) return { mp3: `audio/${archivo}` };
+        if (archivo && Propios.anda(archivo)) return { mp3: Propios.es(archivo) || /^https?:\/\//i.test(archivo) ? archivo : `audio/${archivo}` };
         const banda = leidas.get(disco.artistId);
         if (!banda) return undefined;
         const anotados = banda[`${disco.titulo} (${disco.anio})`] || banda[disco.titulo] || {};
@@ -231,21 +241,88 @@ const Sonido = (() => {
     // --------------------------------------------------
     //  El mp3
     // --------------------------------------------------
-    const suenaElMp3 = () => Boolean(fuente && fuente.mp3 && !cebando);
-    mp3.addEventListener('playing', () => { if (suenaElMp3() && quiere) { calmar(); intentos = 0; acompañar(true); avisar('suena'); } });
-    mp3.addEventListener('waiting', () => { if (suenaElMp3() && quiere) vigilar(); });
-    // Lo frenó el sistema: una llamada, o que se desenchufaron los auriculares
-    mp3.addEventListener('pause', () => { if (suenaElMp3() && quiere && mp3.paused && !mp3.ended) { quiere = false; calmar(); descansar(); avisar('pausa'); } });
-    mp3.addEventListener('ended', () => { quiere = false; calmar(); descansar(); avisar('termina'); });
-    ['timeupdate', 'loadedmetadata'].forEach(e => mp3.addEventListener(e, () => { if (suenaElMp3()) { segundo = mp3.currentTime; avisar('avanza'); } }));
-    mp3.addEventListener('error', () => { if (fuente && fuente.mp3) fallo(mp3.error && mp3.error.code === 2 ? 'conexion' : 'archivo'); });
+    const suenaElMp3 = a => Boolean(a === mp3 && fuente && fuente.mp3 && !cebando);
+    [mp3, otro].forEach(a => {
+        a.addEventListener('playing', () => { if (suenaElMp3(a) && quiere) empezo(); });
+        a.addEventListener('waiting', () => { if (suenaElMp3(a) && quiere) vigilar(); });
+        // Lo frenó el sistema: una llamada, o que se desenchufaron los auriculares
+        a.addEventListener('pause', () => { if (suenaElMp3(a) && quiere && a.paused && !a.ended) { quiere = false; calmar(); soltar(); descansar(); avisar('pausa'); } });
+        a.addEventListener('ended', () => { if (a === mp3) { quiere = false; calmar(); descansar(); avisar('termina'); } });
+        ['timeupdate', 'loadedmetadata'].forEach(e => a.addEventListener(e, () => { if (suenaElMp3(a)) { segundo = a.currentTime; medir(); alistar(); avisar('avanza'); } }));
+        a.addEventListener('error', () => {
+            if (a !== mp3 || !fuente || !fuente.mp3) return;
+            if (!Propios.es(fuente.mp3)) { fallo(a.error && a.error.code === 2 ? 'conexion' : 'archivo'); return; }
+            Propios.soltar(fuente.mp3); // puede que el archivo haya cambiado: se lo abre otra vez
+            if (!intentos++) { cargar(segundo); return; }
+            Propios.descartar(fuente.mp3);
+            preparar(...enCurso, { ya: quiere, desde: segundo });
+        });
+    });
+
+    function empezo() {
+        calmar();
+        intentos = 0;
+        acompañar(true);
+        avisar('suena');
+    }
 
     function sonarMp3() {
         const mio = pedido;
         cebando = false;
         mp3.muted = mudo;
+        if (!mp3.paused && mp3.readyState > 2) { empezo(); return; } // había arrancado un instante antes
         vigilar();
+        medida = mp3.readyState > 3 ? [performance.now(), mp3.currentTime, mp3] : null;
         mp3.play().catch(() => { if (mio === pedido && quiere && !fuente.falla) { calmar(); avisar('tarda'); } });
+    }
+
+    // En algunos discos un tema está pegado al otro, y no tiene que haber ningún silencio entre los
+    // dos. Cuando falta poco se carga el que sigue, y se lo pide un instante antes de que termine el
+    // que suena: justo lo que tarda en escucharse. Eso depende de la compu y de los auriculares, así
+    // que se mide con cada tema que arranca.
+    function medir() {
+        if (!medida || medida[2] !== mp3 || mp3.currentTime - medida[1] < .5) return;
+        const tardo = (performance.now() - medida[0]) / 1000 - (mp3.currentTime - medida[1]);
+        if (Math.abs(tardo) < .5) demora = demora ? demora + (tardo - demora) / 3 : tardo; // cada medida puede fallar por una centésima
+        medida = null;
+    }
+
+    function alistar() {
+        const falta = mp3.duration - mp3.currentTime;
+        if (!quiere || deAUno || !(falta < RELEVO)) return;
+        const sigue = queSigue(), proxima = sigue && buscar(...sigue), cual = (proxima && proxima.mp3) || null;
+        if (cual !== alistado) {
+            const url = cual && Propios.abrir(cual);
+            if (url && url.then) { url.catch(() => {}); return; } // en el próximo aviso ya está abierto
+            soltar();
+            alistado = cual;
+            if (cual) otro.src = url;
+        }
+        if (!cual || falta > 1 || largada) return;
+        largada = setTimeout(() => {
+            if (!quiere || mp3.paused || mp3.duration - mp3.currentTime > .3) { largada = 0; return; } // lo movieron
+            otro.muted = mudo;
+            medida = [performance.now(), 0, otro];
+            otro.play().catch(e => { deAUno = e.name === 'NotAllowedError'; });
+        }, Math.max(0, falta - (demora || .06)) * 1000);
+    }
+
+    function soltar() {
+        clearTimeout(largada);
+        largada = 0;
+        medida = null;
+        if (otro.paused) return;
+        otro.pause();
+        otro.currentTime = 0;
+    }
+
+    // El que sigue pasa a ser el que suena
+    function relevar() {
+        clearTimeout(largada);
+        largada = 0;
+        alistado = null;
+        [mp3, otro] = [otro, mp3];
+        otro.pause();
     }
 
     // --------------------------------------------------
@@ -267,8 +344,9 @@ const Sonido = (() => {
     function aplicarVolumen() {
         if (!conVolumen) return;
         tocado = performance.now();
-        mp3.volume = nivel;
+        mp3.volume = otro.volume = nivel;
         mp3.muted = mudo || cebando;
+        otro.muted = mudo;
         Pua.nivel(mudo ? 0 : nivel);
         if (!yt) return;
         yt.setVolume(Math.round(nivel * 100));
@@ -364,15 +442,19 @@ const Sonido = (() => {
     // unos segundos después, cuando baja la púa. Con ya no hay púa que esperar: suena apenas llega.
     async function preparar(disco, i, { ya = false, desde = 0 } = {}) {
         const mio = ++pedido;
+        enCurso = [disco, i];
+        abriendo = false;
         intentos = 0;
+        clearTimeout(corte); // la pausa del tema anterior no frena a este
         segundo = desde;
         if (sesion && !fondo.src) { // para que después lo dejen acompañar
             fondo.src = silencio();
             fondo.play().then(() => { if (!quiere) fondo.pause(); }).catch(() => {});
         }
         fuente = buscar(disco, i);
+        const listo = Boolean(ya && !desde && alistado && fuente && fuente.mp3 === alistado && !otro.error && !deAUno);
         // De un video a otro no se frena: se cambia, y así no queda silencio en el medio
-        if (ya && fuente && fuente.video) { calmar(); mp3.pause(); } else frenar();
+        if (listo) { calmar(); relevar(); } else if (ya && fuente && fuente.video) { calmar(); soltar(); mp3.pause(); } else frenar();
         quiere = ya;
         if (fuente === undefined) {
             await deLaBanda(disco.artistId);
@@ -380,21 +462,37 @@ const Sonido = (() => {
             fuente = buscar(disco, i) || null;
             avisar('listo'); // ya se sabe qué va en la pantalla, aunque el video tarde
         }
-        if (fuente) await cargar(desde); else avisar('listo');
+        if (fuente) await cargar(desde, listo);
+        else if (Propios.es(disco.temas[i].archivo)) { fuente = { mp3: disco.temas[i].archivo }; fallo('archivo'); }
+        else avisar('listo');
     }
 
-    // Pone el video o el mp3 desde un segundo. Si la púa ya bajó, además lo hace sonar
-    async function cargar(desde) {
+    // Pone el video o el mp3 desde un segundo, salvo que ya esté listo. Si la púa ya bajó, además lo hace sonar
+    async function cargar(desde, listo = false) {
         const mio = pedido, { video } = fuente;
         if (quiere) vigilar();
         if (!video) {
-            mp3.src = fuente.mp3;
+            const url = listo || Propios.abrir(fuente.mp3);
+            if (url.then) {
+                abriendo = true;
+                calmar();
+                mp3.removeAttribute('src');
+                mp3.load();
+                const demorada = setTimeout(() => { if (Propios.preguntando()) avisar('pregunta'); else ponerCarga(true); }, 700);
+                const abierta = await url.catch(() => null);
+                clearTimeout(demorada);
+                if (mio !== pedido) return;
+                calmar();
+                if (!abierta) return preparar(...enCurso, { ya: quiere, desde }); // queda el video, si lo tiene
+                abriendo = false;
+                mp3.src = abierta;
+            } else if (!listo) mp3.src = url;
             if (desde) mp3.currentTime = desde;
             if (quiere) sonarMp3();
             else {
                 cebando = mp3.muted = true;
-                const listo = () => { if (mio !== pedido || !cebando) return; cebando = false; mp3.pause(); mp3.currentTime = desde; mp3.muted = mudo; };
-                mp3.play().then(listo, listo);
+                const cebado = () => { if (mio !== pedido || !cebando) return; cebando = false; mp3.pause(); mp3.currentTime = desde; mp3.muted = mudo; };
+                mp3.play().then(cebado, cebado);
             }
             avisar('listo');
             return;
@@ -424,7 +522,8 @@ const Sonido = (() => {
     // La púa se apoyó: tiene que sonar, ahora o apenas esté listo
     function tocar() {
         quiere = true;
-        if (!fuente || fuente.falla) return;
+        clearTimeout(corte); // si era una pausa, ya se arrepintió
+        if (!fuente || fuente.falla || abriendo) return;
         if (fuente.mp3) sonarMp3();
         else if (yt && puesto === fuente.video) arrancar();
         else vigilar();
@@ -434,6 +533,7 @@ const Sonido = (() => {
         quiere = false;
         frenado = performance.now();
         calmar();
+        soltar();
         mp3.pause();
         if (yt && (arrancando || [1, 3].includes(yt.getPlayerState()))) yt.pauseVideo();
         descansar();
@@ -450,7 +550,7 @@ const Sonido = (() => {
         cargando: () => cargando,
         // soltando es false mientras se arrastra la barra
         irA(s, soltando = true) {
-            if (fuente && fuente.mp3) mp3.currentTime = s;
+            if (fuente && fuente.mp3) { soltar(); mp3.currentTime = s; }
             else if (alDia()) yt.seekTo(s, soltando);
             else return;
             segundo = s;
@@ -462,6 +562,8 @@ const Sonido = (() => {
         // El silencio guarda el volumen que había. Si estaba en cero, vuelve a la mitad
         silenciar() { ponerVolumen(mudo || nivel ? nivel : .5, !mudo && nivel > 0); },
 
+        // Para que el tema que sigue de corrido no haga ningún silencio
+        alSeguir(f) { queSigue = f; },
         // Lo que se ve en el sistema, y qué hacen sus teclas: { play, pause, nexttrack… }
         presentar(nueva) { ficha = nueva; presentar(); },
         obedecer(nuevas) { teclas = nuevas; },

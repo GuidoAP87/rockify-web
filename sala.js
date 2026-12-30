@@ -286,7 +286,11 @@ const Sala = (() => {
         setInterval(() => { if (abierta) ponerHora(); }, 5000);
 
         Sonido.escuchar(suceso => { if (disco) sucesos[suceso](); });
-        Sonido.cartel.addEventListener('click', e => { if (e.target.closest('button')) irA(tema); });
+        Sonido.alSeguir(() => {
+            const proximo = disco && Cola.repetir() !== 'tema' ? Cola.proximo() : undefined;
+            return proximo !== undefined && (!abierta || deCorrido(proximo)) ? [disco, proximo] : null;
+        });
+        Sonido.cartel.addEventListener('click', e => { if (e.target.closest('button')) { Propios.reintentar(); irA(tema); } });
         const correr = soltando => {
             const parte = n.barra.value / 1000;
             if (deAntes && !Sonido.duracion()) { deAntes.va = deAntes.largo * parte; pintarAvance(); return; }
@@ -326,7 +330,8 @@ const Sala = (() => {
         },
         carga: () => pintarCarga(),
         volumen: () => pintarVolumen(),
-        tarda: () => avisar('Tocá play en el video'), // los avisos, cortos: tienen que entrar en la esquina
+        pregunta: () => avisar('Dale permiso a tu carpeta'),
+        tarda: () => avisar(Sonido.conVideo() ? 'Tocá play en el video' : 'Tocá play otra vez'), // los avisos, cortos: tienen que entrar en la esquina
         falla: () => { pintarEstado(); pintarAvance(); pasarDeLargo(); },
         pausa: () => { if (sonando) alternar(); },
         sigue: () => { if (enPausa) alternar(); },
@@ -809,7 +814,7 @@ const Sala = (() => {
     // La lista es el disco, desde el tema elegido. Sin elegir (null) empieza por donde diga la cola.
     // Mientras no llegan los videos de la banda no se sabe cuáles suenan, y cuentan todos.
     function armarCola(indice) {
-        const puesta = disco, mio = turno, sinSaber = Sonido.buscar(disco, 0) === undefined;
+        const puesta = disco, mio = turno, sinSaber = disco.temas.some((_, i) => Sonido.buscar(disco, i) === undefined);
         tema = Cola.armar(queSuenan(), indice);
         if (sinSaber) Sonido.deLaBanda(disco.artistId).then(() => {
             if (disco !== puesta) return;
@@ -837,12 +842,15 @@ const Sala = (() => {
         Sonido.tocar();
     }
 
-    // Cuando termina un tema sigue el próximo de la cola. Si es el que viene en el mismo lado, la
-    // púa ni se levanta. Cuando no queda ninguno, el brazo vuelve solo y el plato se frena.
+    // El que viene en el mismo lado: la púa ni se levanta
+    const deCorrido = proximo => proximo === tema + 1 && Vinilo.ladoDe(disco.temas.length, proximo) === ladoPuesto;
+
+    // Cuando termina un tema sigue el próximo de la cola. Cuando no queda ninguno, el brazo vuelve
+    // solo y el plato se frena.
     async function seguirSolo() {
-        const antes = tema, proximo = Cola.siguiente();
+        const proximo = Cola.siguiente();
         if (proximo !== null) {
-            irA(proximo, { deCorrido: proximo === antes + 1 && Vinilo.ladoDe(disco.temas.length, proximo) === ladoPuesto });
+            irA(proximo, { deCorrido: deCorrido(proximo) });
             solo = true;
             return;
         }
@@ -907,6 +915,12 @@ const Sala = (() => {
         try { localStorage.setItem(ULTIMO, JSON.stringify(u)); } catch (e) { /* sin permiso para guardar */ }
     }
 
+    // Quien escucha eligió su carpeta: de acá en más, los temas de este disco que tenga suenan desde ahí
+    function renovar(armar) {
+        if (!disco) return;
+        const nuevo = armar(disco);
+        if (nuevo) disco.temas.forEach((t, i) => { if (nuevo.temas[i] && nuevo.temas[i].titulo === t.titulo) t.archivo = nuevo.temas[i].archivo; });
+    }
     function recordar(nuevo, indice, { va = 0, largo = 0 }) {
         if (disco) return; // ya puso otro
         if (!caja) crear();
@@ -1425,7 +1439,7 @@ const Sala = (() => {
     function pintarSonido() {
         caja.querySelectorAll('[data-tema]').forEach(b => {
             const hoja = b.closest('.hoja');
-            if (hoja && hoja.dataset.disco !== disco.clave) return;
+            if ((hoja ? hoja.dataset.disco : listado) !== disco.clave) return; // todavía es la del disco anterior
             const fuente = Sonido.buscar(disco, Number(b.dataset.tema));
             b.dataset.audio = fuente === null ? 'sin audio' : fuente && fuente.otra ? 'otra versión' : '';
             if (b.title) b.title = b.textContent + (b.dataset.audio && ` (${b.dataset.audio})`);
@@ -1474,9 +1488,12 @@ const Sala = (() => {
         if (fuente === undefined) return '<p>Buscando el tema…</p>';
         const enYoutube = (texto, ruta) => `<a href="https://www.youtube.com/${ruta}" target="_blank" rel="noopener">${texto}</a>`;
         const buscar = `results?search_query=${encodeURIComponent(`${disco.artista} ${disco.temas[tema].titulo}`)}`;
-        const [titulo, texto, enlace] = !fuente ? ['Este tema no se puede escuchar acá', 'No encontramos su video oficial.', enYoutube('Buscarlo en YouTube', buscar)]
+        const probar = '<button type="button">Probar de nuevo</button>', propio = Propios.es(disco.temas[tema].archivo);
+        const [titulo, texto, enlace] = propio && !(fuente && fuente.video) ? ['No se pudo abrir tu archivo', 'Puede que falte el permiso, o que ya no esté en la carpeta.', probar]
+            : !fuente ? ['Este tema no se puede escuchar acá', 'No encontramos su video oficial.', enYoutube('Buscarlo en YouTube', buscar)]
             : fuente.falla === 'bloqueado' ? ['Este video no se puede ver acá', 'YouTube solo lo muestra en su sitio.', enYoutube('Verlo en YouTube', `watch?v=${fuente.video}`)]
-            : ['No se pudo cargar el tema', 'Puede ser la conexión, o algo que esté bloqueando a YouTube.', '<button type="button">Probar de nuevo</button>'];
+            : ['No se pudo cargar el tema', fuente.video ? 'Puede ser la conexión, o algo que esté bloqueando a YouTube.'
+                : window.location.hostname === 'localhost' ? 'Fijate que siga abierta la ventana de Rockify.' : 'Puede ser la conexión.', probar];
         return `<strong>${titulo}</strong><p>${texto}</p>${enlace}`;
     }
 
@@ -1549,6 +1566,7 @@ const Sala = (() => {
         suena: () => sonando,
         loUltimo,
         recordar,
+        renovar,
         // script.js conoce las discografías: le dice a la sala qué hay en la batea
         configurar(opciones) {
             vecinos = opciones.vecinos;
