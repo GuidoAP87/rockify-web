@@ -34,7 +34,7 @@ img:not([src]) { visibility: hidden; } /* todavía no se sabe cuál va */
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
-h1:focus, h2:focus { outline: none; } /* al cambiar de página el foco va al título, que no se toca */
+h1:focus { outline: none; } /* al cambiar de página el foco va al título, que no se toca */
 
 ::-webkit-scrollbar { width: 11px; }
 ::-webkit-scrollbar-track { background: var(--noche); }
@@ -99,22 +99,6 @@ h1:focus, h2:focus { outline: none; } /* al cambiar de página el foco va al tí
 .lugar strong { font-size: 1.22rem; line-height: 1.3; display: flex; align-items: center; gap: 10px; }
 .lugar[aria-checked="true"] strong::after { content: 'Tu lugar'; font-size: .78rem; background: var(--sol); color: #17120a; padding: 2px 8px; border-radius: 4px; }
 .lugar-detalle { color: var(--humo); font-size: .96rem; }
-
-/* --- La música propia --- */
-.propios { display: grid; grid-template-columns: clamp(170px, 19vw, 270px) minmax(0, 1fr); gap: 0 clamp(76px, 8vw, 130px); align-items: center; }
-.propios-funda { position: relative; aspect-ratio: 1; }
-.propios-vinilo { position: absolute; inset: 2.5%; border-radius: 50%; background: url('img/sala/vinilo.webp') center / 100% 100%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); transform: translateX(26%); transition: transform .65s cubic-bezier(.2, .8, .3, 1); }
-/* Una funda blanca gastada: el borde del vinilo se le marcó con los años, y tiene el nombre a mano */
-.propios-tapa { position: absolute; inset: 0; display: grid; place-content: center; border-radius: 2px; text-align: center; font: 400 clamp(2.2rem, 3.6vw, 3.5rem)/.86 'Caveat Brush', cursive; color: #23419a; box-shadow: 0 12px 28px rgba(0, 0, 0, .5); transform: rotate(-2deg);
-    background: radial-gradient(circle, transparent 62.5%, rgba(120, 92, 48, .2) 64%, rgba(120, 92, 48, .05) 66%, transparent 67%), linear-gradient(115deg, rgba(255, 255, 255, .5), transparent 45%, rgba(120, 92, 48, .16)), #e9dfc9; }
-.propios:hover .propios-vinilo, .propios.soltar .propios-vinilo { transform: translateX(40%) rotate(120deg); }
-.propios.soltar { outline: 3px dashed var(--sol); outline-offset: -10px; border-radius: 18px; }
-.propios-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
-.propios-aviso { color: var(--sol); font-weight: 600; }
-.propios-aviso:not(:empty) { margin-top: 16px; }
-.propios .batea { grid-column: 1 / -1; margin-top: 46px; }
-.propios .batea[hidden], .propios .boton[hidden] { display: none; }
-.propios #propios-todos { grid-column: 1 / -1; justify-self: start; margin-top: 26px; }
 
 /* --- Bandas --- */
 .grid-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 18px; }
@@ -396,10 +380,6 @@ h1:focus, h2:focus { outline: none; } /* al cambiar de página el foco va al tí
     .nav-links { gap: 14px; }
     .nav-links a { font-size: .92rem; }
     .container { padding-top: 54px; }
-    .propios { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-    .propios-funda { width: 150px; }
-    .propios .batea { margin-top: 8px; }
-    .propios #propios-todos { margin-top: 0; }
     .grid-layout { grid-template-columns: 1fr 1fr; gap: 10px; }
     .edicion h3 { hyphens: auto; hyphenate-limit-chars: 12 4 4; overflow-wrap: break-word; }
     .card-content { padding: 60px 12px 12px; }

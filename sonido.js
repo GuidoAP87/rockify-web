@@ -4,7 +4,6 @@
 // De dónde sale la música de la sala. Un tema puede tener:
 //   - su video oficial de YouTube, anotado en data/audio/<id de la banda>.json
 //   - un mp3 propio en audio/ (con "file" en data/artists.json), que le gana al video
-//   - un archivo en la carpeta de quien escucha (ver propios.js), que les gana a los dos
 //
 // El video se ve en la pantalla del reproductor. YouTube pide que, mientras suena, se vea
 // entero, sin nada encima y de 200 x 200 píxeles como mínimo: no hay que esconderlo, taparlo
@@ -29,8 +28,6 @@ const Sonido = (() => {
     let puesto = null;          // el video que tiene puesto
     let cambio = '';            // se lo está cambiando, y lo que diga es todavía del anterior: 'ya' si arranca solo, 'quieto' si espera la púa
     let arrancando = false;     // se le pidió que suene y todavía no empezó
-    let enCurso = null;         // [disco, i] del tema que se pidió
-    let abriendo = false;       // se está abriendo un archivo de la carpeta propia: puede que el navegador pregunte
     let fuente = null;          // lo que suena: { mp3 }, { video, otra } o null si no hay nada
     let segundo = 0;            // por dónde va: ahí se retoma si hay que pedirlo de nuevo
     let pedido = 0;             // cada tema nuevo deja sin efecto al anterior
@@ -63,7 +60,7 @@ const Sonido = (() => {
     // vez se vuelven a pedir.
     function deLaBanda(id) {
         if (!pedidas.has(id)) {
-            // De 1000 para arriba son las bandas que solo están en la música propia (ver propios.js): no tienen videos
+            // De 1000 para arriba son las bandas que solo están en la música propia (ver tools/abrir.js): no tienen videos
             pedidas.set(id, (id < 1000 ? fetch(`data/audio/${id}.json`).then(r => r.ok ? r.json() : {}) : Promise.resolve({}))
                 .then(d => { leidas.set(id, d); return d; })
                 .catch(() => { pedidas.delete(id); return {}; }));
@@ -76,7 +73,7 @@ const Sonido = (() => {
     // Devuelve undefined si los videos de la banda todavía no llegaron.
     function buscar(disco, i) {
         const { titulo, archivo } = disco.temas[i];
-        if (archivo && Propios.anda(archivo)) return { mp3: Propios.es(archivo) || /^https?:\/\//i.test(archivo) ? archivo : `audio/${archivo}` };
+        if (archivo) return { mp3: /^https?:\/\//i.test(archivo) ? archivo : `audio/${archivo}` };
         const banda = leidas.get(disco.artistId);
         if (!banda) return undefined;
         const anotados = banda[`${disco.titulo} (${disco.anio})`] || banda[disco.titulo] || {};
@@ -249,14 +246,7 @@ const Sonido = (() => {
         a.addEventListener('pause', () => { if (suenaElMp3(a) && quiere && a.paused && !a.ended) { quiere = false; calmar(); soltar(); descansar(); avisar('pausa'); } });
         a.addEventListener('ended', () => { if (a === mp3) { quiere = false; calmar(); descansar(); avisar('termina'); } });
         ['timeupdate', 'loadedmetadata'].forEach(e => a.addEventListener(e, () => { if (suenaElMp3(a)) { segundo = a.currentTime; medir(); alistar(); avisar('avanza'); } }));
-        a.addEventListener('error', () => {
-            if (a !== mp3 || !fuente || !fuente.mp3) return;
-            if (!Propios.es(fuente.mp3)) { fallo(a.error && a.error.code === 2 ? 'conexion' : 'archivo'); return; }
-            Propios.soltar(fuente.mp3); // puede que el archivo haya cambiado: se lo abre otra vez
-            if (!intentos++) { cargar(segundo); return; }
-            Propios.descartar(fuente.mp3);
-            preparar(...enCurso, { ya: quiere, desde: segundo });
-        });
+        a.addEventListener('error', () => { if (a === mp3 && fuente && fuente.mp3) fallo(a.error && a.error.code === 2 ? 'conexion' : 'archivo'); });
     });
 
     function empezo() {
@@ -292,11 +282,9 @@ const Sonido = (() => {
         if (!quiere || deAUno || !(falta < RELEVO)) return;
         const sigue = queSigue(), proxima = sigue && buscar(...sigue), cual = (proxima && proxima.mp3) || null;
         if (cual !== alistado) {
-            const url = cual && Propios.abrir(cual);
-            if (url && url.then) { url.catch(() => {}); return; } // en el próximo aviso ya está abierto
             soltar();
             alistado = cual;
-            if (cual) otro.src = url;
+            if (cual) otro.src = cual;
         }
         if (!cual || falta > 1 || largada) return;
         largada = setTimeout(() => {
@@ -442,8 +430,6 @@ const Sonido = (() => {
     // unos segundos después, cuando baja la púa. Con ya no hay púa que esperar: suena apenas llega.
     async function preparar(disco, i, { ya = false, desde = 0 } = {}) {
         const mio = ++pedido;
-        enCurso = [disco, i];
-        abriendo = false;
         intentos = 0;
         clearTimeout(corte); // la pausa del tema anterior no frena a este
         segundo = desde;
@@ -462,9 +448,7 @@ const Sonido = (() => {
             fuente = buscar(disco, i) || null;
             avisar('listo'); // ya se sabe qué va en la pantalla, aunque el video tarde
         }
-        if (fuente) await cargar(desde, listo);
-        else if (Propios.es(disco.temas[i].archivo)) { fuente = { mp3: disco.temas[i].archivo }; fallo('archivo'); }
-        else avisar('listo');
+        if (fuente) await cargar(desde, listo); else avisar('listo');
     }
 
     // Pone el video o el mp3 desde un segundo, salvo que ya esté listo. Si la púa ya bajó, además lo hace sonar
@@ -472,21 +456,7 @@ const Sonido = (() => {
         const mio = pedido, { video } = fuente;
         if (quiere) vigilar();
         if (!video) {
-            const url = listo || Propios.abrir(fuente.mp3);
-            if (url.then) {
-                abriendo = true;
-                calmar();
-                mp3.removeAttribute('src');
-                mp3.load();
-                const demorada = setTimeout(() => { if (Propios.preguntando()) avisar('pregunta'); else ponerCarga(true); }, 700);
-                const abierta = await url.catch(() => null);
-                clearTimeout(demorada);
-                if (mio !== pedido) return;
-                calmar();
-                if (!abierta) return preparar(...enCurso, { ya: quiere, desde }); // queda el video, si lo tiene
-                abriendo = false;
-                mp3.src = abierta;
-            } else if (!listo) mp3.src = url;
+            if (!listo) mp3.src = fuente.mp3;
             if (desde) mp3.currentTime = desde;
             if (quiere) sonarMp3();
             else {
@@ -523,7 +493,7 @@ const Sonido = (() => {
     function tocar() {
         quiere = true;
         clearTimeout(corte); // si era una pausa, ya se arrepintió
-        if (!fuente || fuente.falla || abriendo) return;
+        if (!fuente || fuente.falla) return;
         if (fuente.mp3) sonarMp3();
         else if (yt && puesto === fuente.video) arrancar();
         else vigilar();

@@ -154,17 +154,6 @@ const Rutas = (() => {
             history.pushState({ ...estado, y: Math.round(window.scrollY) }, '');
         },
 
-        // Cambiaron los datos: la página que se está viendo se arma otra vez, a la misma altura
-        async rehacer() {
-            if (!prendidas) { window.location.reload(); return; }
-            if (actual === null) return; // la primera todavía se está armando
-            const p = actual, pagina = leer(new DOMParser().parseFromString(await pedir(p), 'text/html')), top = window.scrollY;
-            if (p !== actual) { portada = null; return; } // ya se fue a otra
-            actual = portada = null;
-            cambiar(p, pagina);
-            window.scrollTo({ top, behavior: 'instant' });
-        },
-
         // A una dirección escrita como en un enlace: 'index.html#buscar'
         ir(href) {
             const url = new URL(href, RAIZ);

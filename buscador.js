@@ -587,7 +587,6 @@ const Buscador = (() => {
 
     function armar(artistas) {
         datos = artistas;
-        indice = null;
         const albumes = datos.flatMap(a => a.discography);
         totales = { bandas: datos.length, discos: albumes.length, canciones: albumes.reduce((suma, d) => suma + d.songs.length, 0) };
         const $ = id => document.getElementById(id);

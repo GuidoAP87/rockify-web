@@ -21,7 +21,6 @@ YouTube.
 - `styles.css` — estilos de las páginas
 - `sala.js` y `sala.css` — la sala de escucha: las animaciones del vinilo en 3D y el reproductor
 - `sonido.js` — la música: el video oficial de cada tema, en YouTube, y los mp3 propios; el volumen, los reintentos y las teclas multimedia
-- `propios.js` — la carpeta de música de quien escucha: reconoce los temas y los toca desde su compu, sin subirlos
 - `cola.js` — qué tema sigue: en orden, mezclados o repitiendo
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
@@ -194,33 +193,13 @@ python tools/preparar_musica.py             # hace los que faltan o cambiaron
 Cada tema queda en `assets/music/{banda}/{disco}/{tema}.mp3` (si no se sabe de qué disco es, en
 `assets/music/{banda}/`), a 192 kbps y en -14 LUFS, con su tapa de 600 × 600 al lado. El
 volumen se sube o se baja igual en todo el tema, y un limitador frena solo los golpes que se pasan. El
-archivo lleva escrito de qué banda, disco y año es, que es lo que después lee la página. La
-tapa es la del disco en Rockify; si el tema no está en el sitio, la que trae el archivo. Todo lo
-que hay en esa carpeta se anota en `data/catalog.json`.
+archivo lleva escrito de qué banda, disco y año es. La tapa es la del disco en Rockify; si el tema
+no está en el sitio, la que trae el archivo. Todo lo que hay en esa carpeta se anota en
+`data/catalog.json`.
 
 Nada de esto se sube: la lista, la música y el catálogo son de cada PC y están en `.gitignore`.
 
-### La carpeta de cada uno
-
-En la portada, «¿Tenés los discos?» deja elegir la carpeta de la compu donde está la música (o arrastrarla
-hasta ahí). Los temas que Rockify reconoce suenan desde esos archivos, también en el sitio publicado, y
-los demás siguen con YouTube. No se sube nada: los archivos los lee el navegador, y cada uno escucha los
-suyos. Es lo que hace `propios.js`:
-
-- Reconoce cada tema por los datos que lleva el mp3 adentro (banda, disco, título y año). Si no los
-  tiene, por el nombre: `Banda/Disco/03 - Tema.mp3`, `Banda - Tema.mp3` y otras formas parecidas.
-  También valen los otros nombres de una banda, los que están en `alias` en `data/artists.json`.
-- Los discos y las bandas que no están en Rockify aparecen al final, solo para quien los tiene.
-- Un disco entero en un solo archivo no sirve: lo avisa. Antes hay que separar los temas, como explica
-  «Preparar temas propios».
-- En Chrome y en Edge la carpeta queda guardada en ese navegador. En la visita siguiente pregunta si la
-  puede abrir: con «Permitir en cada visita» no vuelve a preguntar. Si aparecen discos nuevos en la
-  carpeta, los suma solo al abrir la página. En Firefox y en Safari hay que elegirla cada vez.
-- Si no le dan permiso o falta un archivo, suena el video; si el tema no tiene video, lo explica un cartel.
-
-Para los temas de `assets/music/` alcanza con elegir esa carpeta.
-
-### Escucharlos sin elegir la carpeta
+### Escucharlos en esta PC
 
 Con doble clic en `Abrir Rockify.bat`, o con `node tools/abrir.js`, Rockify se abre en el navegador
 con esos temas en su lugar: suenan desde el archivo, sin video, y los demás siguen con YouTube. La

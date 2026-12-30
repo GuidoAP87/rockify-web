@@ -26,6 +26,10 @@ const contar = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const escapar = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nombreDe = tema => typeof tema === 'object' ? tema.title : tema;
 
+// La banda o el disco que tiene su foto en otro sitio no lleva página: no hay con qué armarle la
+// imagen. Se ve igual, con detalle.html?id=… y album.html?artistId=…
+const deAca = cosa => !/^https?:/i.test(cosa.image || cosa.cover);
+
 // --------------------------------------------------
 //  Las direcciones
 // --------------------------------------------------
@@ -37,7 +41,7 @@ function asignar(cosas, propuesta, distinguir) {
     const usadas = new Set(cosas.map(c => c.pagina).filter(Boolean)), veces = {};
     cosas.forEach(c => { const d = direccion(propuesta(c)); veces[d] = (veces[d] || 0) + 1; });
     return cosas.map(c => {
-        if (c.pagina) return c;
+        if (c.pagina || !deAca(c)) return c;
         let d = direccion(propuesta(c));
         if (!d) d = `disco-${distinguir(c)}`;               // el disco «?» de Bersuit
         else if (veces[d] > 1) d += `-${distinguir(c)}`;    // los dos que se llaman Ratones Paranoicos
@@ -56,7 +60,7 @@ const normalizar = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLow
 // En orden: las de sus canciones más conocidas, otras repartidas a lo largo de su historia y, al
 // final, los discos en vivo. componer.js se queda con las tres primeras que se vean bien.
 function tapasDe(banda) {
-    const discos = banda.discography, n = discos.length;
+    const discos = banda.discography.filter(deAca), n = discos.length;
     const conocidas = banda.topSongs.map(t => normalizar(nombreDe(t))).map(t => discos.find(d => d.songs.some(s => normalizar(nombreDe(s)) === t))).filter(Boolean);
     const repartidos = [.5, .15, .85, .3, .7, 0, .4, .6, 1].map(x => discos[Math.round(x * (n - 1))]);
     const estudio = d => !/en vivo/i.test(d.title);
@@ -135,10 +139,10 @@ function delDisco(a, d, audio) {
 (async () => {
     const inicio = Date.now(), antes = leer('data/artists.json').toString('utf8');
     const bandas = asignar(JSON.parse(antes), a => a.name, a => a.id).map(a => ({ ...a, discography: asignar(a.discography, d => d.title, d => d.year || 's-f') }));
-    const datos = JSON.stringify(bandas, null, 2).replace(/\n/g, antes.includes('\r\n') ? '\r\n' : '\n');
-    const paginas = bandas.flatMap(a => {
+    const datos = JSON.stringify(bandas, null, 2).replace(/\n/g, antes.includes('\r\n') ? '\r\n' : '\n') + /\s*$/.exec(antes)[0];
+    const conPagina = bandas.filter(deAca), paginas = conPagina.flatMap(a => {
         const audio = fs.existsSync(ruta(`data/audio/${a.id}.json`)) ? JSON.parse(leer(`data/audio/${a.id}.json`)) : {};
-        return [deLaBanda(a), ...a.discography.map(d => delDisco(a, d, audio))];
+        return [deLaBanda(a), ...a.discography.filter(deAca).map(d => delDisco(a, d, audio))];
     });
 
     // Lo que cambió desde la última vez
@@ -173,6 +177,6 @@ function delDisco(a, d, audio) {
         ['index.html', 'compartir.jpg'].forEach(f => fs.rmSync(ruta(`${c}/${f}`), { force: true }));
         if (!fs.readdirSync(ruta(c)).length) fs.rmdirSync(ruta(c));
     });
-    console.log(`Listo en ${Math.round((Date.now() - inicio) / 1000)} s: ${resumen}. En total, ${contar(bandas.length, 'banda', 'bandas')} y ${contar(paginas.length - bandas.length, 'disco', 'discos')}.`);
+    console.log(`Listo en ${Math.round((Date.now() - inicio) / 1000)} s: ${resumen}. En total, ${contar(conPagina.length, 'banda', 'bandas')} y ${contar(paginas.length - conPagina.length, 'disco', 'discos')}.`);
     process.exit(0);
 })().catch(e => { console.error(e.message); process.exit(1); });
