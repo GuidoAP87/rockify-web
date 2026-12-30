@@ -26,7 +26,7 @@ YouTube.
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
 - `img/compartir.jpg` — la imagen que sale al compartir la portada por WhatsApp o en las redes
 - `img/muro/` — las tiras de tapas del fondo de la portada
-- `img/sala/` — las fotos de los lugares, del tocadiscos y de las teles, y la miniatura de cada lugar
+- `img/sala/` — las fotos de los lugares, del tocadiscos, de las teles y de lo que va en su lugar (`adorno-*`), y la miniatura de cada lugar
 - `img/mini/` — la tapa chica y el color del lomo de cada disco, para el buscador
 - `data/artists.json` — la base de datos completa: discografías, historia, curiosidades y galería
 - `data/audio/` — el video de cada canción, en un archivo por banda (`<id>.json`)
@@ -34,7 +34,7 @@ YouTube.
 - `tools/logo.py` — dibuja el logo (`img/logo.svg` y `img/logo-grande.svg`) y los íconos de la pestaña y del celular (`img/icono*`) a partir del mapa del Instituto Geográfico Nacional (necesita Pillow y numpy)
 - `tools/malvinas.py` — genera `img/malvinas.png`, el logo anterior; ya no se usa
 - `tools/enlaces/` — arma `bandas/`: la página de cada banda y de cada disco, y la foto que sale al compartirla
-- `tools/estudio/` — modela en 3D los lugares, el tocadiscos y las teles, y saca las fotos de `img/sala/`, la de `img/compartir.jpg` y las mesas de `tools/enlaces/`
+- `tools/estudio/` — modela en 3D los lugares, el tocadiscos, las teles y lo que va en su lugar, y saca las fotos de `img/sala/`, la de `img/compartir.jpg` y las mesas de `tools/enlaces/`
 - `tools/sala.py` — genera `img/sala/vinilo.webp`, el disco chico (necesita Pillow y numpy)
 - `tools/minis.py` — genera `img/mini/` (necesita Pillow)
 - `tools/preparar_musica.py` — deja listos los temas que ya están en archivos: nombre limpio, volumen parejo, tapa y `data/catalog.json` (necesita ffmpeg)
@@ -223,10 +223,10 @@ lado, el disco se da vuelta. El lugar y el ruido de la púa se guardan en el
 navegador (`localStorage`, claves `rockify.lugar` y `rockify.pua`). Con "reducir
 movimiento" activado en el sistema, el disco aparece puesto sin animaciones.
 
-El cuarto, la mesa y la tele son fotos de modelos en 3D. Lo que cambia con cada disco
-(las tapas en la pared, el nombre en el neón o en el trapo, los temas, la hora) se
-dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D visto con
-la misma cámara de las fotos.
+El cuarto, la mesa, la tele y lo que va en su lugar son fotos de modelos en 3D. Lo que cambia
+con cada disco (las tapas en la pared, el nombre en el neón o en el trapo, los temas, la hora)
+se dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D visto con la
+misma cámara de las fotos.
 
 ## El reproductor
 
@@ -275,15 +275,23 @@ no cambia de lugar en el HTML, porque al moverlo se recarga y se corta la músic
 [Las reglas de YouTube](https://developers.google.com/youtube/terms/developer-policies) no dejan
 usar solo el audio de un video ni hacerlo sonar escondido: mientras suena se tiene que ver
 entero, sin nada encima y de 200 x 200 píxeles como mínimo. Por eso la tele no se achica más
-que eso y nada le pasa por delante cuando está prendida. Con un mp3 propio queda apagada.
+que eso y nada le pasa por delante cuando está prendida.
 El aviso del pie de cada página, con los términos de YouTube y la política de privacidad de
 Google, también es una de esas reglas.
+
+Si el tema tiene su propio archivo no hay video, así que tampoco hay tele (clase `sin-tele`): en
+ese hueco, y solo ahí, van cosas del cuarto. En la pieza, un radiograbador con el casete del
+disco; en la sala de ensayo, un grabador de cinta con el tema anotado; en la terraza, una
+portátil, un farol y medialunas; en el living, un teléfono, flores y una lámpara de lava; en
+«Solo la tapa», dos parlantes. Lo demás no cambia de lugar ni de foto. Con un tema de video la
+tele vuelve antes de que empiece a sonar: lo decide `elegirMueble`, en `sala.js`.
 
 Para volver a sacar las fotos después de tocar un modelo:
 
 ```bash
-node tools/estudio/revelar.js                  # todas: unos diez minutos
+node tools/estudio/revelar.js                  # todas: unos veinte minutos
 node tools/estudio/revelar.js mesa-pieza       # solo esa
+node tools/estudio/revelar.js adorno-pieza     # lo que va en el lugar de la tele, en la pieza
 node tools/estudio/revelar.js compartir        # la imagen de la portada, en img/compartir.jpg
 node tools/estudio/revelar.js mesa-disco-blanco mesa-disco-negro mesa-banda-blanco mesa-banda-negro
                                                # las mesas de los enlaces, en tools/enlaces
@@ -292,13 +300,19 @@ node tools/estudio/revelar.js --prueba mesa-pieza   # chica y rápida, en la car
 
 Usa el Edge o el Chrome instalado, con placa de video. No hace falta para correr el sitio.
 
+Lo que va en el lugar de la tele está en `tools/estudio/adornos.js`. Encima de esas fotos se
+mueven los parlantes, las luces, las cintas, las agujas, la llama y la lava: si una cosa cambia de
+lugar, `revelar.js` escribe dónde quedó cada parte, y esos números van en `MARCAS`, en
+`escenas.js`.
+
 WhatsApp y las redes guardan la imagen de la portada. Si algún día se cambia, conviene
 publicarla con otro nombre y corregir `og:image` en los tres HTML: así no aparece la vieja.
 
 Para sumar un lugar:
 
 1. En `tools/estudio/`, el cuarto y su hoja en blanco en `cuartos.js`, la mesa y sus luces en
-   `mesa.js`, y la tele en `teles.js`. Se suma a `lista.mjs` y se sacan las fotos.
+   `mesa.js`, la tele en `teles.js` y lo que va en su lugar en `adornos.js`. Se suma a
+   `lista.mjs` y se sacan las fotos.
 2. En `escenas.js`, su entrada en `ESCENAS`: `pintar` para lo que lleva de la banda, `vivo`
    para lo que se mueve y `hoja` para la letra de los temas.
 3. En `sala.css`, la luz sobre la funda, la sombra del brazo y el papel de la hoja grande en

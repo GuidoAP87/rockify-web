@@ -14,9 +14,11 @@
 // adelante. Al salir queda solo el reproductor, como una ventanita en la esquina.
 // La pantalla de la tele es siempre el mismo nodo, y lo que cambia es dónde la pone el CSS: si
 // se moviera de lugar en el documento, se cortaría la música.
+// Un tema que tiene su archivo no necesita pantalla: no hay tele, y en ese lugar de la mesa hay
+// cosas del cuarto (adornar, en escenas.js). Lo demás está donde siempre.
 //
-// El cuarto, la mesa y la tele son fotos. Lo que se mueve (la funda, el disco, el plato y el
-// brazo) está en 3D, visto con la misma cámara con que se sacaron esas fotos.
+// El cuarto, la mesa, la tele y lo que va en su lugar son fotos. Lo que se mueve (la funda, el
+// disco, el plato y el brazo) está en 3D, visto con la misma cámara con que se sacaron esas fotos.
 //
 // Un "disco" es { clave, artistId, albumIndex, artista, titulo, anio, tapa, temas }.
 // clave lo identifica (sirve para saber si ya está puesto) y temas es
@@ -36,12 +38,14 @@ const Sala = (() => {
     // Las cámaras de las fotos de la mesa: son las VISTAS de tools/estudio/fotos.js, y si
     // cambia una hay que cambiar la otra. ojo es la altura desde donde se mira; foto, lo
     // que abarca la imagen; borde, dónde termina la mesa atrás. Donde la funda no entra al
-    // lado del tocadiscos, presenta es dónde se la ve mientras sale el disco.
+    // lado del tocadiscos, presenta es dónde se la ve mientras sale el disco. adorno es lo que
+    // abarca la foto de las cosas que van donde estaría la tele, y atril, dónde queda la funda
+    // cuando la tele no la esconde (FUNDA_A_LA_VISTA, en tools/estudio/adornos.js).
     const VISTAS = {
         ancha: { inclinacion: 32, ojo: 221, foto: { x: -960, y: -340, w: 1920, h: 710 }, borde: -133,
-            funda: { x: -400, y: -162, z: -70, ry: 6 }, equipo: { x: 0, z: 4 }, salida: { x: 222, y: -34 } },
+            adorno: { x: 200, y: -420 }, funda: { x: -400, y: -162, z: -70, ry: 6 }, equipo: { x: 0, z: 4 }, salida: { x: 222, y: -34 } },
         alta: { inclinacion: 34, ojo: 300, foto: { x: -400, y: -400, w: 800, h: 850 }, borde: -275,
-            presenta: { x: 0, y: -160, z: -150, ry: 0 }, equipo: { x: 0, z: 8 }, salida: { x: 0, y: -206 } }
+            adorno: { x: -330, y: -430 }, atril: { x: -125, y: -162, z: -372, ry: 0 }, presenta: { x: 0, y: -160, z: -150, ry: 0 }, equipo: { x: 0, z: 8 }, salida: { x: 0, y: -206 } }
     };
     const ACOSTADO = { presenta: { x: 6, y: -165, z: -50, ry: 4 }, salida: { x: 130, y: -120 } };
     // El frente del atril, que tapa el pie de la funda
@@ -59,6 +63,7 @@ const Sala = (() => {
     let ladoPuesto = 'A';      // el que está hacia arriba
     let vuelta = null;         // la promesa del disco dándose vuelta
     let ambiente = null;       // lo que muestra el fondo: lugar, disco y tamaño
+    let sinTele = false;       // el tema tiene su archivo: donde estaría la tele hay otras cosas
     let pedido = 0;            // el último cambio de fondo pedido
     let tema = 0;
     let lugar = leerLugar();
@@ -114,6 +119,7 @@ const Sala = (() => {
             <div class="sala-escenario" aria-hidden="true">
                 <img class="mesa-foto" alt="" decoding="sync">
                 <div class="mundo"></div>
+                <div class="adorno"></div>
                 <i class="tele-luz"></i>
                 <img class="tele-foto" alt="" decoding="sync">
                 <div class="mundo">
@@ -197,7 +203,7 @@ const Sala = (() => {
 
         const q = s => caja.querySelector(s);
         Object.assign(n, {
-            vista: q('.sala-vista'), fondo: q('.sala-fondo'), escenario: q('.sala-escenario'), mesa: q('.mesa-foto'), tele: q('.tele-foto'), luzDeTele: q('.tele-luz'), trastienda: q('.mundo'), mundo: q('.tele-foto + .mundo'), atril: q('.atril-frente'),
+            vista: q('.sala-vista'), fondo: q('.sala-fondo'), escenario: q('.sala-escenario'), mesa: q('.mesa-foto'), tele: q('.tele-foto'), luzDeTele: q('.tele-luz'), adorno: q('.adorno'), trastienda: q('.mundo'), mundo: q('.tele-foto + .mundo'), atril: q('.atril-frente'),
             despertador: q('.despertador'), funda: q('.funda'), tapa: q('.funda-frente img'), interior: q('.funda-interior'), equipo: q('.equipo'),
             brazo: q('.brazo'), brazoSombra: q('.brazo-sombra'), disco: q('.disco'), giro: q('.disco-giro'), lienzo: q('.disco-giro canvas'),
             reverso: q('.disco-reverso'), sombra: q('.disco-sombra'), plato: q('.plato-cara'), pua: q('.sala-pua'),
@@ -362,7 +368,7 @@ const Sala = (() => {
     // Dónde va cada cosa. Todo sale del tamaño de la ventana, así que se calcula una sola vez
     let medido = { clave: '' };
     function medidas() {
-        const w = n.vista.clientWidth, h = n.vista.clientHeight, clave = [w, h, lugar].join();
+        const w = n.vista.clientWidth, h = n.vista.clientHeight, clave = [w, h, lugar, sinTele].join();
         if (medido.clave !== clave) medido = { clave, w, h, ...calcular(w, h, formaDe(w, h)) };
         return medido;
     }
@@ -395,11 +401,11 @@ const Sala = (() => {
             const s = Math.max(.42, Math.min(s0, (libre - 311 * t) / 222)), cy = h - abajo - 72 * s, centro = w / 2;
             const pie = Math.max(cy - 150 * s, arriba - 8 + 311 * t), x = Math.min(w - 8 - 160 * t, centro + 44 * s);
             const apretada = pie > cy - 130 * s; // no entran los dos: la tele queda por delante del tocadiscos
-            // La funda asoma por la izquierda de la tele
-            const f = .87 * s, funda = { x: (Math.max(8, x - 158 * t - 130 * s) - centro) / f + 150, y: -162, z: -372, ry: 0 };
+            // La funda asoma por la izquierda de la tele. Sin la tele está entera a la vista, en su atril
+            const f = .87 * s, funda = sinTele ? v.atril : { x: (Math.max(8, x - 158 * t - 130 * s) - centro) / f + 150, y: -162, z: -372, ry: 0 };
             // De la pared se ve lo que está arriba de la tele
             const g = Math.max(w / 1600, h / 900) * 1.02, borde = cy + v.borde * s;
-            return { ...comun, ...v, s, cy, centro, funda, apretada, afuera: -(centro / s) - 190, tele: { x, y: pie - 156 * t, t }, pared: { g, x: centro - 800 * g, y: entre(borde + 4 - 520 * g, pie - 311 * t - 225 * g, 0) } };
+            return { ...comun, ...v, s, cy, centro, funda, apretada: apretada && !sinTele, afuera: sinTele ? undefined : -(centro / s) - 190, tele: { x, y: pie - 156 * t, t }, pared: { g, x: centro - 800 * g, y: entre(borde + 4 - 520 * g, pie - 311 * t - 225 * g, 0) } };
         }
 
         const v = VISTAS.ancha, tope = w - aire;
@@ -489,10 +495,24 @@ const Sala = (() => {
         if (disco) medirTitulo();
     }
 
+    // Con un tema que tiene su archivo la tele se va, y vuelve en el acto con uno que tiene video:
+    // YouTube pide que se lo vea desde que empieza. Si el cuarto todavía es el del disco anterior,
+    // el cambio espera a que lleguen las fotos del nuevo (colgarLugar)
+    function elegirMueble() {
+        const si = Boolean(disco.temas[tema].archivo), colgado = ambiente && ambiente.split('|')[1];
+        if (si === sinTele || (abierta && colgado !== disco.clave)) return;
+        sinTele = si;
+        caja.classList.toggle('sin-tele', si);
+        if (abierta) acomodar();
+    }
+
     // La foto de la tele y, justo en su vidrio, el video. En la esquina la ubica el CSS
     function ubicarTele(m) {
         const { x, y, t } = m.tele, w = Math.round(TELE.w * t), h = Math.round(TELE.h * t), izq = Math.round(x - w / 2), sup = Math.round(y - h / 2);
         Object.assign(n.tele.style, { left: `${izq - TELE.izq * t}px`, top: `${sup - TELE.sup * t}px`, width: `${TELE.ancho * t}px`, height: `${TELE.alto * t}px` });
+        // Lo que va en su lugar está sobre la mesa. En "Solo la tapa" no hay mesa: ocupa el mismo recuadro
+        const [ax, ay, k] = m.adorno ? [m.centro + m.adorno.x * m.s, m.cy + m.adorno.y * m.s, m.s] : [izq - TELE.izq * t, sup - TELE.sup * t, t];
+        n.adorno.style.transform = `translate(${ax.toFixed(2)}px, ${ay.toFixed(2)}px) scale(${k.toFixed(5)})`;
         Object.assign(n.luzDeTele.style, { left: `${x - 330 * t}px`, top: `${y - 260 * t}px`, width: `${660 * t}px`, height: `${520 * t}px` });
         const pieDeLaHoja = m.forma === 'ancha' ? m.abajo + 6 : 8, corre = m.forma === 'alta' ? Math.max(0, sup - 62 * t - m.arriba + 10) : 0; // con la hoja abierta la tele sube
         Object.entries({
@@ -646,7 +666,7 @@ const Sala = (() => {
 
     // Donde la funda no entra al lado del tocadiscos, se la ve adelante mientras el disco sale o
     // vuelve, y después se guarda. En el celular parado va atrás de la tele: sale por el costado
-    // y, cuando no se la ve, cambia de capa
+    // y, cuando no se la ve, cambia de capa. Si no hay tele, va y vuelve de su atril
     let paseo = 0, paseando = false;
     const llevarFunda = capa => { if (n.funda.parentNode !== capa) capa.prepend(n.funda); };
     function asentarFunda() {
@@ -1279,20 +1299,21 @@ const Sala = (() => {
 
     // Busca las fotos del lugar y lo arma con las cosas de la banda, sin mostrarlo todavía
     async function prepararLugar() {
-        const mio = ++pedido, id = lugar, marco = encuadre();
+        const mio = ++pedido, id = lugar, marco = encuadre(), suenan = disco.temas.map(t => Boolean(t.archivo));
         const clave = [id, disco.clave, marco.alta, marco.desde, marco.res].join('|');
-        const listo = { mio, id, clave, fotos: Fotos.de(id, marco.alta) };
+        const listo = { mio, id, clave, fotos: Fotos.de(id, marco.alta, [suenan.includes(false) && 'tele', suenan.includes(true) && 'adorno'].filter(Boolean)) };
         if (clave === ambiente) return listo;
-        const otras = vecinos(disco).map(v => v.tapa).filter(t => t !== disco.tapa);
+        const deLaBanda = vecinos(disco), otras = deLaBanda.map(v => v.tapa).filter(t => t !== disco.tapa), va = deLaBanda.findIndex(v => v.indice === disco.albumIndex) + 1;
         // Siempre hay al menos cuatro imágenes para colgar, aunque se repitan
         const tapas = [disco.tapa, ...otras], base = tapas.length;
         while (tapas.length < 4) tapas.push(tapas[tapas.length % base]);
-        const banda = { clave: disco.clave, nombre: disco.artista, disco: disco.titulo, temas: disco.temas.map(t => t.titulo), tapas, otros: vecinos(disco).length > 1 };
+        const banda = { clave: disco.clave, nombre: disco.artista, disco: disco.titulo, temas: disco.temas.map(t => t.titulo), tapas, otros: deLaBanda.length > 1,
+            demas: [...deLaBanda.slice(va), ...deLaBanda.slice(0, Math.max(0, va - 1))].map(v => v.titulo) }; // los que siguen a este, y después los de antes
         const [nodo] = await Promise.all([ESCENAS.armar(id, banda, marco), ...Object.values(listo.fotos).map(Fotos.cargar)]);
-        return { ...listo, nodo };
+        return { ...listo, nodo, cosas: listo.fotos.adorno && ESCENAS.adornar(id, marco.alta, banda) };
     }
 
-    function colgarLugar({ mio, id, clave, nodo, fotos }) {
+    function colgarLugar({ mio, id, clave, nodo, fotos, cosas }) {
         if (mio !== pedido || !nodo) return; // hay uno más nuevo en camino, o ya está colgado
         ambiente = clave;
         caja.dataset.lugar = id;
@@ -1304,12 +1325,16 @@ const Sala = (() => {
             terminar(nodo.animate([{ opacity: 0 }, { opacity: 1 }], 600)).then(quitar, quitar);
         } else n.fondo.replaceChildren(nodo);
         if (fotos.mesa) n.mesa.src = fotos.mesa;
-        n.tele.src = fotos.tele;
+        if (fotos.tele) n.tele.src = fotos.tele;
+        n.adorno.replaceChildren(...(cosas ? [cosas] : []));
         ['mesa', 'plato', 'brazo', 'brillo'].forEach(f => { if (fotos[f]) caja.style.setProperty(`--${f}`, `url("${fotos[f]}")`); });
         marcarLugar();
         marcarTema();
         pintarSonido();
         ponerHora();
+        elegirMueble();
+        ESCENAS.anotarTema(n.adorno, disco.temas[tema].titulo);
+        pintarAvance();
         acomodar();
     }
 
@@ -1364,6 +1389,8 @@ const Sala = (() => {
         Sonido.presentar({ titulo: disco.temas[tema].titulo, artista: disco.artista, disco: disco.titulo, tapa: disco.tapa });
         pintarModos();
         marcarTema();
+        elegirMueble();
+        ESCENAS.anotarTema(n.adorno, disco.temas[tema].titulo);
         if (n.panel.dataset.ver === 'temas') marcarSolapa(true);
         pintarSonido();
         pintarEstado();
@@ -1542,6 +1569,7 @@ const Sala = (() => {
         n.largo.textContent = largo ? minutos(largo) : '-:--';
         if (!largo) return;
         n.barra.setAttribute('aria-valuetext', `${minutos(va)} de ${minutos(largo)}`);
+        if (abierta) ESCENAS.correrCinta(n.adorno, parte);
         // La púa acompaña el tema surco a surco
         if (sonando && lugar !== 'tapa' && pose.alzado === APOYADO && !n.brazo.getAnimations().length) {
             pose.angulo = anguloActual();

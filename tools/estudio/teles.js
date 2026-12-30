@@ -100,7 +100,7 @@ function armarTele(g, x0, pique, e) {
 }
 
 // Para "Solo la tapa" no hay cuarto: una luz pareja, de estudio
-const DE_ESTUDIO = {
+export const DE_ESTUDIO = {
     expo: 1.12, contraste: 1.04, saturacion: 1,
     armar: l => l.ambiente({ n: 3, k: .5, eje: [0, 1, .4] }).foco({ en: [-420, 760, 640], a: [0, 120, -80], k: .8, color: '#ffffff', radio: 90, angulo: 44 }).foco({ en: [620, 520, 200], a: [0, 120, -80], k: .35, color: '#dfe6ff', radio: 80, angulo: 44 }),
     reflejos: { techo: '#50525c', piso: '#121114', paneles: [{ de: [-40, 50, 40], w: 40, h: 30, color: '#ffffff', k: 4 }, { de: [50, 34, 10], w: 20, h: 60, color: '#dfe6ff', k: 3 }] }
@@ -112,10 +112,14 @@ export const LUGAR = { ancha: 400, alta: 30, tapa: 60 };
 // Para dónde cae, según de dónde viene la luz
 const SOMBRA = { pieza: [-14, 30], ensayo: [4, 12], terraza: [-22, 34], living: [26, 8], tapa: [10, 6] };
 
+// La mesa no se ve: solo la sombra, más negra donde algo la toca
+export function sombraSuelta(g, w, d, en, k) {
+    const m = pintura('#000000', { op: .99 }); m.map = lienzo(256, 256, (c, l) => { const q = c.createRadialGradient(l / 2, l / 2, 0, l / 2, l / 2, l / 2); [[0, 1], [.5, .82], [.72, .4], [.88, .1], [1, 0]].forEach(([p, o]) => q.addColorStop(p, `rgba(0,0,0,${o * k})`)); c.clearRect(0, 0, l, l); c.fillStyle = q; c.fillRect(0, 0, l, l); }); const s = plano(g, [w, d], m, { en, giro: [-90, 0, 0], sombra: false }); s.receiveShadow = false;
+}
+
 export function tele(escena, r, lugar, vista, v) {
     const g = grupo(escena), x0 = LUGAR[lugar === 'tapa' ? 'tapa' : vista], L = LUCES[lugar] || DE_ESTUDIO, { yc, zc } = armarTele(g, x0, v.pique, ESTILO[lugar]());
-    // La mesa no se ve: solo la sombra, más negra donde la tele la toca
-    const sombra = (w, d, en, k) => { const m = pintura('#000000', { op: .99 }); m.map = lienzo(256, 256, (c, l) => { const q = c.createRadialGradient(l / 2, l / 2, 0, l / 2, l / 2, l / 2); [[0, 1], [.5, .82], [.72, .4], [.88, .1], [1, 0]].forEach(([p, o]) => q.addColorStop(p, `rgba(0,0,0,${o * k})`)); c.clearRect(0, 0, l, l); c.fillStyle = q; c.fillRect(0, 0, l, l); }); const s = plano(g, [w, d], m, { en, giro: [-90, 0, 0], sombra: false }); s.receiveShadow = false; };
+    const sombra = (...a) => sombraSuelta(g, ...a);
     const [sx, sz] = SOMBRA[lugar];
     sombra(500, 330, [x0 + sx, .3, -80 + sz], .62); sombra(370, 236, [x0 + sx * .3, .6, -92 + sz * .3], .85);
     reflejos(r, escena, L.reflejos);

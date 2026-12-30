@@ -6,7 +6,8 @@
 .en-la-sala .muro div { animation-play-state: paused; } /* detrás de la sala no se ve */
 
 /* Tiene dos formas: la sala, que ocupa la ventana, y el reproductor solo, en la esquina (.mini).
-   En la sala nada es un panel: el video está en una tele y los temas en una hoja. Dónde va cada
+   En la sala nada es un panel: el video está en una tele (o, si el tema no lo necesita, ahí hay
+   cosas del cuarto: .sin-tele) y los temas en una hoja. Dónde va cada
    cosa lo calcula sala.js según la ventana, y llega acá en variables (--tele-x, --abajo...). */
 .sala {
     /* La luz de cada lugar sobre lo que se mueve; cambia más abajo */
@@ -90,6 +91,58 @@
 .tele-luz { background: radial-gradient(closest-side, rgba(158, 192, 255, .34), rgba(120, 160, 255, .12) 55%, transparent); opacity: 0; transition: opacity .7s; }
 .tele-prendida .tele-luz { opacity: 1; }
 .atril-frente { background-image: var(--mesa); background-repeat: no-repeat; clip-path: polygon(1% 39.8%, 98.3% 5.8%, 98.9% 61.2%, 1.8% 95.8%); }
+
+/* --- Donde estaría la tele ---
+   Un tema que tiene su archivo no la necesita. En su lugar hay cosas del cuarto: una foto que trae
+   solo eso y su sombra y, encima, lo que se mueve o lleva algo escrito (adornar, en escenas.js).
+   La tele se va de a poco, pero vuelve enseguida: ahí se tiene que ver el video. */
+.adorno { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: opacity .5s, visibility .5s; }
+.adorno img { display: block; width: 100%; height: 100%; }
+.adorno :is(i, b, svg) { position: absolute; display: block; }
+.tele-foto { transition: opacity .16s, visibility .16s; }
+.sin-tele .tele-foto { transition-duration: .5s; }
+.sala:not(.sin-tele) .adorno, .sin-tele :is(.tele-foto, .tele-luz) { opacity: 0; visibility: hidden; }
+
+.escrito { overflow: hidden; color: #26305e; font: 400 11px/1.1 'Caveat Brush', var(--letra); white-space: nowrap; text-overflow: ellipsis; }
+.escrito:nth-of-type(odd) { rotate: -.5deg; }
+.toma { color: #33241a; text-align: center; }
+
+/* El radiograbador: las luces suben y bajan, y las ruedas del casete giran */
+.leds { clip-path: inset(0 100% 0 0); background: repeating-linear-gradient(90deg, transparent 0 .9px, #56f08a .9px 5.5px, transparent 5.5px 6.4px) 0 0 / 64px 100% no-repeat, repeating-linear-gradient(90deg, transparent 0 .9px, #ffc93a .9px 5.5px, transparent 5.5px 6.4px) 64px 0 / 19.2px 100% no-repeat, repeating-linear-gradient(90deg, transparent 0 .9px, #ff4a30 .9px 5.5px, transparent 5.5px 6.4px) 83.2px 0 / 19.2px 100% no-repeat; }
+.sonando .leds { animation: leds 2.9s steps(1) infinite; }
+.sonando .leds + .leds { animation-duration: 3.4s; animation-delay: -1.3s; }
+@keyframes leds {
+    0%, 52% { clip-path: inset(0 31.25% 0 0); } 4%, 60% { clip-path: inset(0 43.75% 0 0); } 8%, 72% { clip-path: inset(0 56.25% 0 0); }
+    13%, 78% { clip-path: inset(0 12.5% 0 0); } 17%, 48% { clip-path: inset(0 25% 0 0); } 22%, 84% { clip-path: inset(0 37.5% 0 0); } 27%, 90% { clip-path: inset(0 50% 0 0); }
+    32% { clip-path: inset(0 18.75% 0 0); } 37%, 95% { clip-path: inset(0 31.25% 0 0); } 42%, 66% { clip-path: inset(0 6.25% 0 0); }
+}
+.rueda svg, .carrete b { inset: 0; width: 100%; height: 100%; animation: aguja 4.2s linear infinite reverse paused; }
+.sonando .rueda svg, .sonando .carrete b { animation-play-state: running; }
+
+/* El grabador: giran los carretes, la cinta pasa de uno a otro, y las agujas siguen la música */
+.carrete { border-radius: 50%; background: radial-gradient(circle, #6d4631 14px, #54331f calc(var(--cinta) - .4px), #837e7c var(--cinta), #a39e9b 46px); }
+.carrete::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(155deg, rgba(255, 246, 236, .16), transparent 42%, rgba(24, 8, 26, .4)); } /* la luz se queda quieta */
+.carrete b { background: center / 100% 100% no-repeat; animation-duration: 3.4s; }
+.carrete + .carrete b { animation-duration: 2.7s; }
+.vu { overflow: hidden; }
+.vu b { left: 34.5px; top: 12.4px; width: 1px; height: 27px; background: #1c120a; transform-origin: 50% 100%; transform: rotate(-39deg); transition: transform .5s; }
+.sonando .vu b { animation: vu 3.3s ease-in-out infinite; }
+.sonando .vu + .vu b { animation-duration: 3.9s; animation-delay: -1.7s; }
+@keyframes vu { 0%, 100% { transform: rotate(-8deg); } 8% { transform: rotate(17deg); } 17% { transform: rotate(3deg); } 25% { transform: rotate(23deg); } 36% { transform: rotate(8deg); } 44% { transform: rotate(27deg); } 56% { transform: rotate(-1deg); } 64% { transform: rotate(20deg); } 75% { transform: rotate(-5deg); } 84% { transform: rotate(24deg); } 92% { transform: rotate(6deg); } }
+.graba::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 66, .85), rgba(255, 40, 24, .28) 45%, transparent); opacity: 0; transition: opacity .3s; }
+.sonando .graba::after { opacity: 1; animation: haz 1.5s ease-in-out infinite alternate; }
+
+/* La llama del farol y la lámpara de lava */
+.llama::after { content: ''; position: absolute; inset: -34px -50px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 128, .62), rgba(255, 158, 60, .2) 46%, transparent); animation: llama 2.6s ease-in-out infinite; }
+@keyframes llama { 0%, 100% { opacity: .82; transform: scale(1); } 14% { opacity: .95; transform: scale(1.04); } 23% { opacity: .66; transform: scale(.97); } 38% { opacity: 1; transform: scale(1.06); } 52% { opacity: .74; transform: scale(.98); } 60% { opacity: .92; transform: scale(1.03); } 79% { opacity: .7; transform: scale(1); } }
+.lava { clip-path: polygon(26.4% 0, 73.6% 0, 80.6% 13.8%, 91.7% 41.5%, 98.6% 69.2%, 95.8% 84.6%, 86.1% 100%, 13.9% 100%, 4.2% 84.6%, 1.4% 69.2%, 8.3% 41.5%, 19.4% 13.8%); }
+.lava b { left: 24px; bottom: -12px; width: 26px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 50% 82%, #ffd65c, #ff8a24 46%, #d83a10); opacity: .86; filter: blur(.6px); animation: lava 19s ease-in-out infinite; }
+.lava b:nth-child(1) { left: 6px; bottom: -14px; width: 60px; height: 26px; animation: none; } /* la que queda abajo */
+.lava b:nth-child(2) { left: 14px; animation-delay: -4s; }
+.lava b:nth-child(3) { left: 34px; width: 21px; height: 23px; animation-duration: 24s; animation-delay: -15s; }
+.lava b:nth-child(4) { left: 27px; width: 15px; height: 16px; animation-duration: 15s; animation-delay: -8s; }
+.lava b:nth-child(5) { left: 22px; width: 18px; height: 20px; animation-duration: 29s; animation-delay: -21s; }
+@keyframes lava { 0%, 100% { transform: translateY(0) scale(1.1, .8); } 12% { transform: translateY(-14px) scale(.86, 1.24); } 46%, 54% { transform: translateY(-104px) scale(.84, .8); } 60% { transform: translateY(-100px) scale(.74, .9); } 88% { transform: translateY(-16px) scale(.92, 1.1); } }
 
 /* --- Lo que se mueve, en 3D ---
    Sin degradados cónicos ni máscaras: la primera vez congelan la página más de un
@@ -201,6 +254,12 @@
 .sala:not(.mini):not(.tele-prendida) .pantalla-video { visibility: hidden; }
 .sala:not(.mini).tele-prendida .pantalla { background: #050507; animation: tele-prende .4s ease-out; }
 @keyframes tele-prende { from { opacity: .2; } }
+
+/* Si no hay tele y el archivo no se pudo cargar, se lo dice un papel */
+.sin-tele:not(.mini) .pantalla { border-radius: 3px; background: linear-gradient(170deg, rgba(255, 255, 255, .5), transparent 40%), var(--papel); color: var(--tinta); box-shadow: 0 1px 3px rgba(0, 0, 0, .35), 0 16px 34px rgba(0, 0, 0, .45); rotate: -1.4deg; }
+.sin-tele:not(.mini) .pantalla-cartel { font: 600 clamp(1.15rem, calc(var(--tele-h) * .088), 1.6rem)/1.12 var(--letra); }
+.sin-tele:not(.mini) .pantalla-cartel p { color: inherit; }
+.sin-tele:not(.mini) .pantalla-cartel button { background: var(--tinta); color: var(--papel); font: 700 1rem/1.3 var(--fuente-base); }
 
 /* Lo que se ve si no hay video */
 .pantalla-cartel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 7%; text-align: center; font-size: clamp(.84rem, calc(var(--tele-h) * .066), 1.1rem); line-height: 1.32; }
@@ -353,6 +412,7 @@
 .sala[data-forma="alta"] .sala-nota { width: 72px; height: 54px; }
 .sala[data-forma="alta"] .sala-panel { left: 8px; right: 8px; top: calc(var(--tele-pie) + 6px); }
 .sala[data-forma="alta"]:not(.mini) :is(.pantalla, .tele-foto, .tele-luz) { transition: translate .4s cubic-bezier(.3, .1, .2, 1); }
+.sala[data-forma="alta"]:not(.mini) .tele-foto { transition: translate .4s cubic-bezier(.3, .1, .2, 1), opacity .16s, visibility .16s; }
 .sala[data-forma="alta"].con-lista:not(.mini) :is(.pantalla, .tele-foto, .tele-luz) { translate: 0 calc(var(--corre) * -1); }
 
 /* --- El celular acostado: la tele de arriba abajo, y lo demás a su izquierda --- */
@@ -439,9 +499,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sala, .con-lista .sala-panel, .sala.prendida .sala-luz::after, .cuarto *, .puntitos, .sala-girando, .sala-tema span, .sala .pantalla { animation: none !important; }
+    .sala, .con-lista .sala-panel, .sala.prendida .sala-luz::after, .cuarto *, .adorno *, .adorno ::after, .puntitos, .sala-girando, .sala-tema span, .sala .pantalla { animation: none !important; }
     .sala-tema.largo { mask-image: none; text-overflow: ellipsis; }
     .sala-tema span { display: inline; }
     .polvo, .cielo, .pajaros { display: none !important; } /* quietos no tienen gracia */
-    .sala-fondo, .sala-escenario, .sala .pantalla, .tele-foto, .tele-luz { transition: none !important; }
+    .sala-fondo, .sala-escenario, .sala .pantalla, .tele-foto, .tele-luz, .adorno { transition: none !important; }
 }

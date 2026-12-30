@@ -33,6 +33,7 @@ const pedidas = args.filter(a => !a.startsWith('--'));
         const f = path.join(e.carpeta && destino === SALA ? path.join(RAIZ, e.carpeta) : destino, `${foto}.${tipo === 'jpeg' ? 'jpg' : tipo}`);
         fs.writeFileSync(f, Buffer.from(dato.split(',')[1], 'base64'));
         console.log(`${foto}: ${e.ancho}x${e.alto}, ${Math.round(fs.statSync(f).size / 1024)} KB, ${e.pases} pasadas en ${e.segundos} s, ${e.lotes} lotes`);
+        if (e.marcas && Object.keys(e.marcas).length) console.log(`  ${JSON.stringify(e.marcas)}`); // van en MARCAS, en escenas.js
     }
     await navegador.cerrar();
     process.exit(mal);

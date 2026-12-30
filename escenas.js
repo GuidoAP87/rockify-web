@@ -4,6 +4,8 @@
 // Cada lugar tiene tres fotos en img/sala: el cuarto (fondo-*), la mesa con el tocadiscos
 // (mesa-*) y la tele (tele-*). Se modelan en tools/estudio. Acá se les agrega lo que una foto
 // no puede saber: las tapas y el nombre de la banda, los temas, la hora, las luces.
+// Los temas que tienen su archivo no necesitan pantalla: donde estaría la tele hay cosas de cada
+// lugar (adorno-*). Están más abajo, en adornar().
 //
 // El cuarto mide 1600x520. En el medio hay una hoja en blanco donde se escriben los temas; a
 // la izquierda la tapa la funda y a la derecha la tele, que esconden lo que haya abajo de
@@ -14,7 +16,7 @@
 //   vivo(alta)                          el HTML de lo que se mueve, en las mismas coordenadas
 //   hoja                                cómo está pegada la hoja y con qué se escribió
 //
-// banda es { clave, nombre, disco, temas, tapas, otros } del disco que está sonando.
+// banda es { clave, nombre, disco, temas, tapas, otros, demas } del disco que está sonando.
 
 const Fotos = (() => {
     const pedidas = new Map();
@@ -37,11 +39,12 @@ const Fotos = (() => {
     const version = document.currentScript ? new URL(document.currentScript.src).search : '';
     const ruta = nombre => `img/sala/${nombre}.webp${version}`;
 
-    // Las fotos que necesita un lugar. alta: las versiones para pantallas paradas
-    const de = (lugar, alta = false) => {
-        if (lugar === 'tapa') return { brillo: ruta('brillo-tapa'), tele: ruta('tele-tapa') };
-        const fotos = ['fondo', 'mesa', 'tele', 'plato', 'brazo', 'brillo'];
-        return Object.fromEntries(fotos.map((f, i) => [f, ruta(`${f}-${lugar}${alta && i < 3 ? '-alta' : ''}`)]));
+    // Las fotos que necesita un lugar. alta: las versiones para pantallas paradas. que: la tele, lo
+    // que va en su lugar (adorno), o las dos cosas si el disco tiene temas de cada clase
+    const de = (lugar, alta = false, que = ['tele', 'adorno']) => {
+        const vistas = lugar === 'tapa' ? que : ['fondo', 'mesa', ...que], sueltas = lugar === 'tapa' ? ['brillo'] : ['plato', 'brazo', 'brillo'];
+        if (lugar === 'ensayo' && que.includes('adorno')) sueltas.push('carrete');
+        return Object.fromEntries([...vistas, ...sueltas].map(f => [f, ruta(`${f}-${lugar}${alta && lugar !== 'tapa' && vistas.includes(f) ? '-alta' : ''}`)]));
     };
 
     // Hay que tener las letras cargadas antes de escribir en un canvas
@@ -452,6 +455,94 @@ const ESCENAS = (() => {
     // --------------------------------------------------
     const tapaSola = { nombre: 'Solo la tapa', detalle: 'La portada, el vinilo y la tele' };
 
+    // --------------------------------------------------
+    //  Donde estaría la tele
+    // --------------------------------------------------
+    // Cada foto trae solo las cosas y su sombra. Acá está dónde quedó lo que se mueve o lleva algo
+    // escrito: el centro, lo que mide y cómo hay que deformarlo para que siga a su cara. Los números
+    // los dice revelar.js al sacar la foto: si se mueve algo, hay que copiarlos de nuevo.
+    const MARCAS = {
+        pieza: {
+            parlante0: [80.7, 284, 77, 77, .894, .045, -.088, .725], parlante1: [255.7, 292.8, 77, 77, .91, .045, -.144, .728], vumetro0: [173.3, 255.8, 102.4, 5, .916, .044, -.119, .748],
+            vumetro1: [172.3, 262.1, 102.4, 5, .914, .044, -.118, .744], casete: [171.1, 282.4, 70, 11, .9, .045, -.116, .726], eje0: [152.5, 293, 9, 9, .895, .045, -.11, .72],
+            eje1: [179.4, 294.3, 9, 9, .897, .045, -.119, .72], lomo0: [122.3, 405.8, 90, 13, .908, -.114, -.109, .741], lomo1: [126.3, 392.9, 90, 13, .929, -.083, -.111, .75],
+            lomo2: [127.9, 379.7, 90, 13, .91, -.125, -.112, .758]
+        },
+        'pieza-alta': {
+            parlante0: [396.9, 158.5, 77, 77, .649, .026, -.016, .531], parlante1: [523.5, 163.6, 77, 77, .656, .026, -.047, .533], vumetro0: [461.5, 137.3, 102.4, 5, .66, .026, -.032, .544],
+            vumetro1: [461.2, 141.8, 102.4, 5, .659, .026, -.032, .542], casete: [462.8, 156.6, 70, 11, .652, .026, -.032, .532], eje0: [450, 164.5, 9, 9, .649, .026, -.029, .529],
+            eje1: [469.5, 165.3, 9, 9, .65, .026, -.034, .529], lomo0: [425.6, 256.2, 90, 13, .737, -.071, -.027, .587], lomo1: [427.8, 246, 90, 13, .747, -.047, -.028, .593],
+            lomo2: [428.2, 235.6, 90, 13, .74, -.079, -.028, .599]
+        },
+        ensayo: {
+            carrete0: [142, 183.4, 100, 100, .924, .05, -.094, .847], carrete1: [242.4, 188.8, 100, 100, .935, .05, -.118, .851], aguja0: [135.6, 279.7, 70, 34, .895, .053, -.09, .8],
+            aguja1: [222, 284.8, 70, 34, .904, .054, -.11, .803], graba: [245.6, 317.6, 9, 9, .899, .055, -.114, .79], toma: [197.9, 125.3, 138, 15, .94, .036, -.097, .872]
+        },
+        'ensayo-alta': {
+            carrete0: [427.1, 75.8, 100, 100, .737, .034, -.031, .683], carrete1: [507, 79.4, 100, 100, .743, .034, -.047, .685], aguja0: [428, 153.6, 70, 34, .717, .036, -.03, .65],
+            aguja1: [497.1, 157.1, 70, 34, .722, .036, -.044, .651], graba: [517.6, 183.4, 9, 9, .718, .037, -.047, .642], toma: [469.6, 28.6, 138, 15, .747, .024, -.03, .701]
+        },
+        terraza: { llama: [255, 281, 30, 60, .924, .177, -.145, .737] },
+        'terraza-alta': { llama: [536.7, 141.9, 30, 60, .773, 0, -.06, .637] },
+        living: { lava: [276.7, 202.3, 72, 130, .957, 0, -.161, .811] },
+        'living-alta': { lava: [538.7, 90.8, 72, 130, .78, 0, -.061, .659] },
+        tapa: { parlante0: [124.6, 305.5, 67, 67, 1.014, -.077, .013, .807], parlante1: [317.7, 305.5, 67, 67, 1.022, .077, -.057, .807] }
+    };
+    const CARRETE = { eje: 17, lleno: 41 }; // de la cinta: su radio, vacío y lleno
+
+    function adornar(id, alta, banda) {
+        const foto = id + (alta && id !== 'tapa' ? '-alta' : ''), marcas = MARCAS[foto], ruta = Fotos.ruta(`adorno-${foto}`);
+        const [ancho, alto] = id === 'tapa' ? [440, 414] : alta ? [660, 430] : [440, 530];
+        const poner = (clase, cual, adentro = '') => {
+            const [x, y, w, h, ...cara] = marcas[cual];
+            return `<i class="${clase}" ${caja(x - w / 2, y - h / 2, w, h, `transform:matrix(${cara},0,0)`)}>${adentro}</i>`;
+        };
+        const bocina = cual => { // un recorte de la misma foto, como el cono del living
+            const [x, y, lado, , a, , , d] = marcas[cual], w = lado * a, h = lado * d;
+            return `<i class="late" ${caja(x - w / 2, y - h / 2, w, h, `background:url(${ruta}) ${w / 2 - x}px ${h / 2 - y}px / ${ancho}px ${alto}px`)}></i>`;
+        };
+        const bocinas = () => bocina('parlante0') + bocina('parlante1');
+        const rueda = '<svg viewBox="-4.5 -4.5 9 9"><path d="M0-3V-1.6M0 3V1.6M2.6-1.5L1.4-.8M-2.6 1.5L-1.4.8M2.6 1.5L1.4.8M-2.6-1.5L-1.4-.8" stroke="#f4f1ea" stroke-width=".9"/></svg>';
+        const carrete = `<b style="background-image:url(${Fotos.ruta('carrete-ensayo')})"></b>`;
+        const cosas = {
+            pieza: () => bocinas() + poner('leds', 'vumetro0') + poner('leds', 'vumetro1') + poner('rueda', 'eje0', rueda) + poner('rueda', 'eje1', rueda)
+                + ['casete', 'lomo0', 'lomo1', 'lomo2'].map(c => poner('escrito', c)).join(''),
+            ensayo: () => poner('carrete', 'carrete0', carrete) + poner('carrete', 'carrete1', carrete) + poner('vu', 'aguja0', '<b></b>') + poner('vu', 'aguja1', '<b></b>') + poner('graba', 'graba') + poner('escrito toma', 'toma'),
+            terraza: () => poner('llama', 'llama'),
+            living: () => poner('lava', 'lava', '<b></b>'.repeat(5)),
+            tapa: bocinas
+        };
+        const nodo = document.createElement('div');
+        nodo.style.cssText = `width:${ancho}px;height:${alto}px`;
+        nodo.innerHTML = `<img src="${ruta}" alt="" decoding="sync">${cosas[id]()}`;
+        // En el casete puesto, este disco; en los lomos de los otros, los demás de la banda
+        const dicen = [banda.disco, ...banda.demas, banda.nombre, 'Enganchados', 'Rock nacional'];
+        nodo.querySelectorAll('.escrito:not(.toma)').forEach((e, i) => rotular(e, dicen[i]));
+        correrCinta(nodo, 0);
+        return nodo;
+    }
+
+    // Escrito a mano en una etiqueta: la letra se achica hasta que el texto entre
+    const regla = document.createElement('canvas').getContext('2d');
+    function rotular(nodo, texto) {
+        const [w, h] = ['width', 'height'].map(x => parseFloat(nodo.style[x]));
+        letra(regla, texto, w, h * .96, 'Caveat Brush');
+        nodo.style.fontSize = `${Math.max(h * .5, parseFloat(regla.font)).toFixed(1)}px`;
+        nodo.textContent = texto;
+    }
+
+    // En la cinta de papel del grabador se lee el tema que suena
+    function anotarTema(nodo, titulo) {
+        const toma = nodo.querySelector('.toma');
+        if (toma) rotular(toma, titulo);
+    }
+
+    // La cinta pasa de un carrete al otro a medida que avanza el tema
+    function correrCinta(nodo, parte) {
+        const { eje, lleno } = CARRETE;
+        nodo.querySelectorAll('.carrete').forEach((c, i) => c.style.setProperty('--cinta', `${Math.sqrt(eje ** 2 + (i ? parte : 1 - parte) * (lleno ** 2 - eje ** 2)).toFixed(1)}px`));
+    }
+
     // Arma un lugar listo para mostrar; sala.js lo ubica y le da el tamaño. Alcanza con
     // pintar la franja que se ve (desde, hasta), con la definición que haga falta (res)
     async function armar(id, banda, { desde = 0, hasta = ANCHO, res = 1.5, alta = false } = {}) {
@@ -482,6 +573,6 @@ const ESCENAS = (() => {
 
     const lugares = { pieza, ensayo, terraza, living, tapa: tapaSola };
     // El resto del sitio recorre los lugares: estas funciones no tienen que aparecer en esa lista
-    Object.defineProperties(lugares, { armar: { value: armar }, ponerEnHora: { value: ponerEnHora }, HOJA: { value: HOJA } });
+    Object.defineProperties(lugares, { armar: { value: armar }, adornar: { value: adornar }, anotarTema: { value: anotarTema }, correrCinta: { value: correrCinta }, ponerEnHora: { value: ponerEnHora }, HOJA: { value: HOJA } });
     return lugares;
 })();

@@ -7,6 +7,7 @@ import { armarMesa, LUCES } from './mesa.js';
 import { platoDeArriba, brazoDeArriba } from './tocadiscos.js';
 import { CUARTOS } from './cuartos.js';
 import { tele } from './teles.js';
+import { adornar, adornoDeLaTapa, carrete, FUNDA_A_LA_VISTA } from './adornos.js';
 import { compartir, mesaDeDisco, mesaDeBanda } from './compartir.js';
 
 // Las dos cámaras de la mesa. Son las mismas de VISTAS en sala.js: si se cambia
@@ -15,6 +16,12 @@ import { compartir, mesaDeDisco, mesaDeBanda } from './compartir.js';
 export const VISTAS = {
     ancha: { D: 1500, ojo: 221, pique: 32, marco: { l: -960, r: 960, t: 340, b: -370 }, px: 1.8 },
     alta: { D: 1500, ojo: 300, pique: 34, marco: { l: -400, r: 400, t: 400, b: -450 }, px: 2 }
+};
+
+// Lo que abarca la foto de los adornos, en las unidades de la mesa. Es el ADORNO de sala.js
+export const ADORNO = {
+    ancha: { l: 200, r: 640, t: 420, b: -110 },
+    alta: { l: -330, r: 330, t: 430, b: 0 }
 };
 
 const rad = g => g * Math.PI / 180;
@@ -74,11 +81,14 @@ for (const lugar of Object.keys(LUCES)) {
     TOMAS[`plato-${lugar}`] = (e, r) => { platoDeArriba(e); reflejosDeCostado(e, r, L); return { ...camaraDeArriba(e, { l: -160, r: 160, t: 160, b: -160 }), px: 2.2, luz: luzPareja(e, L), expo: 1.05, pases: 120, calidad: .84 }; };
     TOMAS[`brazo-${lugar}`] = (e, r) => { brazoDeArriba(e); reflejosDeCostado(e, r, L); return { ...camaraDeArriba(e, { l: -36, r: 36, t: 72, b: -256 }), px: 4, luz: luzDeCostado(e, L), expo: 1.12, pases: 160, calidad: .88 }; };
     for (const [v, vista] of Object.entries(VISTAS)) {
-        TOMAS[`mesa-${lugar}${v === 'alta' ? '-alta' : ''}`] = (e, r) => {
-            armarMesa(e, lugar, v);
+        const mesa = (e, r, marco = vista.marco, conAdornos) => {
+            armarMesa(e, lugar, v, conAdornos && FUNDA_A_LA_VISTA[v]);
+            if (conAdornos) adornar(e, lugar, v);
             reflejos(r, e, L.reflejos);
-            return { ...camaraDeMesa(e, vista), px: vista.px, luz: L.armar(iluminar(e, { centro: [0, 0, 0], alcance: 760, sesgo: .9 })), expo: L.expo, contraste: L.contraste, saturacion: L.saturacion, apertura: 5, pases: 200, calidad: .82 };
+            return { ...camaraDeMesa(e, { ...vista, marco }), px: vista.px, luz: L.armar(iluminar(e, { centro: [0, 0, 0], alcance: 760, sesgo: .9 })), expo: L.expo, contraste: L.contraste, saturacion: L.saturacion, apertura: 5, pases: 200, calidad: .82 };
         };
+        TOMAS[`mesa-${lugar}${v === 'alta' ? '-alta' : ''}`] = (e, r) => mesa(e, r);
+        TOMAS[`adorno-${lugar}${v === 'alta' ? '-alta' : ''}`] = { con: (e, r) => mesa(e, r, ADORNO[v], true), sin: (e, r) => mesa(e, r, ADORNO[v]) };
     }
 }
 TOMAS.compartir = (e, r) => compartir(e, r, brillo);
@@ -87,6 +97,8 @@ for (const tono of ['blanco', 'negro']) {
     TOMAS[`mesa-banda-${tono}`] = (e, r) => mesaDeBanda(e, r, brillo, tono);
 }
 TOMAS['tele-tapa'] = (e, r) => tele(e, r, 'tapa', 'ancha', VISTAS.ancha);
+TOMAS['adorno-tapa'] = (e, r) => adornoDeLaTapa(e, r, VISTAS.ancha);
+TOMAS['carrete-ensayo'] = (e, r) => { const L = LUCES.ensayo; carrete(e, { giro: [-90, 0, 0] }); reflejosDeCostado(e, r, L); return { ...camaraDeArriba(e, { l: -51, r: 51, t: 51, b: -51 }), px: 3.6, luz: luzPareja(e, L), expo: .8, pases: 120, calidad: .86 }; };
 for (const [lugar, cuarto] of Object.entries(CUARTOS)) {
     TOMAS[`tele-${lugar}`] = (e, r) => tele(e, r, lugar, 'ancha', VISTAS.ancha);
     TOMAS[`tele-${lugar}-alta`] = (e, r) => tele(e, r, lugar, 'alta', VISTAS.alta);
@@ -94,17 +106,56 @@ for (const [lugar, cuarto] of Object.entries(CUARTOS)) {
     TOMAS[`fondo-${lugar}-alta`] = (e, r) => cuarto(e, r, true);
 }
 
-export async function sacarFoto(nombre, { escala, pases }) {
-    const toma = TOMAS[nombre];
-    if (!toma) throw new Error(`No hay ninguna foto que se llame ${nombre}. Hay: ${Object.keys(TOMAS).join(', ')}`);
+// Dónde quedó en la foto cada marca() que dejaron los adornos: el centro, lo que mide y cómo hay
+// que deformarlo para que siga a su cara. Va en unidades, desde la esquina de arriba a la izquierda
+function buscarMarcas(escena, { cam, D, ventana }) {
+    const marcas = {}, inversa = cam.matrixWorld.clone().invert(), n = x => Math.round(x * 1000) / 1000;
+    escena.traverse(o => {
+        const m = o.userData.marca;
+        if (!m) return;
+        const ver = (x, y) => { const p = new THREE.Vector3(x, y, 0).applyMatrix4(o.matrixWorld).applyMatrix4(inversa), k = D / -p.z; return [p.x * k - ventana.l, ventana.t - p.y * k]; };
+        const [c, i, d, a, b] = [ver(0, 0), ver(-m.w / 2, 0), ver(m.w / 2, 0), ver(0, m.h / 2), ver(0, -m.h / 2)];
+        marcas[m.nombre] = [Math.round(c[0] * 10) / 10, Math.round(c[1] * 10) / 10, m.w, m.h, ...[(d[0] - i[0]) / m.w, (d[1] - i[1]) / m.w, (b[0] - a[0]) / m.h, (b[1] - a[1]) / m.h].map(n)];
+    });
+    return marcas;
+}
+
+async function tomar(toma, { escala, pases }) {
     const r = new THREE.WebGLRenderer({ antialias: false, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     const escena = new THREE.Scene();
     const t = await toma(escena, r);
-    if (t.lienzo) return { lienzo: t.lienzo, datos: { ancho: t.lienzo.width, alto: t.lienzo.height, pases: 1, lotes: 0, calidad: t.calidad } };
-    const lotes = compactar(escena), k = escala || 1, v = t.ventana;
+    if (t.lienzo) return { t, foto: t.lienzo, pases: 1, lotes: 0 };
+    const lotes = compactar(escena), k = escala || 1, v = t.ventana, marcas = buscarMarcas(escena, t);
     const W = Math.round((v.r - v.l) * t.px * k), H = Math.round((v.t - v.b) * t.px * k), n = pases || t.pases || 256;
     await revelar({ r, escena, W, H, ...t, pases: n, luces: t.luz.luces });
     const achicar = t.reducida || 1; // se saca más grande y se achica: queda más nítida
     const foto = achicar === 1 ? r.domElement : lienzo(W / achicar, H / achicar, (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(r.domElement, 0, 0, w, h); }).image;
-    return { lienzo: foto, datos: { ancho: foto.width, alto: foto.height, pases: n, lotes, calidad: t.calidad, tipo: t.tipo, carpeta: t.carpeta } };
+    return { t, foto, pases: n, lotes, marcas };
+}
+
+// Dos fotos iguales, una con los adornos y otra sin: queda lo que cambió (las cosas y su sombra),
+// que se desvanece en los bordes. Lo demás es transparente
+async function diferencia({ con, sin }, op) {
+    const copiar = async toma => { const x = await tomar(toma, op), q = lienzo(x.foto.width, x.foto.height, c => c.drawImage(x.foto, 0, 0)).image; return { ...x, foto: q }; };
+    const antes = await copiar(sin), x = await copiar(con), w = x.foto.width, h = x.foto.height, k = (op.escala || 1) * x.t.px;
+    const leer = q => q.getContext('2d').getImageData(0, 0, w, h), a = leer(antes.foto).data, im = leer(x.foto), b = im.data;
+    const mascara = lienzo(w, h, c => {
+        const m = c.createImageData(w, h);
+        for (let i = 0; i < b.length; i += 4) {
+            const p = a[i + 3] / 255, q = b[i + 3] / 255, d = Math.max(...[0, 1, 2].map(j => Math.abs(a[i + j] * p - b[i + j] * q)), Math.abs(a[i + 3] - b[i + 3]));
+            m.data[i] = m.data[i + 1] = m.data[i + 2] = 255; m.data[i + 3] = 255 * Math.min(1, Math.max(0, (d - 1.2) / 3));
+        }
+        c.putImageData(m, 0, 0);
+    }).image;
+    // se agranda un poco, para que el borde suave caiga donde ya no cambia nada
+    const suave = leer(lienzo(w, h, c => { c.filter = `blur(${2.4 * k}px)`; for (let i = 0; i < 3; i++) c.drawImage(mascara, 0, 0); }).image).data, orilla = 16 * k;
+    for (let y = 0; y < h; y++) for (let z = 0; z < w; z++) { const i = (y * w + z) * 4 + 3, o = Math.min(1, z / orilla, (w - 1 - z) / orilla, (h - 1 - y) / orilla); b[i] = b[i] * Math.min(1, suave[i] / 255 * 1.6) * o; }
+    return { ...x, foto: lienzo(w, h, c => c.putImageData(im, 0, 0)).image, pases: x.pases * 2 };
+}
+
+export async function sacarFoto(nombre, op) {
+    const toma = TOMAS[nombre];
+    if (!toma) throw new Error(`No hay ninguna foto que se llame ${nombre}. Hay: ${Object.keys(TOMAS).join(', ')}`);
+    const { t, foto, pases, lotes, marcas } = await (toma.con ? diferencia : tomar)(toma, op);
+    return { lienzo: foto, datos: { ancho: foto.width, alto: foto.height, pases, lotes, calidad: t.calidad, tipo: t.tipo, carpeta: t.carpeta, marcas } };
 }

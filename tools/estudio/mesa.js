@@ -210,11 +210,12 @@ export const LUCES = {
 const LUGAR_DEL_EQUIPO = { ancha: [0, 0, 4], alta: [0, 0, 8] };
 const LUGAR_DE_LA_FUNDA = { ancha: { en: [-400, 162, -70], giro: [0, 6, 0] }, alta: { en: [-96, 150, -372], giro: [0, 0, 0] } };
 
-export function armarMesa(escena, lugar, v) {
+// donde es el lugar de la funda, si no es el de siempre
+export function armarMesa(escena, lugar, v, donde) {
     const g = grupo(escena);
     MESAS[lugar](g, v);
     tocadiscos(g, ESTILO[lugar](), { en: LUGAR_DEL_EQUIPO[v] });
-    const f = LUGAR_DE_LA_FUNDA[v];
+    const f = donde || LUGAR_DE_LA_FUNDA[v];
     if (v === 'ancha') {
         const t = { pieza: ['#5a3418', '#8f5d30', '#b9834a'], ensayo: ['#1c1a1f', '#2b2930', '#35323b'], terraza: ['#8a6238', '#c29358', '#dcb377'], living: ['#2a1409', '#5b3018', '#824a26'] }[lugar];
         cosas.atril(g, { en: [f.en[0], 0, f.en[2]], giro: [0, f.giro[1], 0] }, laqueada(madera({ w: 512, h: 128, tonos: t, tablas: 1, semilla: 41 })));
