@@ -24,6 +24,7 @@ YouTube.
 - `cola.js` — qué tema sigue: en orden, mezclados o repitiendo
 - `escenas.js` — cada lugar (pieza, sala de ensayo, terraza, living, solo la tapa): lo que se le agrega a las fotos
 - `vinilo.js` — los surcos y la etiqueta de cada disco, y el ruido de la púa
+- `brazo.js` — el brazo del tocadiscos y su púa: un modelo en 3D que se dibuja mientras se mueve
 - `img/compartir.jpg` — la imagen que sale al compartir la portada por WhatsApp o en las redes
 - `img/muro/` — las tiras de tapas del fondo de la portada
 - `img/sala/` — las fotos de los lugares, del tocadiscos, de las teles y de lo que va en su lugar (`adorno-*`), y la miniatura de cada lugar
@@ -225,8 +226,12 @@ movimiento" activado en el sistema, el disco aparece puesto sin animaciones.
 
 El cuarto, la mesa, la tele y lo que va en su lugar son fotos de modelos en 3D. Lo que cambia
 con cada disco (las tapas en la pared, el nombre en el neón o en el trapo, los temas, la hora)
-se dibuja encima en el navegador, y la funda, el vinilo y el brazo son CSS en 3D visto con la
-misma cámara de las fotos.
+se dibuja encima en el navegador, y la funda y el vinilo son CSS en 3D visto con la misma cámara
+de las fotos.
+
+El brazo del tocadiscos tiene volumen de verdad: `brazo.js` lo dibuja con la placa de video
+(WebGL), con la luz de cada lugar, su sombra y su reflejo en el disco. Solo trabaja cuando se
+mueve. Si el aparato no puede, queda la foto del brazo (`img/sala/brazo-*`), como antes.
 
 ## El reproductor
 
@@ -264,8 +269,9 @@ haber dos videos sonando a la vez y el video se tiene que ver.
 ## Adentro de la sala
 
 Adentro de la sala no hay paneles. El video se ve en el vidrio de una tele chica, y los
-temas están escritos a mano en una hoja pegada en la pared. Se eligen ahí mismo; para
-leerlos todos o ver los otros discos, la hoja se despega y viene adelante. Donde no se
+temas están escritos a mano en una hoja chica pegada en la pared. Se eligen ahí mismo; para
+leerlos todos o ver los otros discos, la hoja se despega y viene adelante. Entran diez: si el
+disco tiene más, se ve el pedazo donde está el que suena, y la hoja da vuelta sola. Donde no se
 llegaría a leer (en los celulares, por ejemplo) hay una nota al lado de los controles.
 `calcular`, en `sala.js`, decide dónde va cada cosa según el tamaño de la ventana.
 
@@ -310,13 +316,13 @@ publicarla con otro nombre y corregir `og:image` en los tres HTML: así no apare
 
 Para sumar un lugar:
 
-1. En `tools/estudio/`, el cuarto y su hoja en blanco en `cuartos.js`, la mesa y sus luces en
-   `mesa.js`, la tele en `teles.js` y lo que va en su lugar en `adornos.js`. Se suma a
-   `lista.mjs` y se sacan las fotos.
+1. En `tools/estudio/`, el cuarto y su hoja en blanco en `cuartos.js`, los detalles argentinos
+   que van al lado en `argentina.js`, la mesa y sus luces en `mesa.js`, la tele en `teles.js` y lo
+   que va en su lugar en `adornos.js`. Se suma a `lista.mjs` y se sacan las fotos.
 2. En `escenas.js`, su entrada en `ESCENAS`: `pintar` para lo que lleva de la banda, `vivo`
    para lo que se mueve y `hoja` para la letra de los temas.
 3. En `sala.css`, la luz sobre la funda, la sombra del brazo y el papel de la hoja grande en
-   `.sala[data-lugar="..."]`.
+   `.sala[data-lugar="..."]`. En `brazo.js`, la luz y lo que se refleja en el brazo, en `CUARTOS`.
 4. Una captura de la sala sin los controles, de 960x540, en
    `img/sala/lugar-<id>.webp`: es la miniatura de la portada.
 

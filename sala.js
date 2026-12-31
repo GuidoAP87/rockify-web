@@ -4,8 +4,8 @@
 // El reproductor del sitio. Al poner un disco se abre un lugar en 3D: el vinilo
 // sale de la funda, vuela al tocadiscos y baja la púa. El lugar lo elige quien
 // escucha y queda guardado en el navegador. Los lugares están en escenas.js; los
-// surcos, la etiqueta y el ruido de la púa, en vinilo.js; la música y la pantalla donde
-// se ven los videos, en sonido.js; qué tema sigue, en cola.js.
+// surcos, la etiqueta y el ruido de la púa, en vinilo.js; el brazo, en brazo.js; la música y
+// la pantalla donde se ven los videos, en sonido.js; qué tema sigue, en cola.js.
 //
 // Vive afuera de las páginas: al pasar de una a otra (ver rutas.js) la música no se corta.
 //
@@ -53,7 +53,8 @@ const Sala = (() => {
     // La foto de la tele (tools/estudio/teles.js): el video mide 272 x 204, y alrededor están
     // la tele y su sombra. YouTube pide 200 px de alto como mínimo: por eso no baja de .985
     const TELE = { w: 272, h: 204, izq: 84, sup: 106, ancho: 440, alto: 414, minimo: .985 };
-    const HOJA = ESCENAS.HOJA; // la de la pared: dónde está y cuánto entra
+    const HOJA = ESCENAS.HOJA;                          // la hoja de la pared: dónde está y cuánto mide
+    const MEDIO = { x: 565, y: 102, w: 470, h: 276 };  // la parte de la pared que tiene que quedar a la vista
 
     let caja = null;           // todo el reproductor
     let abierta = false;       // está en la sala; si no, queda en la esquina
@@ -414,7 +415,7 @@ const Sala = (() => {
             const tele = { x: w - 10 - 160 * t, y: Math.max(h - 12 - 156 * t, 102 * t + 3), t }, zona = tele.x - 164 * t;
             const s = Math.min((zona - 8) / 500, alto / 211, 1.5), cy = h - abajo - 69 * s;
             // De la pared se ve lo que está a la izquierda de la hoja, que queda atrás de la tele
-            const g = Math.max(zona / (HOJA.x - 20), (cy + v.borde * s + 8) / 520, (w + 10) / 1600);
+            const g = Math.max(zona / (MEDIO.x - 20), (cy + v.borde * s + 8) / 520, (w + 10) / 1600);
             return { ...comun, ...v, ...ACOSTADO, s, cy, centro: Math.min(zona / 2, 8 + 256 * s), tele, pared: { g, x: -5, y: -3 } };
         }
 
@@ -428,17 +429,17 @@ const Sala = (() => {
         const centro = entre(aire + 591 * s, w / 2, tope - 234 * s - 320 * t);
         const tele = { x: Math.max(centro + 234 * s + 162 * t, Math.min(centro + 400 * s, tope - 160 * t)), y: cy - 5 * s - 155 * t, t };
 
-        // La hoja va en el hueco que dejan la funda, la tele y el tocadiscos. La pared se agranda y
+        // El medio de la pared va en el hueco que dejan la funda, la tele y el tocadiscos. La pared se agranda y
         // se corre lo necesario para eso, sin dejar de cubrir la ventana
         const izquierda = centro - 243 * s, derecha = tele.x - 158 * t, techo = arriba + 3, suelo = cy - 145 * s, fondo = cy + v.borde * s + 6;
-        const mx = HOJA.x + HOJA.w / 2, my = HOJA.y + HOJA.h / 2, hx = (izquierda + derecha) / 2;
-        const cubre = Math.max(Math.max(hx / mx, (w - hx) / (1600 - mx)) * 1.012 + .006, (fondo + 6) / 520, (techo + 6) / (my - HOJA.h / 2));
-        const g = Math.max(cubre, Math.min(1.15, (derecha - izquierda - 10) / HOJA.w, (suelo - techo) / HOJA.h)), media = HOJA.h / 2 * g;
+        const mx = MEDIO.x + MEDIO.w / 2, my = MEDIO.y + MEDIO.h / 2, hx = (izquierda + derecha) / 2;
+        const cubre = Math.max(Math.max(hx / mx, (w - hx) / (1600 - mx)) * 1.012 + .006, (fondo + 6) / 520, (techo + 6) / (my - MEDIO.h / 2));
+        const g = Math.max(cubre, Math.min(1.15, (derecha - izquierda - 10) / MEDIO.w, (suelo - techo) / MEDIO.h)), media = MEDIO.h / 2 * g;
         const hy = entre(Math.max(fondo - (520 - my) * g, techo + media), (techo + suelo) / 2, Math.min(my * g - 6, suelo - media));
         return {
             ...comun, ...v, s, cy, centro, tele, pared: { g, x: hx - mx * g, y: hy - my * g },
             // Si se lee bien, los temas se eligen ahí mismo; si no, hay una nota al lado de los controles
-            legible: HOJA.renglon * g >= 15 && derecha - izquierda > (HOJA.w - 40) * g
+            legible: HOJA.renglon * g >= 12.5 && derecha - izquierda > (MEDIO.w - 40) * g
         };
     }
 
@@ -481,6 +482,7 @@ const Sala = (() => {
         [n.trastienda, n.mundo].forEach(x => Object.assign(x.style, { left: `${m.centro}px`, top: `${cy}px`, transform: `scale3d(${s}, ${s}, ${s}) rotateX(${-m.inclinacion}deg)` }));
         if (!paseando) asentarFunda();
         if (m.equipo) n.equipo.style.transform = `translate3d(${m.equipo.x}px, 0, ${m.equipo.z}px)`;
+        encuadrarBrazo(m);
         if (m.foto) {
             const f = m.foto, a = ATRIL;
             const poner = (nodo, c) => Object.assign(nodo.style, { left: `${m.centro + c.x * s}px`, top: `${cy + c.y * s}px`, width: px(c.w * s), height: px(c.h * s) });
@@ -580,8 +582,37 @@ const Sala = (() => {
         const e = { easing: 'cubic-bezier(.45,.05,.3,1)' };
         await Promise.all([
             mover(n.brazo, [{ transform: desde }, { transform: hasta }], duracion, e),
-            mover(n.brazoSombra, [{ transform: n.brazoSombra.style.transform || 'rotateZ(0deg)' }, { transform: `rotateZ(${angulo.toFixed(2)}deg)` }], duracion, e)
+            mover(n.brazoSombra, [{ transform: n.brazoSombra.style.transform || 'rotateZ(0deg)' }, { transform: `rotateZ(${angulo.toFixed(2)}deg)` }], duracion, e),
+            seguirBrazo()
         ]);
+    }
+
+    // El brazo que se ve (brazo.js) copia la pose del nodo .brazo, que es el que lleva las animaciones:
+    // cuadro a cuadro mientras se mueve, y una sola vez si ya está quieto
+    let brazoVivo = null, brazoListo = null, siguiendo = 0;
+    function seguirBrazo() {
+        if (!brazoVivo || siguiendo || !abierta) return;
+        const copiar = () => {
+            const m = new DOMMatrixReadOnly(getComputedStyle(n.brazo).transform), grados = 180 / Math.PI;
+            brazoVivo.pintar(Math.atan2(m.m12, m.m11) * grados, Math.asin(m.m23) * grados);
+            siguiendo = n.brazo.getAnimations().length ? requestAnimationFrame(copiar) : 0;
+        };
+        copiar();
+    }
+
+    // Se arma una sola vez. Hasta que está, o si el navegador no puede, queda la foto del brazo
+    function prepararBrazo() {
+        if (brazoListo) return brazoListo;
+        brazoVivo = typeof Brazo === 'undefined' ? null : Brazo.crear(); // una página guardada de antes no lo trae
+        if (brazoVivo) n.brazo.before(brazoVivo.nodo);
+        return brazoListo = brazoVivo ? brazoVivo.armar(si => caja.classList.toggle('con-brazo', si)) : Promise.resolve();
+    }
+
+    // Desde dónde se lo mira: la cámara de la sala, medida desde la tapa del equipo
+    function encuadrarBrazo(m) {
+        if (!brazoVivo || !m.equipo) return;
+        const a = m.inclinacion * Math.PI / 180, [c, s] = [Math.cos(a), Math.sin(a)];
+        brazoVivo.acomodar([-m.equipo.x, m.ojo * -s + 1500 * c - m.equipo.z, m.ojo * c + 1500 * s - EQUIPO.alto], m.s * Math.min(3, window.devicePixelRatio || 1));
     }
 
     function girar(objetivo, ms) {
@@ -612,6 +643,7 @@ const Sala = (() => {
         caja.classList.remove('dibujada', 'prendida');
         const demora = setTimeout(() => avisar('Prendiendo las luces…'), 900);
         await lista;
+        if (lugar !== 'tapa') await Promise.race([prepararBrazo(), new Promise(r => setTimeout(r, 1500))]);
         clearTimeout(demora);
         avisarAudio();
         await cuadro();
@@ -813,7 +845,7 @@ const Sala = (() => {
             if (mio !== turno) return;
             await moverBrazo(destino, ALZADO, 760);
             if (mio !== turno) return;
-            await moverBrazo(destino, APOYADO, 320);
+            await moverBrazo(destino, APOYADO, 480);
         }
         if (mio !== turno) return;
         sonar();
@@ -1041,6 +1073,7 @@ const Sala = (() => {
         pose = { angulo: 0, alzado: 0 };
         n.brazo.style.transform = brazo(0, 0);
         n.brazoSombra.style.transform = 'rotateZ(0deg)';
+        seguirBrazo();
         n.disco.style.transform = poses().guardado;
         n.disco.style.visibility = 'hidden';
     }
@@ -1171,6 +1204,7 @@ const Sala = (() => {
         pose = { angulo, alzado: terminado ? 0 : sonando ? APOYADO : ALZADO };
         n.brazo.style.transform = brazo(angulo, pose.alzado);
         n.brazoSombra.style.transform = `rotateZ(${angulo.toFixed(2)}deg)`;
+        seguirBrazo();
     }
 
     // --------------------------------------------------
@@ -1328,6 +1362,7 @@ const Sala = (() => {
         if (fotos.tele) n.tele.src = fotos.tele;
         n.adorno.replaceChildren(...(cosas ? [cosas] : []));
         ['mesa', 'plato', 'brazo', 'brillo'].forEach(f => { if (fotos[f]) caja.style.setProperty(`--${f}`, `url("${fotos[f]}")`); });
+        if (id !== 'tapa') { prepararBrazo(); if (brazoVivo) brazoVivo.iluminar(id); }
         marcarLugar();
         marcarTema();
         pintarSonido();
@@ -1369,6 +1404,7 @@ const Sala = (() => {
         const red = navigator.connection;
         if (red && (red.saveData || /2g/.test(red.effectiveType || ''))) return;
         Object.values(Fotos.de(lugar, !apaisada)).forEach(Fotos.cargar);
+        if (lugar !== 'tapa') prepararBrazo();
     }
     const conTiempo = window.requestIdleCallback || (f => setTimeout(f, 1200));
     window.addEventListener('load', () => conTiempo(precargar));
@@ -1398,17 +1434,16 @@ const Sala = (() => {
         medirTitulo();
     }
 
-    // El que suena, en las dos hojas. En la de la pared puede estar entre los que no entraron
+    // El que suena, en las dos hojas. En la de la pared puede haber que dar vuelta la hoja: después
+    // hay que pintarSonido, porque los renglones son otros
     function marcarTema() {
-        const lado = Vinilo.ladoDe(disco.temas.length, tema);
+        const mia = hoja => hoja.dataset.disco === disco.clave;
+        n.fondo.querySelectorAll('.hoja').forEach(h => { if (mia(h)) h.mostrar(tema); });
         soltarHojas();
-        caja.querySelectorAll('[data-tema], [data-resto]').forEach(b => {
-            const hoja = b.closest('.hoja'), { resto } = b.dataset;
-            const suena = hoja && hoja.dataset.disco !== disco.clave ? false
-                : resto ? resto === lado && !hoja.querySelector(`[data-tema="${tema}"]`) : Number(b.dataset.tema) === tema;
+        caja.querySelectorAll('[data-tema]').forEach(b => {
+            const hoja = b.closest('.hoja'), suena = (!hoja || mia(hoja)) && Number(b.dataset.tema) === tema;
             if (suena) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
         });
-        n.fondo.querySelectorAll('.hoja').forEach(h => { if (h.dataset.disco === disco.clave) h.resaltar(h.querySelector('[aria-current]')); });
     }
 
     function pintarListas() {
@@ -1575,6 +1610,7 @@ const Sala = (() => {
             pose.angulo = anguloActual();
             n.brazo.style.transform = brazo(pose.angulo, APOYADO);
             n.brazoSombra.style.transform = `rotateZ(${pose.angulo.toFixed(2)}deg)`;
+            seguirBrazo();
         }
     }
 

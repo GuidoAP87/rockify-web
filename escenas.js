@@ -137,8 +137,15 @@ const ESCENAS = (() => {
     // --------------------------------------------------
     //  La hoja con los temas
     // --------------------------------------------------
-    // Está en el medio de la foto, en blanco: es la HOJA de tools/estudio/cuartos.js
-    const HOJA = { x: 565, y: 102, w: 470, h: 276, renglon: 24, renglones: 8 };
+    // Chica y al lado de la tapa. En la foto está en blanco: es la HOJA de tools/estudio/cuartos.js
+    const HOJA = { x: 570, y: 106, w: 198, h: 240, renglon: 17, renglones: 10 };
+
+    // Dónde se ve su centro y a qué tamaño, según cuánto está despegada de la pared (z). Los otros
+    // dos números son la distancia y la altura de los ojos en ese cuarto: D y OJO, en cuartos.js
+    function colgada(z, distancia, ojo) {
+        const k = distancia / (distancia - z);
+        return { k, x: 800 + (HOJA.x + HOJA.w / 2 - 800) * k, y: ojo + (HOJA.y + HOJA.h / 2 - ojo) * k };
+    }
 
     // Escribe a mano: cada palabra sale apenas torcida y a otra altura, pero siempre igual para
     // el mismo texto. Lo que no entra se aprieta un poco y, si no alcanza, se corta
@@ -180,9 +187,21 @@ const ESCENAS = (() => {
         c.stroke();
     }
 
-    // El resaltador se pinta en la foto, por debajo de la tinta. Antes de cada pasada se vuelve
-    // a poner la hoja limpia
-    function resaltador(c, w, h) {
+    // Una pasada de resaltador
+    function resaltar(c, { x, y, w, h }) {
+        c.save();
+        c.fillStyle = '#ffe04a';
+        c.beginPath();
+        c.moveTo(x + 1.2, y + 2.6);
+        c.bezierCurveTo(x + w * .3, y + 1.2, x + w * .7, y + 2.8, x + w + .8, y + 1.6);
+        c.lineTo(x + w + 2, y + h - 1.6);
+        c.bezierCurveTo(x + w * .7, y + h - .2, x + w * .35, y + h - 1.6, x - .8, y + h);
+        c.fill();
+        c.restore();
+    }
+
+    // Guarda la hoja como salió en la foto, en blanco, y devuelve cómo volver a dejarla así
+    function enBlanco(c, w, h) {
         const t = c.getTransform(), puntas = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => t.transformPoint({ x, y }));
         const [x0, y0] = ['x', 'y'].map(e => Math.floor(Math.min(...puntas.map(p => p[e]))));
         const [x1, y1] = ['x', 'y'].map(e => Math.ceil(Math.max(...puntas.map(p => p[e]))));
@@ -190,78 +209,102 @@ const ESCENAS = (() => {
         limpia.width = x1 - x0;
         limpia.height = y1 - y0;
         limpia.getContext('2d').drawImage(c.canvas, -x0, -y0);
-        let antes = null;
-        return b => {
-            if (antes === b) return;
-            antes = b;
-            c.save();
-            c.resetTransform();
-            c.drawImage(limpia, x0, y0);
-            if (b) {
-                const { x, y, w, h } = b;
-                c.setTransform(t);
-                c.globalCompositeOperation = 'multiply';
-                c.fillStyle = '#ffe04a';
-                c.beginPath();
-                c.moveTo(x + 1.5, y + 3.6);
-                c.bezierCurveTo(x + w * .3, y + 1.8, x + w * .7, y + 3.8, x + w + 1, y + 2.2);
-                c.lineTo(x + w + 2.5, y + h - 3);
-                c.bezierCurveTo(x + w * .7, y + h - 1, x + w * .35, y + h - 2.8, x - 1, y + h - .6);
-                c.fill();
-            }
-            c.restore();
-        };
+        return () => { c.save(); c.resetTransform(); c.drawImage(limpia, x0, y0); c.restore(); };
     }
 
-    // El disco arriba y los temas en dos columnas, una por lado; los que no entran se leen al
+    // Los temas que se escriben cuando suena uno: todos o, si no entran, el pedazo donde está ese
+    function pedazo(cuantos, suena) {
+        const r = HOJA.renglones;
+        if (cuantos <= r) return [0, cuantos];
+        if (suena < r - 1) return [0, r - 1];
+        if (suena > cuantos - r) return [cuantos - r + 1, cuantos];
+        const desde = suena - (suena - r + 1) % (r - 2);
+        return [desde, desde + r - 2];
+    }
+
+    // El disco arriba y los temas abajo, con el lado anotado en el margen; la lista entera se lee al
     // traer la hoja adelante (sala.js). Devuelve los botones que van encima de lo escrito, y con
-    // resaltar(botón) se marca uno
-    function escribirHoja(c, banda, { giro, k = 1, y = HOJA.y, tinta, roja, letra, cuerpo = 21 }) {
-        const { w, h, renglon, renglones } = HOJA, botones = [];
-        const poner = (texto, x, y, ancho, letra, datos) => {
-            const largo = aMano(c, texto, x, y, ancho, letra);
-            if (datos) botones.push({ texto, datos, x: x - 5, y: y - 18, w: Math.min(ancho, largo) + 10, h: renglon });
-            return largo;
-        };
+    // mostrar(tema) se resalta el que suena, dando vuelta la hoja si hace falta
+    function escribirHoja(c, banda, { giro, k, x, y, tinta, roja, letra, cuerpo = 17.5 }) {
+        const { w, h, renglon } = HOJA, izq = 28, ancho = w - izq - 8, cuantos = banda.temas.length, corte = Vinilo.corte(cuantos);
         c.save();
-        c.translate(HOJA.x + w / 2, y + h / 2);
+        c.translate(x, y);
         c.rotate(giro * Math.PI / 180);
         c.scale(k, k);
         c.translate(-w / 2, -h / 2);
-        c.globalCompositeOperation = 'multiply';
-        c.fillStyle = c.strokeStyle = tinta;
-        const titulo = poner(banda.disco, 40, 34, banda.otros ? 290 : 400, `400 30px "Caveat Brush", cursive`, { hacer: 'temas' });
-        raya(c, 39, 42, titulo + 5, 1.8);
-        const mitad = Vinilo.corte(banda.temas.length), lados = [[0, mitad], [mitad, banda.temas.length]].filter(([a, b]) => b > a);
-        lados.forEach(([desde, hasta], i) => {
-            const x = 40 + i * 214, ancho = i ? 198 : 202, entran = hasta - desde > renglones ? renglones - 1 : hasta - desde;
-            c.fillStyle = roja;
-            aMano(c, `Lado ${'AB'[i]}`, x, 61, ancho, '600 18px Caveat, cursive');
-            c.fillStyle = tinta;
-            banda.temas.slice(desde, desde + entran).forEach((t, j) => poner(t, x, 85 + j * renglon, ancho, `${letra.replace('#', cuerpo)}`, { tema: desde + j }));
-            if (desde + entran < hasta) poner(`…y ${hasta - desde - entran} más`, x, 85 + entran * renglon, ancho, `${letra.replace('#', cuerpo)}`, { hacer: 'temas', resto: 'AB'[i] });
-        });
-        if (banda.otros) { // con una flechita, para dar vuelta la hoja
-            c.fillStyle = c.strokeStyle = roja;
-            const largo = poner('otros discos', 348, 33, 84, '600 20px Caveat, cursive', { hacer: 'discos' }), x = 352 + largo;
-            c.lineWidth = 1.6; c.lineCap = c.lineJoin = 'round';
-            c.beginPath(); c.moveTo(x, 29); c.quadraticCurveTo(x + 8, 25.5, x + 15, 28); c.moveTo(x + 10.4, 24); c.lineTo(x + 15.4, 28.2); c.lineTo(x + 9.6, 31.6); c.stroke();
-        }
-        const pasar = resaltador(c, w, h);
+        const papel = c.getTransform(), limpiar = enBlanco(c, w, h);
         c.restore();
+
+        function escribir(desde, hasta, suena) {
+            const botones = [], largo = t => c.measureText(t).width;
+            const poner = (texto, x, y, ancho, letra, datos) => {
+                const boton = { texto, datos, x: x - 4, y: y - 12.6, w: aMano(c, texto, x, y, ancho, letra) + 8, h: renglon };
+                botones.push(boton);
+                return boton;
+            };
+            limpiar();
+            c.save();
+            c.setTransform(papel);
+            c.globalCompositeOperation = 'multiply';
+            c.fillStyle = c.strokeStyle = tinta;
+            // El título: si es largo, en dos renglones
+            const titulo = { texto: banda.disco, datos: { hacer: 'temas' }, x: izq - 5, y: 8, h: 34 };
+            c.font = '400 24px "Caveat Brush", cursive';
+            const espacios = [...banda.disco].flatMap((l, i) => l === ' ' ? [i] : []);
+            if (largo(banda.disco) * .84 <= ancho || !espacios.length) titulo.w = aMano(c, banda.disco, izq - 1, 33, ancho, c.font);
+            else {
+                c.font = '400 18.5px "Caveat Brush", cursive';
+                const [uno, dos] = espacios.map(i => [banda.disco.slice(0, i), banda.disco.slice(i + 1)]).sort((a, b) => Math.max(...a.map(largo)) - Math.max(...b.map(largo)))[0];
+                titulo.w = Math.max(aMano(c, uno, izq - 1, 20, ancho, c.font), aMano(c, dos, izq - 1, 37, ancho, c.font));
+            }
+            raya(c, izq - 2, 42, titulo.w + 4, 1.3);
+            titulo.w += 8;
+            botones.push(titulo);
+            // Los temas
+            const escrita = letra.replace('#', cuerpo), linea = i => 58 + i * renglon, arriba = desde ? 1 : 0;
+            if (desde) poner(`…los ${desde} primeros`, izq, linea(0), ancho, escrita, { hacer: 'temas' });
+            for (let i = desde; i < hasta; i++) {
+                const boton = poner(banda.temas[i], izq, linea(i - desde + arriba), ancho, escrita, { tema: i });
+                if (i === suena) resaltar(c, boton);
+            }
+            if (hasta < cuantos) poner(`…y ${cuantos - hasta} más`, izq, linea(hasta - desde + arriba), ancho, escrita, { hacer: 'temas' });
+            // En colorado, los lados y una flechita para ver los otros discos
+            c.fillStyle = c.strokeStyle = roja;
+            if (corte < cuantos) [0, corte].forEach((i, lado) => { if (i >= desde && i < hasta) aMano(c, 'AB'[lado], 13, linea(i - desde + arriba), 10, '400 14px "Caveat Brush", cursive'); });
+            if (banda.otros) {
+                c.font = '600 17px Caveat, cursive';
+                const { x, w: l } = poner('otros discos', w - 28 - largo('otros discos'), 230, 90, c.font, { hacer: 'discos' }), punta = x + l;
+                c.lineWidth = 1.3; c.lineCap = c.lineJoin = 'round';
+                c.beginPath(); c.moveTo(punta - 1, 226.4); c.quadraticCurveTo(punta + 5, 223.6, punta + 11, 225.6); c.moveTo(punta + 7.4, 222.4); c.lineTo(punta + 11.4, 225.8); c.lineTo(punta + 6.8, 228.6); c.stroke();
+            }
+            c.restore();
+            return botones;
+        }
+
         const nodo = document.createElement('div');
         nodo.className = 'hoja';
-        nodo.resaltar = boton => pasar(botones[[...nodo.children].indexOf(boton)] || null);
         nodo.dataset.disco = banda.clave;
         nodo.setAttribute('role', 'group');
         nodo.setAttribute('aria-label', 'La hoja con los temas');
-        nodo.style.cssText = `left:${HOJA.x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${giro}deg) scale(${k})`;
-        nodo.append(...botones.map(({ texto, datos, ...b }) => {
-            const boton = Object.assign(document.createElement('button'), { type: 'button', textContent: texto, title: texto });
-            Object.assign(boton.dataset, datos);
-            boton.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w.toFixed(1)}px;height:${b.h}px`;
-            return boton;
-        }));
+        nodo.style.cssText = `left:${(x - w / 2).toFixed(1)}px;top:${(y - h / 2).toFixed(1)}px;width:${w}px;height:${h}px;transform:rotate(${giro}deg) scale(${k.toFixed(4)})`;
+        let desde = 0, hasta = 0, marcado = null;
+        nodo.mostrar = suena => {
+            if (suena === marcado) return;
+            marcado = suena;
+            const otra = suena < desde || suena >= hasta; // si ya está a la vista, la hoja no se mueve
+            if (otra) [desde, hasta] = pedazo(cuantos, Math.max(0, suena));
+            const botones = escribir(desde, hasta, suena);
+            if (!otra) return;
+            const conFoco = nodo.contains(document.activeElement);
+            nodo.replaceChildren(...botones.map(({ texto, datos, ...b }) => {
+                const boton = Object.assign(document.createElement('button'), { type: 'button', textContent: texto, title: texto });
+                Object.assign(boton.dataset, datos);
+                boton.style.cssText = `left:${b.x.toFixed(1)}px;top:${b.y.toFixed(1)}px;width:${b.w.toFixed(1)}px;height:${b.h}px`;
+                return boton;
+            }));
+            if (conFoco) (nodo.querySelector(`[data-tema="${suena}"]`) || nodo.firstChild).focus({ preventScroll: true });
+        };
+        nodo.mostrar(-1);
         return nodo;
     }
 
@@ -313,7 +356,7 @@ const ESCENAS = (() => {
     // --------------------------------------------------
     const pieza = {
         nombre: 'La pieza', detalle: 'De noche, con los pósters de la banda',
-        hoja: { giro: 1, tinta: '#20398c', roja: '#c0303a', letra: '600 #px Caveat, cursive' },
+        hoja: { ...colgada(4, 2400, 300), giro: 1, tinta: '#20398c', roja: '#c0303a', letra: '600 #px Caveat, cursive' },
         pintar(c, banda, t, res, alta) {
             const colgadas = alta ? [[656, 80, 142, -4], [826, 92, 158, 3], [676, 250, 126, 2.5]] : [[480, 112, 66, 3.4], [483, 207, 66, -2.6], [479, 302, 66, 1.8]];
             colgadas.forEach(([x, y, lado, giro], i) => tapa(c, t[i + 1], x, y, lado, giro, true));
@@ -334,7 +377,7 @@ const ESCENAS = (() => {
     // --------------------------------------------------
     const ensayo = {
         nombre: 'Sala de ensayo', detalle: 'Luz roja, equipos y batería',
-        hoja: { giro: -.9, k: 1.016, y: 102.8, tinta: '#17151b', roja: '#b3202a', letra: '400 #px "Caveat Brush", cursive', cuerpo: 20 },
+        hoja: { ...colgada(31, 1900, 190), giro: -.9, tinta: '#17151b', roja: '#b3202a', letra: '400 #px "Caveat Brush", cursive', cuerpo: 16.5 },
         pintar(c, banda, t, res, alta) {
             const nombre = banda.nombre.toUpperCase(), neon = alta ? { x: 800, y: 113, ancho: 318 } : { x: 365, y: 109, ancho: 264 };
             // El nombre en neón
@@ -356,8 +399,8 @@ const ESCENAS = (() => {
             c.fillStyle = '#1d1822';
             renglones(c, nombre, 166, 46, 23).forEach(([t, y]) => escribir(c, t, alta ? 1349 : 1421, 346 + y));
             // La lista de temas, escrita a las apuradas; el último queda para los bises. En la
-            // foto entera hay una hoja más grande
-            if (alta)             girado(c, 729, 317, -3, () => {
+            // foto entera es la otra hoja
+            if (alta) girado(c, 729, 317, -3, () => {
                 const temas = banda.temas.length > 11 ? [...banda.temas.slice(0, 10), banda.temas[banda.temas.length - 1]] : banda.temas;
                 const paso = Math.min(17, 142 / (temas.length + 1.5)), tinta = '#20222e';
                 const renglon = (texto, x, y, ancho, cuerpo) => { letra(c, texto, ancho, cuerpo, 'Caveat Brush'); c.textAlign = 'left'; c.fillText(texto, x, y); };
@@ -390,9 +433,20 @@ const ESCENAS = (() => {
     // La misma onda que tiene la tela en la foto (ondaDelTrapo, en tools/estudio/cuartos.js)
     const onda = a => Math.sin(a * 9.5 + .6) * 4.2 + Math.sin(a * Math.PI) * 5;
 
+    // Un barrilete celeste y blanco, que alguien remonta desde la azotea de al lado
+    const barrilete = `<div class="barrilete" ${caja(886, 112, 130, 196)}>
+        <svg viewBox="0 0 130 196" aria-hidden="true"><path d="M20 195Q34 128 74 62" fill="none" stroke="#ffe9da" stroke-width=".7" opacity=".55"/></svg>
+        <svg class="cometa" ${caja(38, 14, 72, 150)} viewBox="0 0 72 150" aria-hidden="true">
+            <path class="cola" d="M29 88C22 100 34 108 27 120S36 134 28 147" fill="none" stroke="#fff1e4" stroke-width="1"/>
+            <path d="M27 99l-8-4v8zl8-4v8zM30 122l-8-3 1 8zl8-5v8z" fill="#8cc4ee"/><path d="M30 110l-8-4v8zl8-4v8zM30 137l-8-3 1 8zl8-5v8z" fill="#fff4ea"/>
+            <path d="M43 8L64 41 29 88 9 32Z" fill="#fff6ec"/><path d="M43 8L55.4 27.5 20.4 21.7ZM12.4 41.6L60.4 45.9 29 88Z" fill="#7dbbe9"/>
+            <path d="M43 8L29 88M9 32L64 41" stroke="#5a3a4a" stroke-width=".8" opacity=".6"/><path d="M43 8L64 41 29 88Z" fill="#ff9a4a" opacity=".2"/>
+            <circle cx="36.6" cy="36.4" r="5" fill="#f6b40e" stroke="#b0651a" stroke-width=".7"/>${Array.from({ length: 12 }, (_, i) => `<path d="M36.6 29.6v-2.8" stroke="#f0a812" stroke-width="1.2" transform="rotate(${i * 30} 36.6 36.4)"/>`).join('')}
+        </svg></div>`;
+
     const terraza = {
         nombre: 'La terraza', detalle: 'Atardece y el trapo está colgado',
-        hoja: { giro: 0, k: 1.003, y: 101.7, tinta: '#263a6b', roja: '#b72f3c', letra: '600 #px Caveat, cursive' },
+        hoja: { ...colgada(11, 2400, 330), giro: 0, tinta: '#263a6b', roja: '#b72f3c', letra: '600 #px Caveat, cursive' },
         pintar(c, banda, t, res, alta) {
             // El nombre se pinta columna por columna, para que siga los pliegues de la tela
             const w = 412, h = 64, b = document.createElement('canvas');
@@ -414,6 +468,7 @@ const ESCENAS = (() => {
         vivo: alta => `
             <svg class="pajaros" ${caja(-130, 150, 120, 60)} viewBox="0 0 120 60" fill="none" stroke="#2a1638" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
                 <path d="M8 30q8-9 16 0q8-9 16 0M44 14q7-8 14 0q7-8 14 0M52 40q6-7 12 0q6-7 12 0M84 26q5-6 10 0q5-6 10 0"/></svg>
+            ${alta ? '' : barrilete}
             ${ventanas([[196, 262, 6, 9], [225, 318, 6, 9], [404, 300, 6, 9], [447, 268, 6, 9], [1335, 300, 6, 9], [1555, 250, 6, 9]])}
             ${focos(alta ? [[27, 94], [144, 134], [266, 153], [389, 143], [508, 110], [622, 108], [740, 144], [863, 143], [980, 106], [1094, 113], [1213, 147], [1335, 156], [1456, 133], [1570, 86]]
                 : [[33, 36], [157, 38], [281, 45], [405, 54], [529, 69], [653, 80], [777, 87], [902, 84], [1026, 74], [1150, 66], [1274, 80], [1398, 78], [1521, 58]], 64)}`
@@ -425,11 +480,25 @@ const ESCENAS = (() => {
     // El cono es un recorte de la misma foto que se agranda apenas con cada golpe
     const cono = (x, y, r) => `<i class="late" ${caja(x - r, y - r, r * 2, r * 2, `background:url(${Fotos.ruta('fondo-living')}) ${r - x}px ${r - y}px / ${ANCHO}px ${ALTO}px`)}></i>`;
 
+    // El taco del almanaque dice qué día es. Los domingos y los feriados van en colorado
+    const FERIADOS = ['1/1', '24/3', '2/4', '1/5', '25/5', '20/6', '9/7', '8/12', '25/12'];
+    function almanaque(c, x, y) {
+        const hoy = new Date(), dia = hoy.getDate(), mes = hoy.getMonth(), di = o => hoy.toLocaleDateString('es-AR', o).toUpperCase();
+        girado(c, x, y, -1, () => {
+            c.globalCompositeOperation = 'multiply';
+            c.fillStyle = !hoy.getDay() || FERIADOS.includes(`${dia}/${mes + 1}`) ? '#c02a20' : '#1f1a18';
+            letra(c, di({ weekday: 'long' }), 31, 5, 'Archivo', 700); c.fillText(di({ weekday: 'long' }), 0, -9.6);
+            letra(c, String(dia), 31, 21, 'Archivo', 800); c.fillText(String(dia), 0, 2.6);
+            letra(c, di({ month: 'long' }), 31, 5, 'Archivo', 700); c.fillText(di({ month: 'long' }), 0, 14);
+            c.globalCompositeOperation = 'source-over';
+        });
+    }
+
     const living = {
         nombre: 'El living', detalle: 'Los setenta, con empapelado y un pingüino',
-        hoja: { giro: .7, tinta: '#4a2a18', roja: '#a83220', letra: '600 #px Caveat, cursive' },
+        hoja: { ...colgada(6, 2100, 280), giro: .7, tinta: '#4a2a18', roja: '#a83220', letra: '600 #px Caveat, cursive' },
         pintar(c, banda, t, res, alta) {
-            if (!alta) { tapa(c, t[1], 1199.6, 67.1, 128.6); return; }
+            if (!alta) { tapa(c, t[1], 1199.6, 67.1, 128.6); almanaque(c, 991, 358.6); return; }
             tapa(c, t[1], 808, 105.4, 128.6);
             pantalla(c, t[2], 1372.4, 30.6, 95, 76);
         },

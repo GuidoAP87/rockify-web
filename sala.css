@@ -68,6 +68,11 @@
 
 .pajaros { animation: pajaros 44s linear infinite; }
 @keyframes pajaros { to { transform: translate(1900px, -96px); } }
+/* El barrilete tira del hilo, que está atado abajo a la izquierda, y cabecea con el viento */
+.barrilete { transform-origin: 15% 99%; animation: barrilete 9s ease-in-out infinite alternate; }
+.barrilete svg { overflow: visible; }
+.cometa { transform-origin: 50% 26%; animation: barrilete 3.7s ease-in-out infinite alternate-reverse; }
+@keyframes barrilete { from { transform: rotate(-4deg); } 40% { transform: rotate(1.5deg); } 65% { transform: rotate(-1deg); } to { transform: rotate(5deg); } }
 
 .late { border-radius: 50%; }
 .sonando .late { animation: late .92s ease-in-out infinite; }
@@ -181,6 +186,10 @@
 .brazo-foto, .brazo-sombra::before { content: ''; position: absolute; width: 72px; height: 328px; left: -36px; top: -72px; background: var(--brazo) center / 100% 100%; }
 .brazo-sombra { position: absolute; left: 166px; top: -118px; width: 0; height: 0; translate: var(--cae) 20.6px; }
 .brazo-sombra::before { filter: brightness(0) blur(1.5px); opacity: .42; clip-path: inset(32px -20px -20px); } /* sin el contrapeso, que cae fuera del equipo */
+/* El brazo con volumen (brazo.js). La foto y su sombra quedan para cuando no se puede dibujar */
+.brazo-3d { position: absolute; display: none; transform: translateZ(32px); }
+.con-brazo .brazo-3d { display: block; }
+.con-brazo :is(.brazo-foto, .brazo-sombra) { display: none; }
 
 .disco > div, .disco-reverso { position: absolute; width: 296px; height: 296px; left: -148px; top: -148px; border-radius: 50%; }
 .disco > div, .disco > canvas { backface-visibility: hidden; }

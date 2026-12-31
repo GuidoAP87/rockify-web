@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import { grupo, caja, cil, bola, aro, plano, disco, torno, tornoSuave, tubo, relieve, superficie, pieza, pintura, brilla, lienzo, letras, puntos, nube, ruido, dado, rampa, madera, grano, tela, cepillado, iluminar, reflejos } from './nucleo.js';
 import * as cosas from './cosas.js';
+import * as nuestro from './argentina.js';
 
 const { M } = cosas;
 const A = 1600, ALTO = 520;                         // lo que entra en la foto
@@ -27,27 +28,28 @@ function camara(escena, alta) {
 // --------------------------------------------------
 //  Cosas de pared
 // --------------------------------------------------
-// La hoja con los temas, en el medio de la foto entera. Los escribe la página: son las mismas
-// medidas de HOJA en escenas.js. En la del celular no va: ahí lo que se ve es la tele.
-export const HOJA = { u: 565, v: 102, w: 470, h: 276, renglon: 24 };
+// La hoja con los temas, chica, al lado de la tapa que suena. Los escribe la página: son las mismas
+// medidas de HOJA en escenas.js. En la del celular no va: ahí lo que se ve es la tele. El resto de la
+// pared del medio es de lo nuestro (argentina.js).
+export const HOJA = { u: 570, v: 106, w: 198, h: 240, renglon: 17 };
 const HOJAS = {
     // Arrancada de un cuaderno espiralado
     pieza: { giro: -1, papel(c, w, h) {
         c.fillStyle = '#f8f4e9'; c.fillRect(0, 0, w, h);
-        c.fillStyle = 'rgba(70,120,190,.42)'; for (let y = 38; y < h - 6; y += HOJA.renglon) c.fillRect(0, y, w, .9);
-        c.fillStyle = 'rgba(214,70,80,.5)'; c.fillRect(26, 0, 1, h);
-        c.globalCompositeOperation = 'destination-out'; const r = dado(4); for (let y = 11; y < h - 4; y += 12.1) { c.beginPath(); c.arc(9.5, y, 3, 0, 7); c.fill(); if (r() > .3) { c.beginPath(); c.moveTo(-1, y - 2.6); c.lineTo(9, y - 1.6 + r(-1, 1)); c.lineTo(9, y + 1.6 + r(-1, 1)); c.lineTo(-1, y + 2.8); c.fill(); } } c.globalCompositeOperation = 'source-over';
+        c.fillStyle = 'rgba(70,120,190,.42)'; for (let y = 43; y < h - 6; y += HOJA.renglon) c.fillRect(0, y, w, .7);
+        c.fillStyle = 'rgba(214,70,80,.5)'; c.fillRect(24, 0, .8, h);
+        c.globalCompositeOperation = 'destination-out'; const r = dado(4); for (let y = 8; y < h - 4; y += 9.4) { c.beginPath(); c.arc(7.4, y, 2.3, 0, 7); c.fill(); if (r() > .3) { c.beginPath(); c.moveTo(-1, y - 2); c.lineTo(7, y - 1.2 + r(-.8, .8)); c.lineTo(7, y + 1.2 + r(-.8, .8)); c.lineTo(-1, y + 2.2); c.fill(); } } c.globalCompositeOperation = 'source-over';
     }, onda: (a, b) => Math.pow(b, 4) * (5 + 13 * Math.pow(a, 3)) + Math.pow(1 - a, 8) * 5 * b },
     // De un bloc cualquiera, con la marca de un vaso
     ensayo: { giro: .9, papel(c, w, h) {
         c.fillStyle = '#f4f0e8'; c.fillRect(0, 0, w, h);
-        c.save(); c.translate(w - 58, h - 40); c.scale(1, .97); for (const [r, g, k] of [[31, 2.6, .17], [32.4, 1, .24], [28.6, .7, .13]]) { c.strokeStyle = `rgba(122,74,34,${k})`; c.lineWidth = g; c.beginPath(); c.arc(0, 0, r, .4, 5.9); c.stroke(); } c.restore();
+        c.save(); c.translate(w - 34, h - 30); c.scale(.72, .7); for (const [r, g, k] of [[31, 2.6, .17], [32.4, 1, .24], [28.6, .7, .13]]) { c.strokeStyle = `rgba(122,74,34,${k})`; c.lineWidth = g; c.beginPath(); c.arc(0, 0, r, .4, 5.9); c.stroke(); } c.restore();
         const r = dado(19); for (let i = 0; i < 16; i++) { c.fillStyle = `rgba(80,60,50,${r(.02, .06)})`; c.beginPath(); c.ellipse(r(0, w), r(0, h), r(6, 50), r(3, 16), r(0, 3), 0, 7); c.fill(); }
     }, onda: (a, b) => Math.pow(Math.abs(a - .5) * 2, 4) * 3 + Math.pow(b, 5) * 6 * a },
     // Cuadriculada, colgada con broches
     terraza: { giro: 0, papel(c, w, h) {
         c.fillStyle = '#faf6ec'; c.fillRect(0, 0, w, h);
-        c.fillStyle = 'rgba(80,130,180,.26)'; for (let y = 6; y < h; y += 8) c.fillRect(0, y, w, .6); for (let x = 5; x < w; x += 8) c.fillRect(x, 0, .6, h);
+        c.fillStyle = 'rgba(80,130,180,.26)'; for (let y = 5; y < h; y += 7) c.fillRect(0, y, w, .5); for (let x = 4; x < w; x += 7) c.fillRect(x, 0, .5, h);
     }, onda: (a, b) => Math.sin(a * 7.4 + .5) * (2 + 5 * b) + Math.sin(a * 15 - b * 2) * 1.4 * b + b * b * 7 },
     // De carta, amarillenta y con los dobleces
     living: { giro: -.7, papel(c, w, h) {
@@ -57,7 +59,7 @@ const HOJAS = {
     }, onda: (a, b) => (.5 - Math.abs(a - .5)) * 5 + (.5 - Math.abs(b - .5)) * 4 + Math.pow(b, 6) * 9 * (1 - a) }
 };
 function hojaDeTemas(g, lugar, z = 2) {
-    const { u, v, w, h } = HOJA, { giro, papel, onda } = HOJAS[lugar], e = 5;
+    const { u, v, w, h } = HOJA, { giro, papel, onda } = HOJAS[lugar], e = 7;
     const m = pintura('#ffffff', { map: lienzo(w * e, h * e, c => { c.clearRect(0, 0, w * e, h * e); c.scale(e, e); papel(c, w, h); }), r: .88, env: .06, doble: true }); m.alphaTest = .5;
     const s = grupo(g, { en: P(u + w / 2, v + h / 2), giro: [0, 0, giro] });
     superficie(s, (a, b) => [(a - .5) * w, (.5 - b) * h, z + onda(a, b)], 70, 46, m);
@@ -205,7 +207,9 @@ function pieza_(e, r, alta) {
     else {
         hoja(g, 480, 112, 66, 66, -3.4); hoja(g, 483, 207, 66, 66, 2.6); hoja(g, 479, 302, 66, 66, -1.8);
         const h = hojaDeTemas(g, 'pieza'), cinta = pintura('#f2d886', { r: .7, op: .82 });
-        for (const [x, a] of [[-190, 32], [196, -28]]) caja(h, [62, 19, .7], cinta, { en: [x, HOJA.h / 2 - 1, 5.2], giro: [0, 0, a], r: .3 });
+        for (const [x, a] of [[-76, 32], [80, -28]]) caja(h, [44, 14, .7], cinta, { en: [x, HOJA.h / 2 - 1, 5.2], giro: [0, 0, a], r: .3 });
+        nuestro.bandera(g, { en: P(909, 178, 0), giro: [0, 0, .5] }); nuestro.malvinas(g, { en: P(866, 319, 0), giro: [0, 0, -1.4] });
+        nuestro.escarapela(g, { en: P(976, 296, 1), giro: [0, 0, 5], esc: 1.12 }); nuestro.boleto(g, { en: P(1009, 330, 2), giro: [0, 0, 9] });
     }
     if (alta) {
     const ban = lienzo(660, 560, (c, w, h) => { c.clearRect(0, 0, w, h); const t = () => { c.beginPath(); c.moveTo(10, 20); c.lineTo(w - 10, 20); c.lineTo(w / 2, h - 10); c.closePath(); }; c.save(); t(); c.clip(); c.fillStyle = '#75aadb'; c.fillRect(0, 0, w, h); c.fillStyle = '#f4f1e6'; c.fillRect(0, 170, w, 180); c.fillStyle = '#f6b40e'; for (let i = 0; i < 16; i++) { c.save(); c.translate(w / 2, 258); c.rotate(i * Math.PI / 8); c.beginPath(); c.moveTo(-7, -30); c.lineTo(0, -66); c.lineTo(7, -30); c.fill(); c.restore(); } c.beginPath(); c.arc(w / 2, 258, 32, 0, 7); c.fill(); letras(c, 'EL AGUANTE', w / 2, 104, 78, { color: '#17233f', familia: 'Mundial86', peso: 400, maximo: 470 }); c.restore(); c.strokeStyle = '#f6b40e'; c.lineWidth = 12; t(); c.stroke(); });
@@ -367,9 +371,11 @@ function ensayo(e, r, alta) {
     // Placa del neón con el nombre
     caja(g, [wNeon * 2, 78, 8], pintura('#0c0a0f', { r: .12, laca: 1, env: .8 }), { en: P(uNeon, vNeon, 34), r: 4 }); for (const x of [uNeon - wNeon + 14, uNeon + wNeon - 14]) for (const y of [vNeon - 30, vNeon + 30]) cil(g, [3.4, 3.4, 12], M.cromo(), { en: P(x, y, 36), giro: [90, 0, 0], seg: 18 }); tubo(g, [P(uNeon + wNeon - 6, vNeon + 12, 30), P(uNeon + wNeon + 18, vNeon - 8, 20), P(uNeon + wNeon + 26, 40, 24), P(uNeon + wNeon + 30, 0, 24)], 1.8, M.goma(), { pasos: 40 });
     // La lista de temas pegada con cinta: los títulos los escribe la página
-    if (!alta) { // en la foto entera, grande y sobre una tabla: en la goma espuma no se pega nada
-        caja(g, [HOJA.w + 40, HOJA.h + 34, 12], pintura('#3a2a1e', { r: .75, bump: grano([6, 3], .5), bf: 1.6 }), { en: P(HOJA.u + HOJA.w / 2, HOJA.v + HOJA.h / 2 - 1, 22), r: 2 });
-        const h = hojaDeTemas(g, 'ensayo', 29.4), gris = pintura('#2b2930', { r: .74, bump: tela([5, 2]) }); for (const [x, y, a] of [[-226, 128, 41], [225, 130, -38], [-228, -127, -43], [226, -128, 40]]) caja(h, [74, 23, .8], gris, { en: [x, y, 38], giro: [0, 0, a], r: .3 });
+    if (!alta) { // en la foto entera va sobre una tabla: en la goma espuma no se pega nada
+        caja(g, [HOJA.w + 24, HOJA.h + 24, 12], pintura('#3a2a1e', { r: .75, bump: grano([6, 3], .5), bf: 1.6 }), { en: P(HOJA.u + HOJA.w / 2, HOJA.v + HOJA.h / 2, 22), r: 2 });
+        const h = hojaDeTemas(g, 'ensayo', 29.4), gris = pintura('#2b2930', { r: .74, bump: tela([5, 2]) }); for (const [x, y, a] of [[-92, 113, 41], [91, 114, -38], [-93, -112, -43], [92, -113, 40]]) caja(h, [46, 15, .8], gris, { en: [x, y, 38], giro: [0, 0, a], r: .3 });
+        for (const u of [828, 984]) tubo(g, [P(u, 0, 40), P(u, 112, 40)], 1, M.acero(), { pasos: 2 }); nuestro.cartelFileteado(g, { en: P(906, 178, 40), esc: .77 });
+        caja(g, [250, 130, 96], pintura('#1b181d', { r: .8, bump: grano([5, 3], .5), bf: 2 }), { en: P(884, 456, 70), r: 5 }); nuestro.bomboLeguero(g, { en: P(878, 390, 74), giro: [0, 24, 0], esc: 1.06 });
     } else { hoja(g, 664, 226, 132, 178, -3, 27); for (const [u, v, a] of [[668, 226, 40], [790, 222, -38], [796, 404, 42]]) caja(g, [40, 15, .7], pintura('#3a3840', { r: .8, bump: tela([5, 2]) }), { en: P(u, v, 34), giro: [0, 0, a], r: .3 }); }
     // Micrófono con jirafa
     const cr = M.cromo(), pieDeMicro = grupo(g, { en: alta ? [0, 0, 0] : [224, 18, -40] }); { const g = pieDeMicro; cil(g, [4, 4, 330], cr, { en: P(862, 470, 130), seg: 22 }); cil(g, [7, 7, 26], M.mate(), { en: P(862, 318, 130), seg: 28 }); caja(g, [16, 18, 16], M.mate(), { en: P(862, 300, 130), r: 4 }); tubo(g, [P(918, 352, 130), P(812, 254, 130)], 3, cr, { pasos: 3 }); cil(g, [7, 7, 26], M.goma(), { en: P(916, 350, 130), giro: [0, 0, 47], seg: 24 });
@@ -471,15 +477,16 @@ function terraza(e, r, alta) {
     const fondo = new THREE.MeshBasicMaterial({ map: cieloDeTarde(), color: new THREE.Color(1.12, 1.08, 1.08) }); plano(g, [1600 * kz, 560 * kz], fondo, { en: lejos(800, 280, Z), sombra: false });
     // La ciudad, de lejos a cerca
     for (let u = -20; u < 1620;) { const w = q(34, 70), alto = q(56, 150) - (Math.abs(u - SOL[0]) < 120 ? 50 : 0); edificio(g, q, { u, w, v: 452 - alto, z: -4200, color: [150, 84, 126], bruma: .52, luz: .1, piso: 11 }); u += w + q(-3, 7); }
-    const ob = grupo(g, { en: lejos(alta ? 800 : 529, 470, -3300), esc: (D + 3300) / D }), piedra = pintura('#f0d2bd', { r: .8, env: .2 }); // el Obelisco
+    const ob = grupo(g, { en: lejos(alta ? 800 : 862, 470, -3300), esc: (D + 3300) / D }), piedra = pintura('#f0d2bd', { r: .8, env: .2 }); // el Obelisco
     pieza(ob, new THREE.CylinderGeometry(11.6, 19, 268, 4, 1), piedra, { en: [0, 134, 0], giro: [0, 71, 0] }); pieza(ob, new THREE.CylinderGeometry(.4, 11.6, 30, 4, 1), piedra, { en: [0, 283, 0], giro: [0, 71, 0] }); for (const [x, z, a] of [[-3.1, 7.7, -26], [7.7, 3.1, 64]]) caja(ob, [3.2, 6, 1.4], pintura('#5c3350', { r: .8 }), { en: [x, 258, z], giro: [0, a, 0], r: 0 });
-    for (let u = -30; u < 1630;) { const w = q(46, 86), alto = q(60, 176) - (Math.abs(u + w / 2 - (alta ? 800 : 529)) < 74 ? 96 : 0) - (Math.abs(u - SOL[0]) < 110 ? 74 : 0); edificio(g, q, { u, w, v: 462 - Math.max(24, alto), z: -2600, color: [120, 68, 116], bruma: .22, luz: .24, piso: 14 }); u += w + q(-2, 9); }
+    for (let u = -30; u < 1630;) { const w = q(46, 86), alto = q(60, 176) - (Math.abs(u + w / 2 - (alta ? 800 : 862)) < 74 ? 96 : 0) - (Math.abs(u - SOL[0]) < 110 ? 74 : 0); edificio(g, q, { u, w, v: 462 - Math.max(24, alto), z: -2600, color: [120, 68, 116], bruma: .22, luz: .24, piso: 14 }); u += w + q(-2, 9); }
     for (const [u, w, v] of [[-34, 96, 246], [176, 104, 214], [288, 92, 262], [386, 116, 232], [508, 90, 286], [1004, 74, 352], [1212, 96, 292], [1312, 118, 228], [1436, 88, 262], [1530, 110, 206]]) edificio(g, q, { u, w, v, z: -1300, color: [126, 76, 108], luz: .3, cerca: true });
 
     // El paredón, con su cornisa y las macetas
     caja(g, [1900, 260, 44], ladrillos([4.4, 1.2]), { en: P(800, 536, -30), r: 0 }); const cem = cemento([14, 1]); caja(g, [1900, 15, 66], cem, { en: P(800, 401, -30), r: 3 }); caja(g, [1900, 7, 54], cem, { en: P(800, 411, -30), r: 2 });
     cosas.maceta(g, { en: P(1238, 393, -30), esc: .6 }, { semilla: 12 }); if (alta) cosas.maceta(g, { en: P(536, 393, -30), esc: .56 }, { semilla: 31 }); cosas.maceta(g, { en: P(1586, 393, -26), esc: .66 }, { semilla: 7, flor: false, alto: 1.15 });
     gato(g, { en: P(1074, 393, -28), giro: [0, -9, 0], esc: 1.06 });
+    if (!alta) { cosas.sifon(g, { en: P(978, 393, -26), giro: [0, -14, 0], esc: .4 }); cosas.vaso(g, { en: P(1008, 393, -16), esc: .4 }); }
     // Tanque de agua con su escalera, antena y parabólica
     const t = grupo(g, { en: lejos(96, 250, -380), esc: (D + 380) / D }), fibra = pintura('#8ea3bd', { r: .8, bump: grano([6, 3], .4, 80), bf: 2, env: .2 }), fe = pintura('#4a2f47', { r: .7 });
     torno(t, [[0, 34], [10, 33], [62, 10], [66, 8], [66, 3], [62, 2], [62, -88], [64, -90], [64, -96], [0, -96]], fibra, { seg: 72 }); for (const y of [-28, -60]) aro(t, [62.4, 1.6], fibra, { en: [0, y, 0], giro: [90, 0, 0], seg: 72, lados: 8 }); cil(t, [7, 7, 6], fibra, { en: [0, 36, 0], seg: 24 });
@@ -497,7 +504,7 @@ function terraza(e, r, alta) {
     for (const [u, a] of [[T0, alta ? 574 : 94], [T1, postes[alta ? 1 : 0]]]) for (const v of [vTrapo, vTrapo + 104 * kT]) { tubo(g, [P(u, v + ondaDelTrapo(u === T0 ? 0 : 1) * kT, 19), P((u + a) / 2, v - 2, 12), P(a, v - 6, -3)], 1.5, M.blanco(), { pasos: 12 }); cil(g, [2.6, 2.6, 1.6], M.oro(), { en: P(u + (u === T0 ? 5 : -5), v + (v === vTrapo ? 5 : -5) + ondaDelTrapo(u === T0 ? 0 : 1) * kT, 27), giro: [90, 0, 0], seg: 18 }); }
     if (!alta) { // la hoja, en su propia soga y con dos broches
         const cuelga = x => HOJA.v - 5 + Math.sin((x - 484) / 636 * Math.PI) * 6; tubo(g, Array.from({ length: 15 }, (_, i) => P(484 + i * 636 / 14, cuelga(484 + i * 636 / 14), 6)), 1.3, M.blanco(), { pasos: 120 });
-        const h = hojaDeTemas(g, 'terraza', 8); for (const [x, col] of [[-150, '#e9b93a'], [152, '#c8372d']]) { const b = grupo(h, { en: [x, HOJA.h / 2 + 1, 12] }); for (const s of [-1, 1]) caja(b, [6.4, 26, 3.4], pintura(col, { r: .45, laca: .3 }), { en: [0, 0, s * 2.6], giro: [s * 3, 0, 0], r: 1.2 }); aro(b, [3.2, .8], M.acero(), { en: [0, 2, 0], giro: [0, 90, 0], seg: 20, lados: 6 }); }
+        const h = hojaDeTemas(g, 'terraza', 8); for (const [x, col] of [[-62, '#e9b93a'], [66, '#c8372d']]) { const b = grupo(h, { en: [x, HOJA.h / 2 + 1, 12], esc: .86 }); for (const s of [-1, 1]) caja(b, [6.4, 26, 3.4], pintura(col, { r: .45, laca: .3 }), { en: [0, 0, s * 2.6], giro: [s * 3, 0, 0], r: 1.2 }); aro(b, [3.2, .8], M.acero(), { en: [0, 2, 0], giro: [0, 90, 0], seg: 20, lados: 6 }); }
     }
 
     // La soga con la ropa
@@ -589,7 +596,9 @@ function living(e, r, alta) {
     const cu = grupo(g, { en: alta ? P(872, 170, 8) : P(1262, 132, 8) }); for (const [x, y, w, h] of [[0, 86, 188, 16], [0, -86, 188, 16], [-86, 0, 16, 188], [86, 0, 16, 188]]) caja(cu, [w, h, 16], nogal, { en: [x, y, 2], r: 3.6 }); plano(cu, [160, 160], pintura('#f4ecda', { r: .9 }), { en: [0, 0, 1] }); for (const [x, y, w, h] of [[0, 78, 158, 1.6], [0, -78, 158, 1.6], [-78, 0, 1.6, 158], [78, 0, 1.6, 158]]) caja(cu, [w, h, 2], oro, { en: [x, y, 5], r: .4 });
     plano(cu, [128, 128], pintura('#ffffff', { r: .8 }), { en: [0, 0, 1.6], sombra: false }); for (const [x, y, w, h] of [[0, 65, 132, 1.6], [0, -65, 132, 1.6], [-65, 0, 1.6, 132], [65, 0, 1.6, 132]]) caja(cu, [w, h, 1.4], pintura('#d8cbaf', { r: .9 }), { en: [x, y, 1.8], r: 0 });
 
-    if (!alta) { const h = hojaDeTemas(g, 'living'); for (const x of [-222, 222]) { torno(h, [[0, 6], [4, 5], [6.4, 2.4], [6.8, 0], [0, 0]], oro, { en: [x, HOJA.h / 2 - 13, 4], giro: [90, 0, 0], seg: 30 }); } }
+    if (!alta) { const h = hojaDeTemas(g, 'living'); for (const x of [-86, 86]) { torno(h, [[0, 6], [4, 5], [6.4, 2.4], [6.8, 0], [0, 0]], oro, { en: [x, HOJA.h / 2 - 11, 4], giro: [90, 0, 0], seg: 30 }); }
+        nuestro.cuadro(g, { en: P(902, 186, 6) }, nuestro.oleoDeCaminito(), [214, 150]); caja(g, [168, 9, 72], nogal, { en: P(864, 384, 36), r: 2 }); nuestro.bandoneon(g, { en: P(862, 379.5, 38), giro: [0, -16, 0], esc: .94 });
+        nuestro.almanaque(g, { en: P(990, 336, 0), giro: [0, 0, 1], esc: .84 }); }
 
     // La lámpara de arco
     const L = alta ? P(1066, 146, 150) : P(1080, 196, 120), [lu, lv] = alta ? [1066, 146] : [1080, 196]; tubo(g, alta ? [P(1232, 560, 60), P(1240, 330, 70), P(1218, 150, 92), P(1160, 66, 124), P(1100, 60, 146), P(1066, 84, 150)] : [P(1190, 560, 60), P(1192, 330, 66), P(1176, 180, 80), P(1144, 108, 102), P(1106, 102, 118), P(1080, 134, 120)], 4.4, M.cromo(), { pasos: 160, lados: 16 }); cil(g, [9, 13, 15], M.cromo(), { en: P(lu, lv - 50, L[2]), seg: 40 });
