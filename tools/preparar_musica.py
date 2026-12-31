@@ -22,6 +22,10 @@ También sirve para recortar un solo tema, si el archivo trae algo más:
 
     C:/Musica/video.mp3 | Mi banda - Mi disco | 0:34-4:10 Mi tema
 
+Con un guion adelante, un archivo no se usa aunque esté en una de las carpetas:
+
+    - C:/Musica/entrevista.mp3
+
 Por cada tema deja:
 
     assets/music/{banda}/{disco}/{tema}.mp3     192 kbps, en -14 LUFS y con el nombre limpio
@@ -138,6 +142,11 @@ def direccion(texto):
     return re.sub(r'[^a-z0-9]+', '-', texto).strip('-')[:80].strip('-') or 'tema'
 
 
+def tapa_propia(banda, disco):
+    """La tapa de un disco que no está en Rockify: el cover.jpg de su carpeta."""
+    return (MUSICA / banda / disco / 'cover.jpg').relative_to(RAIZ).as_posix()
+
+
 def leer_rockify():
     """Las bandas del sitio, con sus temas y sus discos, para escribir los nombres igual."""
     with open(RAIZ / 'data' / 'artists.json', encoding='utf-8') as f:
@@ -145,13 +154,18 @@ def leer_rockify():
     bandas = {}
     for banda in datos:
         temas, discos = {}, {}
+        pagina = banda.get('pagina') or direccion(banda['name'])
+        for disco in banda['discography']:          # lo que sumó tools/conectar_r2.js no trae página, y su tapa está en la nube
+            disco.setdefault('pagina', direccion(disco['title']))
+            if '://' in disco['cover']:
+                disco['cover'] = tapa_propia(pagina, disco['pagina'])
         for disco in sorted(banda['discography'], key=lambda d: int(d['year'])):
             discos.setdefault(normalizar(disco['title']), disco)
             discos[normalizar(f"{disco['title']} ({disco['year']})")] = disco
             for tema in disco['songs']:
                 titulo = tema['title'] if isinstance(tema, dict) else tema
                 temas.setdefault(normalizar(titulo), (titulo, disco))       # el primer disco que lo trae
-        ficha = {'nombre': banda['name'], 'pagina': banda['pagina'], 'temas': temas, 'discos': discos}
+        ficha = {'nombre': banda['name'], 'pagina': pagina, 'temas': temas, 'discos': discos}
         for nombre in map(normalizar, (banda['name'], *banda.get('alias', ()))):    # "Los Redondos", "El Indio Solari"
             for n in (nombre, re.sub(r'^(los|las|la|el) (?=[a-z]{4})', '', nombre)):
                 bandas.setdefault(n, ficha)
@@ -228,7 +242,7 @@ def partir(aclarado, tiempos, bandas):
     if nombres and not disco:                       # no está en Rockify: su tapa es el cover.jpg de su carpeta
         titulo, anio = re.fullmatch(r'(.*?)(?: \((\d{4})\))?', titulo).groups()
         disco = {'title': titulo, 'year': int(anio) if anio else None, 'pagina': direccion(titulo), 'songs': nombres,
-                 'cover': (MUSICA / banda['pagina'] / direccion(titulo) / 'cover.jpg').relative_to(RAIZ).as_posix()}
+                 'cover': tapa_propia(banda['pagina'], direccion(titulo))}
     if not disco:
         raise RuntimeError(f'"{aclarado}" no está en Rockify: hay que anotar también el nombre de cada tema')
     titulos, lugar = lugares(disco)
@@ -241,10 +255,11 @@ def partir(aclarado, tiempos, bandas):
                            f'{len(temas)} (o {len(temas) + 1}, con el final) y en orden')
     veces, pedidos, ultimo = Counter(), [], len(titulos)
     for n, (tema, marca, sigue) in enumerate(zip(temas, marcas, marcas[1:] + [[None]]), 1):
-        numero = lugar.get(normalizar(tema)) if nombres else n
+        veces[tema] += 1                            # dos con el mismo nombre: el segundo lleva (2), como en el sitio
+        suyos = [i for i, t in enumerate(titulos, 1) if normalizar(t) == normalizar(tema)][veces[tema] - 1:]
+        numero = (suyos[0] if suyos else None) if nombres else n
         if not numero:                              # el que no está en el disco va después del último
             numero = ultimo = ultimo + 1
-        veces[tema] += 1                            # dos con el mismo nombre: el segundo lleva (2), como en el sitio
         tema += f' ({veces[tema]})' if veces[tema] > 1 else ''
         pedidos.append({'banda': banda['nombre'], 'tema': tema, 'disco': disco, 'numero': numero,
                         'tramo': (marca[0], marca[1] if len(marca) > 1 else sigue[0]),
@@ -363,9 +378,12 @@ def leer_lista(bandas, avisos):
         texto = crudo.decode('utf-8-sig')
     except UnicodeDecodeError:
         texto = crudo.decode('cp1252', 'replace')
-    archivos, enteros = {}, []
+    archivos, enteros, fuera = {}, [], []
     for n, linea in enumerate(texto.splitlines(), 1):
         if not linea.strip() or linea.strip().startswith('#'):
+            continue
+        if linea.strip().startswith('- '):          # no es un tema
+            fuera.append((RAIZ / linea.strip()[2:].strip(' "')).resolve())
             continue
         ruta, aclarado, tiempos = ([p.strip() for p in linea.split('|')] + ['', ''])[:3]
         donde = RAIZ / ruta.strip('"')
@@ -384,8 +402,8 @@ def leer_lista(bandas, avisos):
         for f in encontrados:
             if aclarado or f.resolve() not in archivos:
                 archivos[f.resolve()] = aclarado
-    for tema in enteros:                            # el disco ya está anotado con sus temas
-        archivos.pop(tema['archivo'], None)
+    for archivo in [*fuera, *(tema['archivo'] for tema in enteros)]:    # el disco ya está anotado con sus temas
+        archivos.pop(archivo, None)
     return archivos, enteros
 
 
