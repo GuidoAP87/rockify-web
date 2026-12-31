@@ -2719,20 +2719,62 @@
         "cover": "img/Intoxicados/noessolorock.jpg",
         "year": 2003,
         "songs": [
-          "Prólogo (narrado)",
-          "Está saliendo el sol",
-          "Volver a casa",
-          "De la guitarra",
-          "Reggae para los amigos",
-          "Una vela",
-          "Rodando por ahí",
-          "De a ratitos",
-          "No tengo ganas",
-          "Rock del vuelo 20773",
-          "Un tema de mierda",
-          "Felicidad, depresión",
-          "Don Electrón",
-          "Departamento deshabitado"
+          {
+            "title": "Prólogo (narrado)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/prologo-narrado.mp3"
+          },
+          {
+            "title": "Está saliendo el sol",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/esta-saliendo-el-sol.mp3"
+          },
+          {
+            "title": "Volver a casa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/volver-a-casa.mp3"
+          },
+          {
+            "title": "De la guitarra",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/de-la-guitarra.mp3"
+          },
+          {
+            "title": "Reggae para los amigos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/reggae-para-los-amigos.mp3"
+          },
+          {
+            "title": "Una vela",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/una-vela.mp3"
+          },
+          {
+            "title": "Rodando por ahí",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/rodando-por-ahi.mp3"
+          },
+          {
+            "title": "De a ratitos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/de-a-ratitos.mp3"
+          },
+          {
+            "title": "No tengo ganas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/no-tengo-ganas.mp3"
+          },
+          {
+            "title": "Rock del vuelo 20773",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/rock-del-vuelo-20773.mp3"
+          },
+          {
+            "title": "Un tema de mierda",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/un-tema-de-mierda.mp3"
+          },
+          {
+            "title": "Felicidad, depresión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/felicidad-depresion.mp3"
+          },
+          {
+            "title": "Don Electrón",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/don-electron.mp3"
+          },
+          {
+            "title": "Departamento deshabitado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/no-es-solo-rock-and-roll/departamento-deshabitado.mp3"
+          }
         ]
       },
       {
@@ -2817,19 +2859,58 @@
         "cover": "img/Intoxicados/elexilio.jpg",
         "year": 2008,
         "songs": [
-          "Bienvenidos al apocalipsis",
-          "Comandante",
-          "Noche con amigos",
-          "Pila pila",
-          "Me vuelvo al sudeste",
-          "Quién soy",
-          "Un secreto",
-          "Casi sin pensar",
-          "Mayonesa",
-          "Jaime Marrón",
-          "Del mar",
-          "África",
-          "Himno a Bolaños"
+          {
+            "title": "Bienvenidos al apocalipsis",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/bienvenidos-al-apocalipsis.mp3"
+          },
+          {
+            "title": "Comandante",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/comandante.mp3"
+          },
+          {
+            "title": "Noche con amigos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/noche-con-amigos.mp3"
+          },
+          {
+            "title": "Pila pila",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/pila-pila.mp3"
+          },
+          {
+            "title": "Me vuelvo al sudeste",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/me-vuelvo-al-sudeste.mp3"
+          },
+          {
+            "title": "Quién soy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/quien-soy.mp3"
+          },
+          {
+            "title": "Un secreto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/un-secreto.mp3"
+          },
+          {
+            "title": "Casi sin pensar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/casi-sin-pensar.mp3"
+          },
+          {
+            "title": "Mayonesa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/mayonesa.mp3"
+          },
+          {
+            "title": "Jaime Marrón",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/jaime-marron.mp3"
+          },
+          {
+            "title": "Del mar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/del-mar.mp3"
+          },
+          {
+            "title": "África",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/africa.mp3"
+          },
+          {
+            "title": "Himno a Bolaños",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/el-exilio-de-las-especies-thend/himno-a-bolanios.mp3"
+          }
         ]
       },
       {
@@ -2838,19 +2919,58 @@
         "cover": "img/Intoxicados/otranoche.jpg",
         "year": 2020,
         "songs": [
-          "Prólogo III",
-          "Reggae para los amigos",
-          "Mi inteligencia intrapersonal",
-          "De la guitarra",
-          "Las cosas que no se tocan",
-          "Reggae para Mirta",
-          "Se fue al cielo",
-          "Niña de Tilcara",
-          "Una señal",
-          "Nunca quise",
-          "Espero que la vida",
-          "Fuego",
-          "Continuará"
+          {
+            "title": "Prólogo III",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/prologo-iii.mp3"
+          },
+          {
+            "title": "Reggae para los amigos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/reggae-para-los-amigos.mp3"
+          },
+          {
+            "title": "Mi inteligencia intrapersonal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/mi-inteligencia-intrapersonal.mp3"
+          },
+          {
+            "title": "De la guitarra",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/de-la-guitarra.mp3"
+          },
+          {
+            "title": "Las cosas que no se tocan",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/las-cosas-que-no-se-tocan.mp3"
+          },
+          {
+            "title": "Reggae para Mirta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/reggae-para-mirta.mp3"
+          },
+          {
+            "title": "Se fue al cielo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/se-fue-al-cielo.mp3"
+          },
+          {
+            "title": "Niña de Tilcara",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/nina-de-tilcara.mp3"
+          },
+          {
+            "title": "Una señal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/una-senal.mp3"
+          },
+          {
+            "title": "Nunca quise",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/nunca-quise.mp3"
+          },
+          {
+            "title": "Espero que la vida",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/espero-que-la-vida.mp3"
+          },
+          {
+            "title": "Fuego",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/fuego.mp3"
+          },
+          {
+            "title": "Continuará",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-en-vivo/continuara.mp3"
+          }
         ]
       },
       {
@@ -2859,21 +2979,66 @@
         "cover": "img/Intoxicados/otranoche2.jpg",
         "year": 2021,
         "songs": [
-          "Intro",
-          "No tengo ganas",
-          "Está saliendo el sol",
-          "Canta",
-          "¿Qué vas a hacer tan sola hoy?",
-          "Felicidad, depresión",
-          "Don Electrón",
-          "Departamento deshabitado",
-          "Needles & Pins",
-          "Homero",
-          "Un gran camping",
-          "Una vela",
-          "Religión",
-          "Quieren rock",
-          "Duérmete niño"
+          {
+            "title": "Intro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/intro.mp3"
+          },
+          {
+            "title": "No tengo ganas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/no-tengo-ganas.mp3"
+          },
+          {
+            "title": "Está saliendo el sol",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/esta-saliendo-el-sol.mp3"
+          },
+          {
+            "title": "Canta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/canta.mp3"
+          },
+          {
+            "title": "¿Qué vas a hacer tan sola hoy?",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/que-vas-a-hacer-tan-sola-hoy.mp3"
+          },
+          {
+            "title": "Felicidad, depresión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/felicidad-depresion.mp3"
+          },
+          {
+            "title": "Don Electrón",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/don-electron.mp3"
+          },
+          {
+            "title": "Departamento deshabitado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/departamento-deshabitado.mp3"
+          },
+          {
+            "title": "Needles & Pins",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/needles-pins.mp3"
+          },
+          {
+            "title": "Homero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/homero.mp3"
+          },
+          {
+            "title": "Un gran camping",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/un-gran-camping.mp3"
+          },
+          {
+            "title": "Una vela",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/una-vela.mp3"
+          },
+          {
+            "title": "Religión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/religion.mp3"
+          },
+          {
+            "title": "Quieren rock",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/quieren-rock.mp3"
+          },
+          {
+            "title": "Duérmete niño",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/intoxicados/otra-noche-en-la-luna-episodio-ii-en-vivo/duermete-nino.mp3"
+          }
         ]
       }
     ],
@@ -2921,18 +3086,54 @@
         "cover": "img/Callejeros/sed.jpg",
         "year": 2001,
         "songs": [
-          "Los invisibles",
-          "Rompiendo espejos",
-          "El nudo",
-          "Milonga del rocanrol",
-          "Jugando",
-          "Vicioso, jugador y mujeriego",
-          "Palo borracho",
-          "Sonando",
-          "Tiempo de estar",
-          "Teatro",
-          "Sed",
-          "Ojalá se lo lleve"
+          {
+            "title": "Los invisibles",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/los-invisibles.mp3"
+          },
+          {
+            "title": "Rompiendo espejos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/rompiendo-espejos.mp3"
+          },
+          {
+            "title": "El nudo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/el-nudo.mp3"
+          },
+          {
+            "title": "Milonga del rocanrol",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/milonga-del-rocanrol.mp3"
+          },
+          {
+            "title": "Jugando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/jugando.mp3"
+          },
+          {
+            "title": "Vicioso, jugador y mujeriego",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/vicioso-jugador-y-mujeriego.mp3"
+          },
+          {
+            "title": "Palo borracho",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/palo-borracho.mp3"
+          },
+          {
+            "title": "Sonando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/sonando.mp3"
+          },
+          {
+            "title": "Tiempo de estar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/tiempo-de-estar.mp3"
+          },
+          {
+            "title": "Teatro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/teatro.mp3"
+          },
+          {
+            "title": "Sed",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/sed.mp3"
+          },
+          {
+            "title": "Ojalá se lo lleve",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/sed/ojala-se-lo-lleve.mp3"
+          }
         ]
       },
       {
@@ -2941,20 +3142,62 @@
         "cover": "img/Callejeros/presion.jpg",
         "year": 2003,
         "songs": [
-          "Otro viento mejor",
-          "Presión",
-          "Tres",
-          "Una nueva noche fría",
-          "Fantasía y realidad",
-          "Morir",
-          "Cristal",
-          "Imposible",
-          "Callejero de Boedo",
-          "Si me cansé",
-          "Ahogados de razón",
-          "Tiempo perdido",
-          "El duende del árbol",
-          "Ilusión"
+          {
+            "title": "Otro viento mejor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/otro-viento-mejor.mp3"
+          },
+          {
+            "title": "Presión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/presion.mp3"
+          },
+          {
+            "title": "Tres",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/tres.mp3"
+          },
+          {
+            "title": "Una nueva noche fría",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/una-nueva-noche-fria.mp3"
+          },
+          {
+            "title": "Fantasía y realidad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/fantasia-y-realidad.mp3"
+          },
+          {
+            "title": "Morir",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/morir.mp3"
+          },
+          {
+            "title": "Cristal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/cristal.mp3"
+          },
+          {
+            "title": "Imposible",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/imposible.mp3"
+          },
+          {
+            "title": "Callejero de Boedo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/callejero-de-boedo.mp3"
+          },
+          {
+            "title": "Si me cansé",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/si-me-canse.mp3"
+          },
+          {
+            "title": "Ahogados de razón",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/ahogados-de-razon.mp3"
+          },
+          {
+            "title": "Tiempo perdido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/tiempo-perdido.mp3"
+          },
+          {
+            "title": "El duende del árbol",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/el-duende-del-arbol.mp3"
+          },
+          {
+            "title": "Ilusión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/presion/ilusion.mp3"
+          }
         ]
       },
       {
@@ -2963,20 +3206,62 @@
         "cover": "img/Callejeros/rocanroles.jpg",
         "year": 2004,
         "songs": [
-          "Distinto",
-          "Sé que no sé",
-          "Sería una pena",
-          "Algo mejor, algo peor",
-          "Rebelde agitador y revolucionario",
-          "Un lugar perfecto",
-          "Todo eso",
-          "Prohibido",
-          "Tan perfecto que asusta",
-          "Tratando de olvidar",
-          "Rocanroles sin destino",
-          "La llave",
-          "Parte menor",
-          "Canciones y almas"
+          {
+            "title": "Distinto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/distinto.mp3"
+          },
+          {
+            "title": "Sé que no sé",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/se-que-no-se.mp3"
+          },
+          {
+            "title": "Sería una pena",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/seria-una-pena.mp3"
+          },
+          {
+            "title": "Algo mejor, algo peor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/algo-mejor-algo-peor.mp3"
+          },
+          {
+            "title": "Rebelde agitador y revolucionario",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/rebelde-agitador-y-revolucionario.mp3"
+          },
+          {
+            "title": "Un lugar perfecto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/un-lugar-perfecto.mp3"
+          },
+          {
+            "title": "Todo eso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/todo-eso.mp3"
+          },
+          {
+            "title": "Prohibido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/prohibido.mp3"
+          },
+          {
+            "title": "Tan perfecto que asusta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/tan-perfecto-que-asusta.mp3"
+          },
+          {
+            "title": "Tratando de olvidar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/tratando-de-olvidar.mp3"
+          },
+          {
+            "title": "Rocanroles sin destino",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/rocanroles-sin-destino.mp3"
+          },
+          {
+            "title": "La llave",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/la-llave.mp3"
+          },
+          {
+            "title": "Parte menor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/parte-menor.mp3"
+          },
+          {
+            "title": "Canciones y almas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/rocanroles-sin-destino/canciones-y-almas.mp3"
+          }
         ]
       },
       {
@@ -2985,18 +3270,54 @@
         "cover": "img/Callejeros/senales.jpg",
         "year": 2006,
         "songs": [
-          "Daños",
-          "Puede",
-          "Límites",
-          "Creo",
-          "Frente al río",
-          "Sin paciencia",
-          "Día a día",
-          "Sueño",
-          "Hoy",
-          "9 de julio",
-          "Señales",
-          "Desencuentro"
+          {
+            "title": "Daños",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/danios.mp3"
+          },
+          {
+            "title": "Puede",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/puede.mp3"
+          },
+          {
+            "title": "Límites",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/limites.mp3"
+          },
+          {
+            "title": "Creo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/creo.mp3"
+          },
+          {
+            "title": "Frente al río",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/frente-al-rio.mp3"
+          },
+          {
+            "title": "Sin paciencia",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/sin-paciencia.mp3"
+          },
+          {
+            "title": "Día a día",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/dia-a-dia.mp3"
+          },
+          {
+            "title": "Sueño",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/sueno.mp3"
+          },
+          {
+            "title": "Hoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/hoy.mp3"
+          },
+          {
+            "title": "9 de julio",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/9-de-julio.mp3"
+          },
+          {
+            "title": "Señales",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/senales.mp3"
+          },
+          {
+            "title": "Desencuentro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/senales/desencuentro.mp3"
+          }
         ]
       },
       {
@@ -3005,37 +3326,124 @@
         "cover": "img/Callejeros/obras2004.jpg",
         "year": 2008,
         "songs": [
-          "El nudo",
-          "Cristal",
-          "No somos nadie",
-          "Presión",
-          "Tres",
-          "Ahogados de razón",
-          "Una nueva noche fría",
-          "Sed",
-          "Rompiendo espejos",
-          "Otro viento mejor",
-          "Lejos del cielo",
-          "Palo borracho",
+          {
+            "title": "El nudo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/el-nudo.mp3"
+          },
+          {
+            "title": "Cristal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/cristal.mp3"
+          },
+          {
+            "title": "No somos nadie",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/no-somos-nadie.mp3"
+          },
+          {
+            "title": "Presión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/presion.mp3"
+          },
+          {
+            "title": "Tres",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/tres.mp3"
+          },
+          {
+            "title": "Ahogados de razón",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/ahogados-de-razon.mp3"
+          },
+          {
+            "title": "Una nueva noche fría",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/una-nueva-noche-fria.mp3"
+          },
+          {
+            "title": "Sed",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/sed.mp3"
+          },
+          {
+            "title": "Rompiendo espejos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/rompiendo-espejos.mp3"
+          },
+          {
+            "title": "Otro viento mejor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/otro-viento-mejor.mp3"
+          },
+          {
+            "title": "Lejos del cielo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/lejos-del-cielo.mp3"
+          },
+          {
+            "title": "Palo borracho",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/palo-borracho.mp3"
+          },
           "Ojalá se lo lleve",
-          "Tratando de olvidar",
-          "Tiempo de estar",
-          "Si me cansé",
+          {
+            "title": "Tratando de olvidar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/tratando-de-olvidar.mp3"
+          },
+          {
+            "title": "Tiempo de estar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/tiempo-de-estar.mp3"
+          },
+          {
+            "title": "Si me cansé",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/si-me-canse.mp3"
+          },
           "One after 909",
-          "Armar de nuevo",
-          "Callejero de Boedo",
-          "Morir",
-          "No volvieron más",
-          "Vicioso jugador y mujeriego",
-          "Prohibido",
-          "Fantasía y realidad",
-          "Milonga del rocanroll",
-          "Jugando",
-          "Imposible",
-          "Rocanroles sin destino",
-          "Los invisibles",
-          "Sonando",
-          "Ilusión"
+          {
+            "title": "Armar de nuevo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/armar-de-nuevo.mp3"
+          },
+          {
+            "title": "Callejero de Boedo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/callejero-de-boedo.mp3"
+          },
+          {
+            "title": "Morir",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/morir.mp3"
+          },
+          {
+            "title": "No volvieron más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/no-volvieron-mas.mp3"
+          },
+          {
+            "title": "Vicioso jugador y mujeriego",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/vicioso-jugador-y-mujeriego.mp3"
+          },
+          {
+            "title": "Prohibido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/prohibido.mp3"
+          },
+          {
+            "title": "Fantasía y realidad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/fantasia-y-realidad.mp3"
+          },
+          {
+            "title": "Milonga del rocanroll",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/milonga-del-rocanroll.mp3"
+          },
+          {
+            "title": "Jugando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/jugando.mp3"
+          },
+          {
+            "title": "Imposible",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/imposible.mp3"
+          },
+          {
+            "title": "Rocanroles sin destino",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/rocanroles-sin-destino.mp3"
+          },
+          {
+            "title": "Los invisibles",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/los-invisibles.mp3"
+          },
+          {
+            "title": "Sonando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/sonando.mp3"
+          },
+          {
+            "title": "Ilusión",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/obras-2004-en-directo-en-vivo/ilusion.mp3"
+          }
         ]
       },
       {
@@ -3044,19 +3452,58 @@
         "cover": "img/Callejeros/discoescultura.jpg",
         "year": 2008,
         "songs": [
-          "Guiños",
-          "El espejo",
-          "La canción",
-          "Rehén",
-          "Esa invisible línea",
-          "Más allá",
-          "Quedó",
-          "Siempre un poco más",
-          "El ignorante",
-          "Lo que hay",
-          "Canción de cuna para Julieta",
-          "Si querés que sea yo",
-          "Pompeya"
+          {
+            "title": "Guiños",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/guinos.mp3"
+          },
+          {
+            "title": "El espejo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/el-espejo.mp3"
+          },
+          {
+            "title": "La canción",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/la-cancion.mp3"
+          },
+          {
+            "title": "Rehén",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/rehen.mp3"
+          },
+          {
+            "title": "Esa invisible línea",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/esa-invisible-linea.mp3"
+          },
+          {
+            "title": "Más allá",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/mas-alla.mp3"
+          },
+          {
+            "title": "Quedó",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/quedo.mp3"
+          },
+          {
+            "title": "Siempre un poco más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/siempre-un-poco-mas.mp3"
+          },
+          {
+            "title": "El ignorante",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/el-ignorante.mp3"
+          },
+          {
+            "title": "Lo que hay",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/lo-que-hay.mp3"
+          },
+          {
+            "title": "Canción de cuna para Julieta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/cancion-de-cuna-para-julieta.mp3"
+          },
+          {
+            "title": "Si querés que sea yo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/si-queres-que-sea-yo.mp3"
+          },
+          {
+            "title": "Pompeya",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/callejeros/disco-escultura/pompeya.mp3"
+          }
         ]
       }
     ],
@@ -4031,20 +4478,62 @@
         "cover": "img/Babasonicos/infame.jpg",
         "year": 2003,
         "songs": [
-          "Irresponsables",
-          "Risa",
-          "Pistero",
-          "Estertor",
-          "Putita",
-          "Suturno",
-          "Mareo",
-          "Sin mi diablo",
-          "Curtis",
-          "Y qué",
-          "La puntita",
-          "Fan de Scorpions",
-          "Gratis",
-          "Once"
+          {
+            "title": "Irresponsables",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/irresponsables.mp3"
+          },
+          {
+            "title": "Risa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/risa.mp3"
+          },
+          {
+            "title": "Pistero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/pistero.mp3"
+          },
+          {
+            "title": "Estertor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/estertor.mp3"
+          },
+          {
+            "title": "Putita",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/putita.mp3"
+          },
+          {
+            "title": "Suturno",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/suturno.mp3"
+          },
+          {
+            "title": "Mareo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/mareo.mp3"
+          },
+          {
+            "title": "Sin mi diablo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/sin-mi-diablo.mp3"
+          },
+          {
+            "title": "Curtis",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/curtis.mp3"
+          },
+          {
+            "title": "Y qué",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/y-que.mp3"
+          },
+          {
+            "title": "La puntita",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/la-puntita.mp3"
+          },
+          {
+            "title": "Fan de Scorpions",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/fan-de-scorpions.mp3"
+          },
+          {
+            "title": "Gratis",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/gratis.mp3"
+          },
+          {
+            "title": "Once",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/babasonicos/infame/once.mp3"
+          }
         ]
       },
       {
@@ -4438,21 +4927,66 @@
         "cover": "img/Guasones/elrockdemivida.jpg",
         "year": 2007,
         "songs": [
-          "Con la casa en orden",
-          "Me muero",
-          "Sueños son",
-          "Estrellas",
-          "Estupendo día",
-          "Es tarde",
-          "Down",
-          "Fiebre",
-          "100 años",
-          "Gracias",
-          "Reyes de la noche",
-          "Josefina / Hombre de La Plata / Mr. Jones",
-          "Todavía",
-          "La flaca Pili y el negro Tomás",
-          "A mi lado"
+          {
+            "title": "Con la casa en orden",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/con-la-casa-en-orden.mp3"
+          },
+          {
+            "title": "Me muero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/me-muero.mp3"
+          },
+          {
+            "title": "Sueños son",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/suenos-son.mp3"
+          },
+          {
+            "title": "Estrellas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/estrellas.mp3"
+          },
+          {
+            "title": "Estupendo día",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/estupendo-dia.mp3"
+          },
+          {
+            "title": "Es tarde",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/es-tarde.mp3"
+          },
+          {
+            "title": "Down",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/down.mp3"
+          },
+          {
+            "title": "Fiebre",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/fiebre.mp3"
+          },
+          {
+            "title": "100 años",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/100-anios.mp3"
+          },
+          {
+            "title": "Gracias",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/gracias.mp3"
+          },
+          {
+            "title": "Reyes de la noche",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/reyes-de-la-noche.mp3"
+          },
+          {
+            "title": "Josefina / Hombre de La Plata / Mr. Jones",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/josefina-hombre-de-la-plata-mr-jones.mp3"
+          },
+          {
+            "title": "Todavía",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/todavia.mp3"
+          },
+          {
+            "title": "La flaca Pili y el negro Tomás",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/la-flaca-pili-y-el-negro-tomas.mp3"
+          },
+          {
+            "title": "A mi lado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/guasones/el-rock-de-mi-vida-en-vivo/a-mi-lado.mp3"
+          }
         ]
       },
       {
@@ -5539,18 +6073,54 @@
         "cover": "img/La25/la25rockandroll.jpg",
         "year": 2001,
         "songs": [
-          "Sucia mujer",
-          "El ataúd",
-          "Me da pena",
-          "Cosas viejas",
-          "Sucio sheriff",
-          "Ya todo pasó",
-          "Bienvenido",
-          "Pidan lo que quieran",
-          "Ella",
-          "Vicios y rock and roll",
-          "La 25",
-          "Viaje de vida"
+          {
+            "title": "Sucia mujer",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/sucia-mujer.mp3"
+          },
+          {
+            "title": "El ataúd",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/el-ataud.mp3"
+          },
+          {
+            "title": "Me da pena",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/me-da-pena.mp3"
+          },
+          {
+            "title": "Cosas viejas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/cosas-viejas.mp3"
+          },
+          {
+            "title": "Sucio sheriff",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/sucio-sheriff.mp3"
+          },
+          {
+            "title": "Ya todo pasó",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/ya-todo-paso.mp3"
+          },
+          {
+            "title": "Bienvenido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/bienvenido.mp3"
+          },
+          {
+            "title": "Pidan lo que quieran",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/pidan-lo-que-quieran.mp3"
+          },
+          {
+            "title": "Ella",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/ella.mp3"
+          },
+          {
+            "title": "Vicios y rock and roll",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/vicios-y-rock-and-roll.mp3"
+          },
+          {
+            "title": "La 25",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/la-25.mp3"
+          },
+          {
+            "title": "Viaje de vida",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/la-veinticinco-rock-and-roll/viaje-de-vida.mp3"
+          }
         ]
       },
       {
@@ -5619,18 +6189,54 @@
         "cover": "img/La25/conelrock.jpg",
         "year": 2004,
         "songs": [
-          "Hasta que muera",
-          "Encerrado estoy",
-          "Hacelo de nuevo",
-          "Nena bien",
-          "Barrio viejo",
-          "Siguió rodando",
-          "Le gusta así",
-          "Nena loca",
-          "Con el rock en las venas",
-          "Mentes lúcidas",
-          "Toda azul",
-          "Solo voy"
+          {
+            "title": "Hasta que muera",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/hasta-que-muera.mp3"
+          },
+          {
+            "title": "Encerrado estoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/encerrado-estoy.mp3"
+          },
+          {
+            "title": "Hacelo de nuevo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/hacelo-de-nuevo.mp3"
+          },
+          {
+            "title": "Nena bien",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/nena-bien.mp3"
+          },
+          {
+            "title": "Barrio viejo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/barrio-viejo.mp3"
+          },
+          {
+            "title": "Siguió rodando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/siguio-rodando.mp3"
+          },
+          {
+            "title": "Le gusta así",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/le-gusta-asi.mp3"
+          },
+          {
+            "title": "Nena loca",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/nena-loca.mp3"
+          },
+          {
+            "title": "Con el rock en las venas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/con-el-rock-en-las-venas.mp3"
+          },
+          {
+            "title": "Mentes lúcidas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/mentes-lucidas.mp3"
+          },
+          {
+            "title": "Toda azul",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/toda-azul.mp3"
+          },
+          {
+            "title": "Solo voy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/con-el-rock-en-las-venas/solo-voy.mp3"
+          }
         ]
       },
       {
@@ -5639,21 +6245,66 @@
         "cover": "img/La25/ruta25.jpg",
         "year": 2005,
         "songs": [
-          "Estrella, estrella",
-          "Sucia mujer",
-          "Hacelo de nuevo",
-          "Dando vueltas",
-          "Mil canciones",
-          "Cosas viejas",
-          "Vicios y r'n'r",
-          "Volver a casa",
-          "Barrio viejo",
-          "Quiero 25",
-          "Encerrado estoy",
-          "Solo voy",
-          "10 mandamientos",
-          "De estación a estación",
-          "Ruta 25"
+          {
+            "title": "Estrella, estrella",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/estrella-estrella.mp3"
+          },
+          {
+            "title": "Sucia mujer",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/sucia-mujer.mp3"
+          },
+          {
+            "title": "Hacelo de nuevo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/hacelo-de-nuevo.mp3"
+          },
+          {
+            "title": "Dando vueltas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/dando-vueltas.mp3"
+          },
+          {
+            "title": "Mil canciones",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/mil-canciones.mp3"
+          },
+          {
+            "title": "Cosas viejas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/cosas-viejas.mp3"
+          },
+          {
+            "title": "Vicios y r'n'r",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/vicios-y-rnr.mp3"
+          },
+          {
+            "title": "Volver a casa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/volver-a-casa.mp3"
+          },
+          {
+            "title": "Barrio viejo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/barrio-viejo.mp3"
+          },
+          {
+            "title": "Quiero 25",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/quiero-25.mp3"
+          },
+          {
+            "title": "Encerrado estoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/encerrado-estoy.mp3"
+          },
+          {
+            "title": "Solo voy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/solo-voy.mp3"
+          },
+          {
+            "title": "10 mandamientos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/10-mandamientos.mp3"
+          },
+          {
+            "title": "De estación a estación",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/de-estacion-a-estacion.mp3"
+          },
+          {
+            "title": "Ruta 25",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/ruta-25-en-vivo/ruta-25.mp3"
+          }
         ]
       },
       {
@@ -5662,18 +6313,54 @@
         "cover": "img/La25/mundoperfecto.jpg",
         "year": 2006,
         "songs": [
-          "Salve rock",
-          "Escombro en la ciudad",
-          "Más caliente que eso",
-          "Dos guitarras",
-          "Chica suburbana",
-          "Chica del 2000",
-          "Mundo perfecto",
-          "Dame más",
-          "Tomando forma",
-          "Condenado",
-          "Hasta la victoria",
-          "Circo terráqueo"
+          {
+            "title": "Salve rock",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/salve-rock.mp3"
+          },
+          {
+            "title": "Escombro en la ciudad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/escombro-en-la-ciudad.mp3"
+          },
+          {
+            "title": "Más caliente que eso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/mas-caliente-que-eso.mp3"
+          },
+          {
+            "title": "Dos guitarras",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/dos-guitarras.mp3"
+          },
+          {
+            "title": "Chica suburbana",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/chica-suburbana.mp3"
+          },
+          {
+            "title": "Chica del 2000",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/chica-del-2000.mp3"
+          },
+          {
+            "title": "Mundo perfecto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/mundo-perfecto.mp3"
+          },
+          {
+            "title": "Dame más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/dame-mas.mp3"
+          },
+          {
+            "title": "Tomando forma",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/tomando-forma.mp3"
+          },
+          {
+            "title": "Condenado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/condenado.mp3"
+          },
+          {
+            "title": "Hasta la victoria",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/hasta-la-victoria.mp3"
+          },
+          {
+            "title": "Circo terráqueo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-perfecto/circo-terraqueo.mp3"
+          }
         ]
       },
       {
@@ -5682,18 +6369,54 @@
         "cover": "img/La25/mundoimperfecto.jpg",
         "year": 2008,
         "songs": [
-          "Desertando",
-          "Solo esta noche",
-          "Primavera light",
-          "Nadie",
-          "Dejar de ser",
-          "Perdiéndome",
-          "Suelas embarradas",
-          "R'n'r hasta el amanecer",
-          "El antro",
-          "La rockera",
-          "Antifaz",
-          "Andrajoso"
+          {
+            "title": "Desertando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/desertando.mp3"
+          },
+          {
+            "title": "Solo esta noche",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/solo-esta-noche.mp3"
+          },
+          {
+            "title": "Primavera light",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/primavera-light.mp3"
+          },
+          {
+            "title": "Nadie",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/nadie.mp3"
+          },
+          {
+            "title": "Dejar de ser",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/dejar-de-ser.mp3"
+          },
+          {
+            "title": "Perdiéndome",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/perdiendome.mp3"
+          },
+          {
+            "title": "Suelas embarradas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/suelas-embarradas.mp3"
+          },
+          {
+            "title": "R'n'r hasta el amanecer",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/rnr-hasta-el-amanecer.mp3"
+          },
+          {
+            "title": "El antro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/el-antro.mp3"
+          },
+          {
+            "title": "La rockera",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/la-rockera.mp3"
+          },
+          {
+            "title": "Antifaz",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/antifaz.mp3"
+          },
+          {
+            "title": "Andrajoso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/mundo-imperfecto/andrajoso.mp3"
+          }
         ]
       },
       {
@@ -5702,22 +6425,70 @@
         "cover": "img/La25/shoc.jpg",
         "year": 2010,
         "songs": [
-          "Introducción overtura 25",
-          "Sucio sheriff",
-          "Nena bien",
-          "Solo voy",
-          "Chico común",
-          "25 horas",
-          "Mil canciones",
-          "Galopando",
-          "Barrio viejo",
-          "10 mandamientos",
-          "Nena loca",
-          "Encerrado",
-          "Como un extraño",
-          "La rockera",
-          "Antifaz",
-          "Andrajoso"
+          {
+            "title": "Introducción overtura 25",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/introduccion-overtura-25.mp3"
+          },
+          {
+            "title": "Sucio sheriff",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/sucio-sheriff.mp3"
+          },
+          {
+            "title": "Nena bien",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/nena-bien.mp3"
+          },
+          {
+            "title": "Solo voy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/solo-voy.mp3"
+          },
+          {
+            "title": "Chico común",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/chico-comun.mp3"
+          },
+          {
+            "title": "25 horas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/25-horas.mp3"
+          },
+          {
+            "title": "Mil canciones",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/mil-canciones.mp3"
+          },
+          {
+            "title": "Galopando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/galopando.mp3"
+          },
+          {
+            "title": "Barrio viejo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/barrio-viejo.mp3"
+          },
+          {
+            "title": "10 mandamientos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/10-mandamientos.mp3"
+          },
+          {
+            "title": "Nena loca",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/nena-loca.mp3"
+          },
+          {
+            "title": "Encerrado",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/encerrado.mp3"
+          },
+          {
+            "title": "Como un extraño",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/como-un-extranio.mp3"
+          },
+          {
+            "title": "La rockera",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/la-rockera.mp3"
+          },
+          {
+            "title": "Antifaz",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/antifaz.mp3"
+          },
+          {
+            "title": "Andrajoso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/s-h-o-c-en-vivo/andrajoso.mp3"
+          }
         ]
       },
       {
@@ -5726,18 +6497,54 @@
         "cover": "img/La25/elorigen.jpg",
         "year": 2013,
         "songs": [
-          "Buenos Aires",
-          "No pares",
-          "Adicción",
-          "Cruz de sal",
-          "Como me gusta",
-          "Me voy a quedar",
-          "El vecindario",
-          "Calles sin nombre",
-          "Ciudad de Dios",
-          "Instinto animal",
-          "El origen",
-          "Mil años"
+          {
+            "title": "Buenos Aires",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/buenos-aires.mp3"
+          },
+          {
+            "title": "No pares",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/no-pares.mp3"
+          },
+          {
+            "title": "Adicción",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/adiccion.mp3"
+          },
+          {
+            "title": "Cruz de sal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/cruz-de-sal.mp3"
+          },
+          {
+            "title": "Como me gusta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/como-me-gusta.mp3"
+          },
+          {
+            "title": "Me voy a quedar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/me-voy-a-quedar.mp3"
+          },
+          {
+            "title": "El vecindario",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/el-vecindario.mp3"
+          },
+          {
+            "title": "Calles sin nombre",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/calles-sin-nombre.mp3"
+          },
+          {
+            "title": "Ciudad de Dios",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/ciudad-de-dios.mp3"
+          },
+          {
+            "title": "Instinto animal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/instinto-animal.mp3"
+          },
+          {
+            "title": "El origen",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/el-origen.mp3"
+          },
+          {
+            "title": "Mil años",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/el-origen/mil-anios.mp3"
+          }
         ]
       },
       {
@@ -5746,32 +6553,110 @@
         "cover": "img/La25/vivoxla25.jpg",
         "year": 2016,
         "songs": [
-          "Intro (Así habló Zaratustra)",
-          "Adicción",
-          "Quiero 25",
-          "Primavera light",
-          "Como me gusta",
-          "Dame más",
-          "Encerrado estoy",
-          "Más caliente que eso",
-          "Cruz de sal",
-          "El vecindario",
-          "Calles sin nombre",
-          "Barrio viejo",
-          "No pares",
-          "Hacelo de nuevo",
-          "Solo voy",
-          "Buenos Aires",
-          "Que me quiten lo bailao",
-          "Let It Bleed",
-          "Me voy a quedar",
-          "Rock and roll hasta el amanecer",
-          "Escombro",
-          "Mil canciones",
-          "25 horas",
-          "La rockera",
-          "Hasta la victoria",
-          "Chica del suburbano"
+          {
+            "title": "Intro (Así habló Zaratustra)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/intro-asi-hablo-zaratustra.mp3"
+          },
+          {
+            "title": "Adicción",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/adiccion.mp3"
+          },
+          {
+            "title": "Quiero 25",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/quiero-25.mp3"
+          },
+          {
+            "title": "Primavera light",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/primavera-light.mp3"
+          },
+          {
+            "title": "Como me gusta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/como-me-gusta.mp3"
+          },
+          {
+            "title": "Dame más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/dame-mas.mp3"
+          },
+          {
+            "title": "Encerrado estoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/encerrado-estoy.mp3"
+          },
+          {
+            "title": "Más caliente que eso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/mas-caliente-que-eso.mp3"
+          },
+          {
+            "title": "Cruz de sal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/cruz-de-sal.mp3"
+          },
+          {
+            "title": "El vecindario",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/el-vecindario.mp3"
+          },
+          {
+            "title": "Calles sin nombre",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/calles-sin-nombre.mp3"
+          },
+          {
+            "title": "Barrio viejo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/barrio-viejo.mp3"
+          },
+          {
+            "title": "No pares",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/no-pares.mp3"
+          },
+          {
+            "title": "Hacelo de nuevo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/hacelo-de-nuevo.mp3"
+          },
+          {
+            "title": "Solo voy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/solo-voy.mp3"
+          },
+          {
+            "title": "Buenos Aires",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/buenos-aires.mp3"
+          },
+          {
+            "title": "Que me quiten lo bailao",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/que-me-quiten-lo-bailao.mp3"
+          },
+          {
+            "title": "Let It Bleed",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/let-it-bleed.mp3"
+          },
+          {
+            "title": "Me voy a quedar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/me-voy-a-quedar.mp3"
+          },
+          {
+            "title": "Rock and roll hasta el amanecer",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/rock-and-roll-hasta-el-amanecer.mp3"
+          },
+          {
+            "title": "Escombro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/escombro.mp3"
+          },
+          {
+            "title": "Mil canciones",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/mil-canciones.mp3"
+          },
+          {
+            "title": "25 horas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/25-horas.mp3"
+          },
+          {
+            "title": "La rockera",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/la-rockera.mp3"
+          },
+          {
+            "title": "Hasta la victoria",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/hasta-la-victoria.mp3"
+          },
+          {
+            "title": "Chica del suburbano",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/vivo-x-la-25-en-vivo/chica-del-suburbano.mp3"
+          }
         ]
       },
       {
@@ -5780,18 +6665,54 @@
         "cover": "img/La25/entrecuervos.jpg",
         "year": 2018,
         "songs": [
-          "Música de rock and roll",
-          "Gente extraña",
-          "Flores de mi barrio",
-          "Libertad",
-          "De paso nomás",
-          "Marginados",
-          "Tierra luz",
-          "Olfato de ratón",
-          "El cielo en las manos",
-          "A la buena de Dios",
-          "Esperándote",
-          "Sol de mayo"
+          {
+            "title": "Música de rock and roll",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/musica-de-rock-and-roll.mp3"
+          },
+          {
+            "title": "Gente extraña",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/gente-extrana.mp3"
+          },
+          {
+            "title": "Flores de mi barrio",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/flores-de-mi-barrio.mp3"
+          },
+          {
+            "title": "Libertad",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/libertad.mp3"
+          },
+          {
+            "title": "De paso nomás",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/de-paso-nomas.mp3"
+          },
+          {
+            "title": "Marginados",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/marginados.mp3"
+          },
+          {
+            "title": "Tierra luz",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/tierra-luz.mp3"
+          },
+          {
+            "title": "Olfato de ratón",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/olfato-de-raton.mp3"
+          },
+          {
+            "title": "El cielo en las manos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/el-cielo-en-las-manos.mp3"
+          },
+          {
+            "title": "A la buena de Dios",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/a-la-buena-de-dios.mp3"
+          },
+          {
+            "title": "Esperándote",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/esperandote.mp3"
+          },
+          {
+            "title": "Sol de mayo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/la-25/entre-cuervos-y-chacales/sol-de-mayo.mp3"
+          }
         ]
       }
     ],
@@ -5965,19 +6886,58 @@
         "cover": "img/LasPelotas/esperando.jpg",
         "year": 2003,
         "songs": [
-          "Será",
-          "Mareada",
-          "Tomás x",
-          "Desaparecido",
-          "Día feliz",
-          "Abejas",
-          "Si sentís",
-          "Tormenta en Júpiter",
-          "Rey de los divinos",
-          "Esperando el milagro",
-          "Tiempo de matar",
-          "La creciente",
-          "Puede ser"
+          {
+            "title": "Será",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/sera.mp3"
+          },
+          {
+            "title": "Mareada",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/mareada.mp3"
+          },
+          {
+            "title": "Tomás x",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/tomas-x.mp3"
+          },
+          {
+            "title": "Desaparecido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/desaparecido.mp3"
+          },
+          {
+            "title": "Día feliz",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/dia-feliz.mp3"
+          },
+          {
+            "title": "Abejas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/abejas.mp3"
+          },
+          {
+            "title": "Si sentís",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/si-sentis.mp3"
+          },
+          {
+            "title": "Tormenta en Júpiter",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/tormenta-en-jupiter.mp3"
+          },
+          {
+            "title": "Rey de los divinos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/rey-de-los-divinos.mp3"
+          },
+          {
+            "title": "Esperando el milagro",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/esperando-el-milagro.mp3"
+          },
+          {
+            "title": "Tiempo de matar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/tiempo-de-matar.mp3"
+          },
+          {
+            "title": "La creciente",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/la-creciente.mp3"
+          },
+          {
+            "title": "Puede ser",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/las-pelotas/esperando-el-milagro/puede-ser.mp3"
+          }
         ]
       },
       {
@@ -6397,20 +7357,59 @@
         "cover": "img/Ciro/espejos.jpg",
         "year": 2010,
         "songs": [
-          "Antes y después",
-          "Servidor",
-          "Insisto",
+          {
+            "title": "Antes y después",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/antes-y-despues.mp3"
+          },
+          {
+            "title": "Servidor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/servidor.mp3"
+          },
+          {
+            "title": "Insisto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/insisto.mp3"
+          },
           "Espejo",
-          "Banda de garage",
-          "Vas a bailar",
-          "Rockabilly para siempre",
-          "Blues de la ventana",
-          "Chucuchu",
-          "Paso a paso",
-          "Ruidos",
-          "Noche de hoy",
-          "Malambo para Luca",
-          "Blues del gato sarnoso",
+          {
+            "title": "Banda de garage",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/banda-de-garage.mp3"
+          },
+          {
+            "title": "Vas a bailar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/vas-a-bailar.mp3"
+          },
+          {
+            "title": "Rockabilly para siempre",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/rockabilly-para-siempre.mp3"
+          },
+          {
+            "title": "Blues de la ventana",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/blues-de-la-ventana.mp3"
+          },
+          {
+            "title": "Chucuchu",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/chucuchu.mp3"
+          },
+          {
+            "title": "Paso a paso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/paso-a-paso.mp3"
+          },
+          {
+            "title": "Ruidos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/ruidos.mp3"
+          },
+          {
+            "title": "Noche de hoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/noche-de-hoy.mp3"
+          },
+          {
+            "title": "Malambo para Luca",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/malambo-para-luca.mp3"
+          },
+          {
+            "title": "Blues del gato sarnoso",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/espejos/blues-del-gato-sarnoso.mp3"
+          },
           "Trapos"
         ]
       },
@@ -6420,21 +7419,66 @@
         "cover": "img/Ciro/27.jpg",
         "year": 2012,
         "songs": [
-          "Astros",
-          "Caminando",
-          "Me gusta",
-          "Murgueros",
-          "Mírenla",
-          "Barón Rojo",
-          "Ciudad animal",
-          "Curtite",
-          "Héroes de Malvinas",
-          "La flor en la piedra",
-          "Fácil",
-          "Mi sol",
-          "Tal vez",
-          "Larga vida al rock",
-          "Tango del diablo"
+          {
+            "title": "Astros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/astros.mp3"
+          },
+          {
+            "title": "Caminando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/caminando.mp3"
+          },
+          {
+            "title": "Me gusta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/me-gusta.mp3"
+          },
+          {
+            "title": "Murgueros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/murgueros.mp3"
+          },
+          {
+            "title": "Mírenla",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/mirenla.mp3"
+          },
+          {
+            "title": "Barón Rojo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/baron-rojo.mp3"
+          },
+          {
+            "title": "Ciudad animal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/ciudad-animal.mp3"
+          },
+          {
+            "title": "Curtite",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/curtite.mp3"
+          },
+          {
+            "title": "Héroes de Malvinas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/heroes-de-malvinas.mp3"
+          },
+          {
+            "title": "La flor en la piedra",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/la-flor-en-la-piedra.mp3"
+          },
+          {
+            "title": "Fácil",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/facil.mp3"
+          },
+          {
+            "title": "Mi sol",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/mi-sol.mp3"
+          },
+          {
+            "title": "Tal vez",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/tal-vez.mp3"
+          },
+          {
+            "title": "Larga vida al rock",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/larga-vida-al-rock.mp3"
+          },
+          {
+            "title": "Tango del diablo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/27/tango-del-diablo.mp3"
+          }
         ]
       },
       {
@@ -6443,38 +7487,134 @@
         "cover": "img/Ciro/queplacer.jpg",
         "year": 2015,
         "songs": [
-          "Banda de garage",
-          "Arco",
-          "Curtite",
-          "Antes y después",
-          "Tan solo",
-          "Ciudad animal",
-          "Caminando",
-          "Chucu-chu",
-          "Blues de la ventana",
-          "Loving cup",
-          "Servidor",
-          "Vas a bailar",
-          "Pistolas",
-          "Zapatos de gamuza azul",
-          "Pacífico",
-          "Astros",
-          "Antes y después",
-          "Barón rojo",
-          "Los mocosos",
-          "Tal vez",
-          "Me gusta",
-          "Héroes de Malvinas",
-          "Ciudad animal",
-          "Ruleta",
-          "Mírenla",
-          "Canción de cuna",
-          "Fantasma",
-          "You Gotta Move",
-          "Astros",
-          "Cruel",
-          "Noche de hoy",
-          "Himno Nacional Argentino"
+          {
+            "title": "Banda de garage",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/banda-de-garage.mp3"
+          },
+          {
+            "title": "Arco",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/arco.mp3"
+          },
+          {
+            "title": "Curtite",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/curtite.mp3"
+          },
+          {
+            "title": "Antes y después",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/antes-y-despues.mp3"
+          },
+          {
+            "title": "Tan solo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/tan-solo.mp3"
+          },
+          {
+            "title": "Ciudad animal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/ciudad-animal.mp3"
+          },
+          {
+            "title": "Caminando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/caminando.mp3"
+          },
+          {
+            "title": "Chucu-chu",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/chucu-chu.mp3"
+          },
+          {
+            "title": "Blues de la ventana",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/blues-de-la-ventana.mp3"
+          },
+          {
+            "title": "Loving cup",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/loving-cup.mp3"
+          },
+          {
+            "title": "Servidor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/servidor.mp3"
+          },
+          {
+            "title": "Vas a bailar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/vas-a-bailar.mp3"
+          },
+          {
+            "title": "Pistolas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/pistolas.mp3"
+          },
+          {
+            "title": "Zapatos de gamuza azul",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/zapatos-de-gamuza-azul.mp3"
+          },
+          {
+            "title": "Pacífico",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/pacifico.mp3"
+          },
+          {
+            "title": "Astros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/astros.mp3"
+          },
+          {
+            "title": "Antes y después",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/antes-y-despues-2.mp3"
+          },
+          {
+            "title": "Barón rojo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/baron-rojo.mp3"
+          },
+          {
+            "title": "Los mocosos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/los-mocosos.mp3"
+          },
+          {
+            "title": "Tal vez",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/tal-vez.mp3"
+          },
+          {
+            "title": "Me gusta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/me-gusta.mp3"
+          },
+          {
+            "title": "Héroes de Malvinas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/heroes-de-malvinas.mp3"
+          },
+          {
+            "title": "Ciudad animal",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/ciudad-animal-2.mp3"
+          },
+          {
+            "title": "Ruleta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/ruleta.mp3"
+          },
+          {
+            "title": "Mírenla",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/mirenla.mp3"
+          },
+          {
+            "title": "Canción de cuna",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/cancion-de-cuna.mp3"
+          },
+          {
+            "title": "Fantasma",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/fantasma.mp3"
+          },
+          {
+            "title": "You Gotta Move",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/you-gotta-move.mp3"
+          },
+          {
+            "title": "Astros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/astros-2.mp3"
+          },
+          {
+            "title": "Cruel",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/cruel.mp3"
+          },
+          {
+            "title": "Noche de hoy",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/noche-de-hoy.mp3"
+          },
+          {
+            "title": "Himno Nacional Argentino",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/que-placer-verte-otra-vez-en-vivo/himno-nacional-argentino.mp3"
+          }
         ]
       },
       {
@@ -6483,15 +7623,42 @@
         "cover": "img/Ciro/naranjapersa.jpg",
         "year": 2016,
         "songs": [
-          "Amor prohibido",
-          "Luz",
-          "¡Juira!",
-          "La rosa",
-          "Atún",
-          "Similar",
-          "Hoy te vas",
-          "5 bestias",
-          "Little Red Rooster"
+          {
+            "title": "Amor prohibido",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/amor-prohibido.mp3"
+          },
+          {
+            "title": "Luz",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/luz.mp3"
+          },
+          {
+            "title": "¡Juira!",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/juira.mp3"
+          },
+          {
+            "title": "La rosa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/la-rosa.mp3"
+          },
+          {
+            "title": "Atún",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/atun.mp3"
+          },
+          {
+            "title": "Similar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/similar.mp3"
+          },
+          {
+            "title": "Hoy te vas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/hoy-te-vas.mp3"
+          },
+          {
+            "title": "5 bestias",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/5-bestias.mp3"
+          },
+          {
+            "title": "Little Red Rooster",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa/little-red-rooster.mp3"
+          }
         ]
       },
       {
@@ -6500,18 +7667,54 @@
         "cover": "img/Ciro/naranjapersa2.jpg",
         "year": 2018,
         "songs": [
-          "Prometeo",
-          "Dale darling",
-          "Dice",
-          "Plan",
-          "Simple",
-          "Estela",
-          "Nena",
-          "Un hombre más",
-          "Dulce",
-          "Por cel",
-          "Todos igual",
-          "Toaster (Give Me Back My)"
+          {
+            "title": "Prometeo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/prometeo.mp3"
+          },
+          {
+            "title": "Dale darling",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/dale-darling.mp3"
+          },
+          {
+            "title": "Dice",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/dice.mp3"
+          },
+          {
+            "title": "Plan",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/plan.mp3"
+          },
+          {
+            "title": "Simple",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/simple.mp3"
+          },
+          {
+            "title": "Estela",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/estela.mp3"
+          },
+          {
+            "title": "Nena",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/nena.mp3"
+          },
+          {
+            "title": "Un hombre más",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/un-hombre-mas.mp3"
+          },
+          {
+            "title": "Dulce",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/dulce.mp3"
+          },
+          {
+            "title": "Por cel",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/por-cel.mp3"
+          },
+          {
+            "title": "Todos igual",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/todos-igual.mp3"
+          },
+          {
+            "title": "Toaster (Give Me Back My)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/naranja-persa-2/toaster-give-me-back-my.mp3"
+          }
         ]
       },
       {
@@ -6520,26 +7723,62 @@
         "cover": "img/Ciro/river.jpg",
         "year": 2019,
         "songs": [
-          "Banda de garage",
-          "Desde lejos no se ve",
-          "Prometeo",
+          {
+            "title": "Banda de garage",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/banda-de-garage.mp3"
+          },
+          {
+            "title": "Desde lejos no se ve",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/desde-lejos-no-se-ve.mp3"
+          },
+          {
+            "title": "Prometeo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/prometeo.mp3"
+          },
           "Me gusta",
           "Canción de cuna",
-          "Dientes de cordero",
-          "Por cel",
-          "Dale darling",
-          "Pistolas",
+          {
+            "title": "Dientes de cordero",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/dientes-de-cordero.mp3"
+          },
+          {
+            "title": "Por cel",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/por-cel.mp3"
+          },
+          {
+            "title": "Dale darling",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/dale-darling.mp3"
+          },
+          {
+            "title": "Pistolas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/pistolas.mp3"
+          },
           "Todos igual",
           "Ando ganas (Llora llora)",
-          "Verano del 92",
-          "Luz de marfil",
+          {
+            "title": "Verano del 92",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/verano-del-92.mp3"
+          },
+          {
+            "title": "Luz de marfil",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/luz-de-marfil.mp3"
+          },
           "Ciudad animal",
-          "Antes y después",
+          {
+            "title": "Antes y después",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/antes-y-despues.mp3"
+          },
           "Dice",
           "Similar",
           "El farolito / El balneario de los doctores crotos / Muévelo",
-          "Astros",
-          "Intro de himno nacional"
+          {
+            "title": "Astros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/astros.mp3"
+          },
+          {
+            "title": "Intro de himno nacional",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/ciro-y-los-persas-en-el-estadio-de-river-en-vivo/intro-de-himno-nacional.mp3"
+          }
         ]
       },
       {
@@ -6548,17 +7787,50 @@
         "cover": "img/Ciro/guerreras.jpg",
         "year": 2020,
         "songs": [
-          "Ruleta",
-          "Me gusta",
-          "El farolito",
-          "Insisto",
-          "Morella",
-          "Mírenla",
-          "Difícil",
-          "Vas a bailar",
-          "Tan solo",
-          "Te encontré",
-          "Agradecimiento"
+          {
+            "title": "Ruleta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/ruleta.mp3"
+          },
+          {
+            "title": "Me gusta",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/me-gusta.mp3"
+          },
+          {
+            "title": "El farolito",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/el-farolito.mp3"
+          },
+          {
+            "title": "Insisto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/insisto.mp3"
+          },
+          {
+            "title": "Morella",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/morella.mp3"
+          },
+          {
+            "title": "Mírenla",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/mirenla.mp3"
+          },
+          {
+            "title": "Difícil",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/dificil.mp3"
+          },
+          {
+            "title": "Vas a bailar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/vas-a-bailar.mp3"
+          },
+          {
+            "title": "Tan solo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/tan-solo.mp3"
+          },
+          {
+            "title": "Te encontré",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/te-encontre.mp3"
+          },
+          {
+            "title": "Agradecimiento",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/guerras-un-viaje-en-el-tiempo/agradecimiento.mp3"
+          }
         ]
       },
       {
@@ -6567,17 +7839,50 @@
         "cover": "img/Ciro/suenos.jpg",
         "year": 2022,
         "songs": [
-          "Un hombre más (sinfónico)",
-          "Ando ganas (Llora llora) (sinfónico)",
-          "Carrousel (sinfónico)",
-          "Dientes de cordero (sinfónico)",
-          "Ruidos (sinfónico)",
-          "Agua (sinfónico)",
-          "Pacífico (sinfónico)",
-          "Canción de cuna (sinfónico)",
-          "Tal vez (sinfónico)",
-          "Antes y después (sinfónico)",
-          "Verano del 92 (sinfónico)"
+          {
+            "title": "Un hombre más (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/un-hombre-mas-sinfonico.mp3"
+          },
+          {
+            "title": "Ando ganas (Llora llora) (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/ando-ganas-llora-llora-sinfonico.mp3"
+          },
+          {
+            "title": "Carrousel (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/carrousel-sinfonico.mp3"
+          },
+          {
+            "title": "Dientes de cordero (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/dientes-de-cordero-sinfonico.mp3"
+          },
+          {
+            "title": "Ruidos (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/ruidos-sinfonico.mp3"
+          },
+          {
+            "title": "Agua (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/agua-sinfonico.mp3"
+          },
+          {
+            "title": "Pacífico (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/pacifico-sinfonico.mp3"
+          },
+          {
+            "title": "Canción de cuna (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/cancion-de-cuna-sinfonico.mp3"
+          },
+          {
+            "title": "Tal vez (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/tal-vez-sinfonico.mp3"
+          },
+          {
+            "title": "Antes y después (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/antes-y-despues-sinfonico.mp3"
+          },
+          {
+            "title": "Verano del 92 (sinfónico)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/ciro-y-los-persas/suenos-un-viaje-en-el-tiempo/verano-del-92-sinfonico.mp3"
+          }
         ]
       }
     ],
@@ -10295,20 +11600,62 @@
         "cover": "img/Estelares/sistema.jpg",
         "year": 2006,
         "songs": [
-          "Las vías del tren",
-          "Eléctricos duendes",
-          "Un día perfecto",
-          "Aire",
-          "Ella dijo",
-          "200 monos",
-          "Jardines secos",
-          "El corazón sobre todo",
-          "Un show",
-          "Luxemburgués",
-          "Buri-buri",
-          "Campanas",
-          "¿Qué será?",
-          "Ardimos"
+          {
+            "title": "Las vías del tren",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/las-vias-del-tren.mp3"
+          },
+          {
+            "title": "Eléctricos duendes",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/electricos-duendes.mp3"
+          },
+          {
+            "title": "Un día perfecto",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/un-dia-perfecto.mp3"
+          },
+          {
+            "title": "Aire",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/aire.mp3"
+          },
+          {
+            "title": "Ella dijo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/ella-dijo.mp3"
+          },
+          {
+            "title": "200 monos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/200-monos.mp3"
+          },
+          {
+            "title": "Jardines secos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/jardines-secos.mp3"
+          },
+          {
+            "title": "El corazón sobre todo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/el-corazon-sobre-todo.mp3"
+          },
+          {
+            "title": "Un show",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/un-show.mp3"
+          },
+          {
+            "title": "Luxemburgués",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/luxemburgues.mp3"
+          },
+          {
+            "title": "Buri-buri",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/buri-buri.mp3"
+          },
+          {
+            "title": "Campanas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/campanas.mp3"
+          },
+          {
+            "title": "¿Qué será?",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/que-sera.mp3"
+          },
+          {
+            "title": "Ardimos",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/estelares/sistema-nervioso-central/ardimos.mp3"
+          }
         ]
       },
       {
@@ -12296,15 +13643,42 @@
         "cover": "img/Tipitos/rocknacional.jpg",
         "year": 2017,
         "songs": [
-          "Mujer amante",
-          "Siguiendo la luna",
-          "Mil horas",
-          "Loco (Tu forma de ser)",
-          "De igual a igual",
-          "Dime quién me lo robó",
-          "Viejo mundo",
-          "Una sola cosa",
-          "Cuando pase el temblor",
+          {
+            "title": "Mujer amante",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/mujer-amante.mp3"
+          },
+          {
+            "title": "Siguiendo la luna",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/siguiendo-la-luna.mp3"
+          },
+          {
+            "title": "Mil horas",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/mil-horas.mp3"
+          },
+          {
+            "title": "Loco (Tu forma de ser)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/loco-tu-forma-de-ser.mp3"
+          },
+          {
+            "title": "De igual a igual",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/de-igual-a-igual.mp3"
+          },
+          {
+            "title": "Dime quién me lo robó",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/dime-quien-me-lo-robo.mp3"
+          },
+          {
+            "title": "Viejo mundo",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/viejo-mundo.mp3"
+          },
+          {
+            "title": "Una sola cosa",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/una-sola-cosa.mp3"
+          },
+          {
+            "title": "Cuando pase el temblor",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-tipitos/rock-nacional/cuando-pase-el-temblor.mp3"
+          },
           "Ella es como un ángel",
           "Ropa violeta",
           "Quiero seguir así"
@@ -13694,6 +15068,78 @@
           {
             "title": "Kaya",
             "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/sumo/divididos-por-la-felicidad/kaya.mp3"
+          }
+        ]
+      }
+    ],
+    "bio": "Parte del catálogo de Rockify."
+  },
+  {
+    "id": 983388609,
+    "name": "Los Gardelitos",
+    "image": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/el-tanguito.webp",
+    "topSongs": [
+      "El tanguito",
+      "Cobarde para amar",
+      "Blues de Caseros"
+    ],
+    "discography": [
+      {
+        "title": "Gardeliando",
+        "year": 1998,
+        "cover": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/el-tanguito.webp",
+        "songs": [
+          {
+            "title": "El tanguito",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/el-tanguito.mp3"
+          },
+          {
+            "title": "Cobarde para amar",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/cobarde-para-amar.mp3"
+          },
+          {
+            "title": "Blues de Caseros",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/blues-de-caseros.mp3"
+          },
+          {
+            "title": "Gardeliando",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/gardeliando.mp3"
+          },
+          {
+            "title": "Lo que mis vecinos creen",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/lo-que-mis-vecinos-creen.mp3"
+          },
+          {
+            "title": "Amor de contramano",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/amor-de-contramano.mp3"
+          },
+          {
+            "title": "Volveré en tus ojos (Chacarera)",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/volvere-en-tus-ojos-chacarera.mp3"
+          },
+          {
+            "title": "Nadie cree en mi canción",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/nadie-cree-en-mi-cancion.mp3"
+          },
+          {
+            "title": "Los chicos de la esquina",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/los-chicos-de-la-esquina.mp3"
+          },
+          {
+            "title": "La constelación de la Virgen",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/la-constelacion-de-la-virgen.mp3"
+          },
+          {
+            "title": "Libertad condicionada",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/libertad-condicionada.mp3"
+          },
+          {
+            "title": "América del Sur",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/america-del-sur.mp3"
+          },
+          {
+            "title": "A pesar del viento",
+            "file": "https://pub-ee5fd7272cbb4ddaa33db12f5c08826b.r2.dev/music/los-gardelitos/gardeliando/a-pesar-del-viento.mp3"
           }
         ]
       }
